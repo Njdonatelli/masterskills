@@ -1,0 +1,36 @@
+---
+name: second-brain
+description: Read and write Nick's shared second brain, the Obsidian vault at C:\Users\nicol\Documents\Second Brain that every AI agent on this machine shares. Use when a task needs facts about Nick, his business, projects, goals or past decisions, when you need to know what other agents did, or when asked to remember, log or hand off something.
+---
+
+# Second Brain
+
+The vault at `C:\Users\nicol\Documents\Second Brain` is the system of record for everything agents know about Nick and his work. This skill holds no facts of its own, so it cannot go stale: it tells you where to read.
+
+## Before you write anything about Nick or in his name
+
+Read `04 Resources\About Nick.md` first, every time. It is the single source for his identity, businesses, priorities and working preferences. Its "Gaps" section lists what nobody has verified; do not guess those.
+
+## To find something
+
+1. `Home.md`
+2. The `_index.md` of the folder it points to
+3. The note
+
+Search only when the maps do not answer.
+
+## To know what happened
+
+Read yesterday's and today's `Agentic OS\Memories\YYYY-MM-DD.md`. Act on "For other agents".
+
+## To write
+
+Follow `Agentic OS\AI Memory Protocol.md`: session entry template, append only, no secrets, never at the vault root (use `00 Inbox`), and say what you did not check.
+
+## To check the vault
+
+```powershell
+pwsh -File "C:\Users\nicol\.agentic-os\second-brain-nightly\lint-vault.ps1"
+```
+
+Expected last line: `All checks passed.`

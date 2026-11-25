@@ -1,0 +1,20 @@
+[
+  {"prompt": "Fix the typo in README.md", "model": "haiku", "effort": "low"},
+  {"prompt": "Reformat src/utils.py with black", "model": "haiku", "effort": "low"},
+  {"prompt": "Summarize the errors in the build log", "model": "haiku", "effort": "low"},
+  {"prompt": "Fix this syntax error in test_parser.py: missing colon on line 12", "model": "haiku", "effort": "low"},
+  {"prompt": "Update the docstring for the auth token refresh function", "model": "haiku", "effort": "low"},
+  {"prompt": "Implement a /users/:id endpoint that returns profile data", "model": "sonnet", "effort": "medium"},
+  {"prompt": "Review my PR diff for the checkout form component", "model": "sonnet", "effort": "medium"},
+  {"prompt": "Debug why test_cart_total is failing with a KeyError traceback", "model": "sonnet", "effort": "high"},
+  {"prompt": "Refactor the date helper into a separate module", "model": "sonnet", "effort": "medium"},
+  {"prompt": "Design the architecture for a multi-tenant event ingestion service", "model": "opus", "effort": "high"},
+  {"prompt": "Refactor the logging layer across the codebase, touching 12 files, and cut latency", "model": "opus", "effort": "high"},
+  {"prompt": "Add a migration that drops the legacy orders column in production", "model": "opus", "effort": "high"},
+  {"prompt": "Research and compare three state management options for our React app", "model": "opus", "effort": "high"},
+  {"prompt": "Make it better", "model": "opus", "effort": "high"},
+  {"prompt": "Update the auth middleware to rotate secrets", "model": "opus", "effort": "high"},
+  {"prompt": "Add a comment explaining the payments retry loop", "model": "haiku", "effort": "low"},
+  {"prompt": "Investigate an intermittent race condition that corrupts the cache; root cause unknown", "model": "fable", "effort": "max"},
+  {"prompt": "Implement retry backoff in the sync worker", "opus_failures": 2, "model": "fable", "effort": "max"}
+]

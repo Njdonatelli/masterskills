@@ -1,8 +1,16 @@
 {
   "marketplaces": {
-    "anthropic-agent-skills": "anthropics/skills",
     "caveman": "JuliusBrussee/caveman",
+    "thedotmack": "thedotmack/claude-mem",
+    "anthropic-agent-skills": "anthropics/skills",
+    "eval-genius": "alexgreensh/eval-genius",
+    "hyperframes": "heygen-com/hyperframes",
+    "lemolab": "lemomo-ai/lemo-opuscar",
+    "masteragents": "C:\\Users\\nicol\\GitHub\\masteragents",
+    "masterconnectors": "C:\\Users\\nicol\\GitHub\\masterconnectors",
+    "meta-vr": "meta-quest/agentic-tools",
     "claude-plugins-official": "anthropics/claude-plugins-official",
+    "nick-local-mods": "C:\\Users\\nicol\\.claude\\local-mods",
     "superpowers-marketplace": "obra/superpowers-marketplace",
     "ui-ux-pro-max-skill": "nextlevelbuilder/ui-ux-pro-max-skill",
     "web-designer-marketplace": "MickeyAlton33/web-designer-plugin"
@@ -14,13 +22,53 @@
       "version": "15581d14007f"
     },
     {
+      "name": "claude-mem",
+      "marketplace": "thedotmack",
+      "version": "16.1.0"
+    },
+    {
       "name": "document-skills",
       "marketplace": "anthropic-agent-skills",
-      "version": "2c5958ecac7c"
+      "version": "e4bb5d960d87"
+    },
+    {
+      "name": "eval-genius",
+      "marketplace": "eval-genius",
+      "version": "0.3.1"
+    },
+    {
+      "name": "hyperframes",
+      "marketplace": "hyperframes",
+      "version": "0.8.222"
+    },
+    {
+      "name": "lemo-opuscar",
+      "marketplace": "lemolab",
+      "version": "f17136060781"
+    },
+    {
+      "name": "masteragents",
+      "marketplace": "masteragents",
+      "version": "1.0.0"
+    },
+    {
+      "name": "masterconnectors",
+      "marketplace": "masterconnectors",
+      "version": "1.0.0"
+    },
+    {
+      "name": "meta-vr",
+      "marketplace": "meta-vr",
+      "version": "2.0.0"
     },
     {
       "name": "notion",
       "marketplace": "claude-plugins-official",
+      "version": "0.1.0"
+    },
+    {
+      "name": "phone-remote",
+      "marketplace": "nick-local-mods",
       "version": "0.1.0"
     },
     {
