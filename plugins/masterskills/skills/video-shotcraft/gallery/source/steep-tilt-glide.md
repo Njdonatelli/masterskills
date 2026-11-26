@@ -1,52 +1,44 @@
 ---
 name: steep-tilt-glide
-一句话: 固定镜头下直立页面以 60° 强透视侧立（右近左远），页面自身沿其 3D 横面方向滑移掠过镜头（物动镜不动），滑移带速度重影、文字组件悬空贴落、由暗揭亮
-适用: 长页面/多区块 UI 的炫技巡览（内容依次滑过固定机位）；暗场霓虹调性；与贴面运镜卡互补的"侧掠"机位
-时长: 4s（120f）单镜；页面越宽越可拉长
-能量: 中高（透视炫技+持续运动，但节奏是匀的）
-标签: ui-entrance
+summary: An upright page stands at a steep 60° side angle and glides sideways past a fixed camera with speed trails, aerial landings, and dark-to-bright reveal
+use: Wide multi-section UI tours on dark neon themes, pairing as the lateral glide counterpart to grazing flyovers
+duration: 4s (120f) single shot, lengthen for wider pages
+energy: Medium-high (steep angle and steady motion at an even pace)
+tags: ui-entrance
 ---
 
-## 意图
-把页面立成一堵斜墙：镜头钉死不动，60° 强透视让右缘贴脸、左缘
-消失在灭点，页面自己沿自身平面横向滑移——内容像列车车厢一样
-依次掠过。命门是**物动镜不动**：perspective/origin/rotY 全程常数，
-唯一动的量是页面局部 translateX——镜头一动语义就变成运镜炫技，
-这里的戏是"页面在自我展示"。角度经三轮收敛为精确 60°
-（-45°"不对"→-53°"再大一点"→-60°选中）。
+## Intent
+Stand the page upright like a tilted wall.
+The camera stays fixed while a steep `60°` angle brings the right edge close and sends the left edge toward a vanishing point.
+The **object moves while the camera stays still**: `perspective`, `origin`, and `rotY` stay constant, and only local `translateX` glides sideways.
+If the camera moves, the shot turns into a camera stunt instead of a self-moving interface.
+User reviews tuned the angle across three passes (`-45°` -> `-53°` -> `-60°`).
 
-## 动效核心
-- 镜头常数：perspective 1100、origin 30% 58%、rotateY(-60°)+
-  rotateZ(-2°)，transformOrigin left top，全程一个数不变
-- 页面：超宽面板（6200×2400@内容坐标），沿局部 X 轴 +60→-4100
-  滑移，bezier(0.3,0.12,0.72,0.9)——起步柔和后近匀速，尾段斜率
-  不归零（不安定停死）
-- 速度重影：拖尾层=过去时刻（f-1.6/-3.2/-4.8 三层，权重递减）的局部位置重投影，
-  透明度 ∝ 滑移速度（快时重影浓）
-- 悬空贴落：页面元素 FloatWrap 悬浮 230–280px 带同形软影，随
-  滑移进程错峰贴落（巡礼语法）
-- 揭亮：起始面板压暗 0.7，~1.4s 揭到全亮；左缘额外渐变阴影同退
+## Core Motion
+- Locked camera constants: `perspective 1100`, `origin 30% 58%`, `rotateY(-60°)` + `rotateZ(-2°)`, and `transformOrigin left top`.
+- Page panel (`6200×2400` content pixels) glides along local X from `+60` to `-4100` via `bezier(0.3,0.12,0.72,0.9)`.
+  The curve opens gently, glides steadily, and keeps non-zero end slope so motion never stalls early.
+- Speed trails: three fading echoes project past positions (`f-1.6`, `f-3.2`, `f-4.8`) with opacity tied to glide speed.
+- Aerial landings: `FloatWrap` lifts items `230–280px` with soft shadows and lands them in staggered waves along the glide.
+- Light reveal: the panel starts dimmed (`0.7`), brightens to `1.0` over `~1.4s`, and clears a left-edge shadow gradient.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
+## Parameter Table
+| Parameter | Typical Value | Tuning Notes |
 |------|--------|----------|
-| 倾斜角 | rotateY **-60°**（用户精确定值） | -45° 被裁"角度不对"、-53°"再大一点"；>-70° 内容读不清 |
-| 运动模型 | 镜头全常数、页面自移 | **命门**——镜头横移版被裁"镜头是固定的，页面本身往其3d空间的横面方向移动" |
-| 滑移曲线 | 尾段斜率不归零的 bezier | 中途停死被抓（v4 返工）；全 linear 少了起步呼吸 |
-| 重影 | 透明度∝速度，三层 f-1.6/-3.2/-4.8 | 恒定重影读作重像故障 |
-| 页面宽度 | ≥3 屏内容 | 太窄滑两秒就完，撑不起一镜 |
-| 悬空贴落 | 错峰（巡礼语法）+ 影随高度 | 语义判例见 graze-face-tour/orbit-drop 三卡族 |
+| Tilt angle | `rotateY -60°` (user-locked value) | Reviews rejected `-45°` and `-53°` as too shallow. Angles steeper than `-70°` crush text. |
+| Motion model | Fixed camera, moving page | **Core rule**: moving the camera broke review. Keep the camera fixed and slide the page in 3D space. |
+| Glide curve | Bezier with non-zero end slope | Mid-shot stalls failed v4 QA. Pure `linear` cuts the gentle opening. |
+| Speed trails | Three trails (`f-1.6/-3.2/-4.8`), opacity tied to speed | Fixed-opacity ghosts look like double-vision errors. |
+| Page width | At least 3 screens wide | Narrow pages cross the viewport in under 2 seconds. |
+| Aerial landings | Staggered drops + height-linked shadows | Follows the exact tour timing rules from `graze-face-tour`. |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 角度判例：透视角是本卡身份，实战微调范围建议 55–65°，出这个
-  区间等于换手法
-- 与 graze-face-tour 分工：那张镜头动（贴面游走）、页面静；本卡
-  镜头静、页面动。同段落二选一
-- 超宽页面手绘成本高；实战可用真实长截图代替（滑移逻辑不变）
+## Known Pitfalls
+- Parameters come from placeholder tuning and are not final. Verify them with real assets on first live use.
+- Keep tilt angles within `55–65°` on live layouts. Leaving that range changes the shot's visual identity.
+- Pick either this card (moving page, fixed camera) or `graze-face-tour` (moving camera, static page) per segment.
+- Building extra-wide mockups by hand takes heavy effort. Use real stitched wide screenshots with the same glide math in live builds.
 
-## 参考实现
+## Reference Code
 demos/camera/steep-tilt-glide/
-（SteepTiltGlide.tsx）
-原片出处：clickup-30.mp4
+(SteepTiltGlide.tsx)
+Source clip: clickup-30.mp4

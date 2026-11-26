@@ -1,66 +1,45 @@
 ---
 name: outline-word-fill
-一句话: 空心词（细暖灰描边、500 字重）从 3.2 倍急缓收缩落位，虚线大圆随后从 2.8 倍收到字周围并缓慢自转，左右水平虚线从画框边缘内伸；描边先微微增亮，实心白热字在一帧内硬切点亮，一闪辉光即定格
-适用: 单词式利益点/口号的重锤一拍；节奏卡点上的"钉子"镜；深底品牌片的强调帧
-时长: 约 3.0s（90f@30fps，短促单拍 + 36f 落定）
-能量: 高（3.2 倍收缩 + 瞬时点亮，短时高冲击）
+summary: An outlined word (thin warm-gray stroke, weight 500) shrinks rapidly from 3.2x scale. A large dashed circle shrinks from 2.8x while spinning slowly, and side dashed lines extend inward. After brief stroke brightening, solid hot-white text cuts on in 1 frame with a brief flash glow.
+use: Heavy single-word benefit or slogan beats, rhythmic anchor shots, or emphasis frames in dark-theme brand videos.
+duration: About 3.0s (90f@30fps, short beat + 36f hold)
+energy: High (3.2x shrink plus instant light snap creates tight high impact)
 ---
 
-## 意图
-一个词要打成钉子，靠的不是慢慢淡入而是**两次落定**：先是巨大空心字
-急速收缩到位（这是尺寸的落定），再是描边在一帧内变实心白（这是质感的
-落定）。中间那 1.5s 的虚线圆收缩与水平虚线内伸是"瞄准"过程——技术
-制图语汇，让点亮那一下读作"确认"。填充**必须是瞬时**的：慢扫填充会把
-钉子变成缓慢的美化动画。
+## Intent
+To hit like a nail, a word needs **two landings** instead of a slow fade. Giant hollow letters shrink abruptly into position (size lock), then strokes flip to solid white in one frame (material lock). During the `1.5s` gap, the shrinking dashed ring and side horizontal lines act as targeting crosshairs. The flash then confirms arrival. The fill **must switch instantaneously**, because a slow wipe turns a decisive hit into soft ornament.
 
-## 动效核心
-（demo 以 1920×1080 原生坐标、帧号标定；look = ember 暖黑 · 橙）
-- 空心字急缓收缩：`scale = mix(3.2, 1, ramp(f, 2, 11, EASE.snappy))`，2–8f 淡入——
-  **收缩窗只 11f**，快到几乎是一次冲击；按 scale 速度给瞬时失焦（停稳归零）
-- 双层字：`outline`（`color:transparent` + `-webkit-text-stroke:2px` 暖灰）与 `solid`
-  （白热 #fff5ee，初始 opacity 0）叠放，220px / **500 字重** Helvetica Neue
-  （中等字重，不是标题的 800——空心字太粗会糊成块）
-- 虚线大圆（r=410、`dasharray 22 18`）+ 内圈 72 格刻度环（每 30° 一根长刻度，反向慢转）+ 四个套准刻度：
-  8–18f 淡入，`scale 2.8 → 1` 在 8–52f 慢收（EASE.out，**44f，全片最慢的一条曲线**）；主圈 0.22°/f 自转，
-  点亮那一刻刹停（"锁定"），内圈继续慢转让 hold 段画面仍在呼吸
-- 左右水平虚线（`dasharray 14 12`）：28–46f 从画框边缘内伸到圆边外 28px，线端带准星点；
-  线上方 mono 读数「BEFORE 1 week」/「AFTER 4 hrs」——把"更快"讲成一组前后对比数据（手 K 一周 vs video-shotcraft 一下午出片）
-- 描边预热：44–53f 暖灰 → 亮橙白并带一点外发光，给硬切一个"充能"前奏
-- **瞬时填充**：第 54 帧 `lit = frame >= 54 ? 1 : 0`，solid 与 outline 透明度硬切，不存在中间态；
-  同帧圆 / 水平线锁定成橙色、右侧读数变橙
-- 一闪即逝的辉光：`flash = lit · (1 − ramp(f, 54, 8))`，白 14px + 橙 60px 两层 text-shadow，8f 衰完后
-  只留极弱橙晕；一道冲击环从圆边外扩 160px、14f 消散（只此一次）；舞台主光同步脉冲一下
-- 落定：56–70f 圆内眉题（小号 video-shotcraft 标志 + 全小写 mono 字标）/ 副行（40px，"One prompt to a finished promo."）升起，70–90f hold，全程极缓推进 1→1.015
+## Motion Core
+- (Demo uses 1920×1080 native coordinates and frame numbers with the `ember` warm-black and orange look.)
+- Rapid outline shrink: `scale = mix(3.2, 1, ramp(f, 2, 11, EASE.snappy))` with opacity rising across `2–8f`. **The 11f window** hits with impact. Add velocity-scaled defocus during scaling (`0` at rest).
+- Dual-layer text: stack `outline` (`color:transparent`, `-webkit-text-stroke:2px` warm gray) and `solid` (hot white `#fff5ee`, `opacity 0`). Set `220px` / **weight 500** Helvetica Neue. Medium weight avoids ballooned hollow gaps from weight `800`.
+- Dashed outer ring (`r=410`, `dasharray 22 18`), inner `72`-tick ring (long ticks every `30°`), and `4` ticks: fade `8–18f`. They shrink `2.8→1` across `8–52f` (`EASE.out`, **44f, slowest curve**). Main ring spins `0.22°/f` and stops at flash while inner ring keeps creeping.
+- Side dashed lines (`dasharray 14 12`): extend inward across `28–46f` from frame edges to `28px` outside the circle, tipped with target dots. Above lines, `34px` monospace labels (`BEFORE 1 week` / `AFTER 4 hrs`) show before-and-after speed.
+- Stroke pre-heat: across `44–53f`, warm gray shifts toward bright orange-white. Faint outer glow prepares the hard cut.
+- **Instant fill:** on frame `54`, `lit = frame >= 54 ? 1 : 0` swaps `solid` and `outline` opacity in 1 frame with zero transition frames. Ring and side lines lock orange while the right readout turns orange on the same frame.
+- Brief flash glow: `flash = lit · (1 − ramp(f, 54, 8))` drives `14px` white and `60px` orange `text-shadow` layers. Glow decays in `8f` to a faint rim. One shockwave ring expands `160px` from the circle over `14f` and vanishes. Stage light pulses once in sync.
+- Settling: across `56–70f`, inner eyebrow (logo and wordmark) and `40px` subline (`"One prompt to a finished promo."`) rise inside the ring. Hold `70–90f` under `1→1.015` slow zoom.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 收缩 | `scale 3.2 → 1`，窗 11f，snappy | 3.2 倍是"从脸前退开"的量；<2 倍读作普通缩放；窗 >20f 就成了缓慢 zoom，冲击全失 |
-| 字重字号 | 220px / **500**，占画宽约三分之一 | 空心字上 700+ 会让细描边包住一大块空白，读作气球字；500 是空心字的甜点 |
-| 描边 | 2px 暖灰（138,118,104），点亮前预热到亮橙白 | 细描边是"制图"语汇；>4px 变涂鸦；预热那一档删了硬切显得没由来 |
-| 虚线圆 | r=410、`dash 22 18`、scale 2.8→1（44f）、0.22°/f 自转，点亮时刹停 | 44f 慢收缩是全片的"呼吸"，与 11f 的字收缩形成快慢对比；窗压到 20f 两者撞在一起 |
-| 水平虚线 | `dash 14 12`，28–46f 内伸到圆边外 28px | 内伸终点要停在圆边外（不进圆内）；伸满全宽读作十字准星，过头了 |
-| 瞬时填充 | 第 54 帧硬切（按帧判断，不用归一化时间窗） | **这一下是全卡的目的**：任何形式的慢扫（>3f）都会把钉子降级成美化动画 |
-| 辉光 | 白 14px + 橙 60px，8f 衰完；冲击环 14f | 一闪即逝才像"点亮"；持续辉光读作发光字体，质感立刻廉价 |
-| 时长 | 90f（3.0s）：点亮后 hold 36f | 点亮后 <20f 观众来不及读副行与读数 |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| Shrink | `scale 3.2 → 1`, `11f`, `snappy` | `3.2x` feels like stepping back from camera. Below `2x` feels ordinary. Above `20f` loses impact like a slow zoom. |
+| Font size & weight | `220px` / **500**, ~1/3 frame width | Weight `700+` leaves huge voids inside thin strokes like balloon type. `500` balances line and fill. |
+| Stroke | `2px` warm gray (`138,118,104`), warms before cut | Thin stroke signals technical drafting. Above `4px` looks cartoonish. Removing pre-heat makes the hard cut feel arbitrary. |
+| Dashed circle | `r=410`, `dash 22 18`, `scale 2.8→1` (`44f`), `0.22°/f` spin, locks at cut | Slow `44f` shrink contrasts with fast `11f` text hit. Shrinking to `20f` merges both moves. |
+| Side dashed lines | `dash 14 12`, extend inward `28–46f` to `28px` outside ring | Stop outside the ring without piercing it. Crossing full width turns lines into a crosshair over text. |
+| Instant fill | Frame `54` hard cut (frame check, not normalized time) | **Core goal of this card.** Any slow wipe (`>3f`) turns the punch into soft ornament. |
+| Flash glow | `14px` white + `60px` orange, `8f` decay, `14f` shockwave ring | Brief decay resembles a spark. Persistent glow resembles cheap neon text. |
+| Duration | `90f` (`3.0s`): `36f` hold after flash | Holds shorter than `20f` cut before viewers read subline and metrics. |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- **只适合单个短词（demo `Faster`，6 字母）**：字号 220 与虚线圆 r=410 是写死的
-  一组坐标，字一长就顶穿圆、水平虚线内伸终点也会压到字上——换成
-  两个词或中文四字须同步调 `SIZE` / `R` / 内伸终点三处
-- `-webkit-text-stroke` 是前缀属性，Chromium/WebKit 才生效；Firefox 下
-  outline 层是全透明（词直到点亮帧才突然出现）。Remotion 走 Chromium 无碍
-- 瞬时填充必须按**帧**硬切（demo `frame >= POP`）。早期版本用归一化时间窗 `seg(0.742, 0.762)`，
-  片长一拉长这个窗就会变成几帧的可见渐变——改时长时只挪 `POP` 帧号
-- 深底专用：暖黑底 + 细描边 + 辉光是效果的全部；浅底上空心字
-  几乎不可见，需整套重配
-- 声音强依赖：点亮那一帧必须有一记短促重音（金属/开关/低频撞击），
-  这是本卡"钉子"感的一半，配法纪律见 sound-design.md；与
-  word-relay-geometry 分工：那卡是三词接力（本卡是它第一段的独立化 +
-  升级版），同片二者不并置
+## Known Pitfalls
+- The demo uses grayscale and placeholder assets. These parameters are initial values, not final production settings. Verify them with real assets before first production use.
+- **Fit one short word only (demo `"Faster"`, 6 letters).** Font size `220` and ring radius `410` use fixed coordinates. Longer words pierce the ring and hit side lines unless you adjust `SIZE`, `R`, and endpoints together.
+- `-webkit-text-stroke` requires Chromium or WebKit. Firefox renders outlines invisible until the flash frame. Remotion renders in Chromium.
+- Trigger the instant fill by **frame number** (`frame >= POP`). Early drafts used normalized time `seg(0.742, 0.762)`, stretching into a multi-frame fade when clip length grows. Move `POP` directly when changing timing.
+- Dark grounds only: warm black, fine strokes, and bloom define the effect. Outlines disappear on light backgrounds and need full redesign.
+- Sound dependent: place one sharp heavy hit (metal, switch, or sub-impact) on the flash frame (`sound-design.md`). Do not pair beside `word-relay-geometry` in one video, because this card extends part 1 of that card.
 
-## 参考实现
+## Reference Source
 demos/typography/outline-word-fill/
-（OutlineWordFill.tsx）
+(OutlineWordFill.tsx)

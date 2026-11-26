@@ -1,64 +1,41 @@
 ---
 name: glitch-cycle
-一句话: 同一行等宽槽位循环轮播 4 条状态短语，每条头尾按概率关键帧 [1,0,0,0.1,0,0,1] 全乱码、中段偶发单字抖动，切换瞬间叠 RGB 分离与整行位移；末条概率收 0 保证收尾干净
-适用: 加载/构建/部署过程的状态播报；技术型片头的"系统自述"；需要机器口吻推进时间的一段垫底
-时长: 约 5.6s（168f@30fps；demo 每条短语 38f，末条延续到片尾作收尾 hold）
-能量: 中高（持续的高频噪声脉冲，切换点是峰值）
+summary: Four status phrases rotate in one fixed-width slot. Keyframes [1,0,0,0.1,0,0,1] scramble edges and add mid-phrase glyph ticks. Noise drives RGB split and line jitter before dropping to 0 on phrase 4.
+use: Status updates during load, build, or deploy steps, technical intro narration, or machine-paced time beds.
+duration: About 5.6s (168f@30fps, demo runs 38f per phrase and holds the last phrase to the end)
+energy: Medium-High (continuous high-frequency noise pulses with peaks at switches)
 ---
 
-## 意图
-状态播报最笨的做法是四行字逐条淡入。轮播把它们压进**一个槽位**：
-短语头尾用乱码"熔断"再"凝固"，中段几乎干净只偶尔抽一下——观众读到的
-是"系统在一步步推进"，而不是四条独立文案。乱码浓度是这卡的语法：
-浓 = 正在切换，淡 = 正在这一状态里。底部进度条把四拍串成一条时间线，
-最后一条把概率收到 0，落定即结束。
+## Intent
+Four lines appearing sequentially make a dull status display. Cycling compresses all four into **one slot**. Glitch noise scrambles each phrase at its start and end. The middle stays clear except for rare single-character ticks. Viewers perceive one system advancing through stages instead of four isolated captions. Noise density sets the grammar: heavy noise means switching, and low noise means holding state. A bottom progress bar links all four beats into one timeline. The final phrase drives probability to 0 so the shot finishes legible.
 
-## 动效核心
-- 槽位按最长短语预建 `MAXCH` 个 span（`min-width:0.66em` 固定槽宽），
-  短短语左右对称填空格（行居中）——**字符不增删，只换内容**，整行永不重排
-- 时段等分：`slot = floor(frame / SLOT)`，短语内进度 `p = (frame - slot·SLOT)/SLOT`（demo SLOT=38f；
-  末条按同一 38f 走 `KF_LAST` 后保持干净直到片尾，留出 ~28f 收尾）
-- glitch 概率关键帧 `KF=[1,0,0,0.1,0,0,1]` 按 p 线性插值：**开头 1.0 全乱、
-  中段 0、约 p=0.5 处回弹到 0.1（偶发抽字）、结尾又回 1.0 熔进下一条**
-- 末条专用 `KF_LAST=[1,0,0,0.1,0,0,0]`，结尾概率归零 → t=1 画面干净
-- 逐字符判定：`rand(i·31 + bucket·17 + slot·97) < g` 才替换成字池字符，
-  命中字随机上强调点缀色或暗色（demo aurora：粉 / 暗紫）；`bucket = floor(frame/2)`，
-  即每 2 帧重掷一次
-- 整行抖动与 RGB 分离强度全部乘 g（480 设计坐标值；demo 原生 1920、短语 104px）：`jx = ±g·10`px
-  （demo ±g·36）、`jy = ±g·4`px（demo ±g·10），`text-shadow` 左右各偏 `g·3`px（demo 粉 / 冰蓝各 g·10，
-  g>0.04 才开）——**噪声浓度一个变量同时驱动换字、位移、色散**，所以三者永不打架；g>0.25 时同一个 g
-  再驱动一条水平撕裂带（行切三段、中段横移，带高每 2 帧重掷），g>0.45 时再叠 3 块像素块残影
-- demo 版式：上方状态行（脉冲点 + RENDERING · 工程名 · 渲染号）、槽位四角细括号、下方 1100px 进度轨
-  线性走满（与四拍无关地铺底，三根四拍刻度 + 发光头）+ `STEP n/4` / 百分比（tabular-nums）；
-  末条收干净时给一次柔和泛光（只给主角一次），进度满后状态转 RENDERED、点转实心，再升起一行强调色署名（video-shotcraft 标志 + 品牌名）
+## Motion Core
+- Pre-build `MAXCH` spans (`min-width:0.66em` fixed slot width) sized to the longest phrase. Pad shorter phrases symmetrically with spaces to center the line. **Keep character count fixed and swap text only** so the line never reflows.
+- Divide time evenly: `slot = floor(frame / SLOT)` and local progress `p = (frame - slot·SLOT)/SLOT`. Demo uses `SLOT=38f` and holds the final phrase clear for ~28f to end.
+- Interpolate glitch probability keyframes `KF=[1,0,0,0.1,0,0,1]` linearly by `p`. Set `1.0` at start (full scramble), `0` mid-span, `0.1` near `p=0.5`, and `1.0` at end.
+- Final phrase uses `KF_LAST=[1,0,0,0.1,0,0,0]` so probability hits `0` at `t=1` and leaves the frame legible.
+- Test each character: when `rand(i·31 + bucket·17 + slot·97) < g`, swap it from the symbol pool. Tint replaced glyphs with an accent or dark color (demo aurora: pink or dark violet). Set `bucket = floor(frame/2)` to re-roll every `2f`.
+- Multiply line jitter and RGB split by `g` (480 design coords, demo uses 1920 native with 104px phrases). Set `jx = ±g·10`px (demo `±g·36`), `jy = ±g·4`px (demo `±g·10`), and `text-shadow` split `g·3`px (demo pink/ice-blue at `g·10` for `g>0.04`). **One noise value drives glyph swaps, jitter, and color split together**, preventing channel conflicts. At `g>0.25`, split the line into three strips with a re-rolled middle tear every `2f`. At `g>0.45`, add 3 pixel-block ghosts.
+- Demo layout: show a top status row (pulsing dot, `RENDERING`, project name, render ID) and four corner brackets. Add an `1100px` progress track with three beat ticks and `STEP n/4` (`tabular-nums`). When phrase 4 clears, flash one soft glow and switch status to `RENDERED`. Solidify the dot and raise an accent credit (`video-shotcraft` logo and wordmark).
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 短语表 | 4 条，最长 17 字符（demo `LOCKING BEAT GRID`） | 每条 42f 是"读得完一个状态"的下限；5 条以上单条不足 34f 观众只看到闪 |
-| 概率关键帧 | `[1,0,0,0.1,0,0,1]`（6 段） | 中间那个 0.1 是"活着"的证据，删了短语中段死板；把 0 段调到 0.3+ 全片糊成故障 |
-| 重掷频率 | 每 2 帧（`floor(frame/2)`） | 1 帧一换糊成灰带；4 帧以上乱码看得清是"另一个词"，不像噪声 |
-| 抖动幅度 | `x ±g·10` / `y ±g·4`px（480 坐标；1920 原生约 ×3.6） | x 大于 y 是横向撕裂的关键（等比抖动读作地震）；超过 ~2 个字宽整行跳出槽位 |
-| RGB 分离 | 左红右青各 `g·3`px，阈值 g>0.04 | 这是"电子故障"的身份证；无阈值时中段那 0.1 的概率会让字常年带毛边 |
-| 槽宽字体 | SF Mono 26px（480 坐标；demo 原生 104px）、槽 `0.64–0.66em` | 等宽 + 固定槽宽是刚需；字距 3px 让乱码之间有呼吸，挤在一起读作乱码块 |
-| 进度条 | 150×2px（demo 原生 1100×4px），强调色渐变填充，线性 + 四拍刻度 | 唯一的线性元素，给四拍噪声一个稳定参照；删了轮播读不出"在推进" |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| Phrase list | 4 phrases, max 17 chars (demo `LOCKING BEAT GRID`) | `42f` per phrase is the lower limit for reading state. With 5+ phrases, each drops below `34f` and resembles flashing noise. |
+| Keyframes | `[1,0,0,0.1,0,0,1]` (6 segments) | Mid `0.1` tick proves live signal. Removing it makes the middle rigid. Raising `0` segments above `0.3` blurs the shot into noise. |
+| Re-roll rate | Every `2` frames (`floor(frame/2)`) | Changing every `1f` blurs into gray smear. Holding `4f+` lets viewers read random glyphs as real words instead of noise. |
+| Jitter range | `x ±g·10` / `y ±g·4`px (480 space, ~`×3.6` at 1920) | Wider `x` jitter creates horizontal tear, while equal `x/y` jitter resembles an earthquake. Past ~`2` glyph widths knocks text outside its slot. |
+| RGB split | Left red / right cyan at `g·3`px, threshold `g>0.04` | Defines the electronic glitch look. Without threshold, the mid `0.1` tick adds constant color fringe. |
+| Slot font | SF Mono `26px` (480 space, `104px` native), `0.64–0.66em` slots | Monospace font and fixed slot width are mandatory. Add `3px` letter spacing so scrambled glyphs avoid forming solid blocks. |
+| Progress bar | `150×2px` (`1100×4px` native), accent gradient, linear + 4 beat ticks | Sole linear anchor for the four noise beats. Removing it hides forward progress. |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- **换项目文案时四条短语字符数要接近（demo 12–17 字符）**：槽位数按最长
-  短语一次建好，短短语靠右填空格——如果一条只有 4 字符、另一条 30 字符，
-  短的那条在 30 格里孤零零居左，行宽全程被最长条撑着，节奏读作漂移
-- 概率关键帧是 6 段等分映射到短语内进度：短语条数变了单条时长跟着变，
-  但关键帧形状不变——所以条数越多，"全乱码"那两段的绝对时长越短，
-  切换感越弱，超过 5 条就该把首尾的 1.0 段拉宽
-- 末条必须用 `KF_LAST`（结尾收 0）：用普通 KF 会让 t=1 停在满乱码上，
-  接下一镜时读作没渲染完
-- 深底专用：深色底 + 冷/艳色噪声是整套配色的地基（demo 用 aurora 深紫黑 + 粉 / 冰蓝分离），浅底上 RGB 分离
-  几乎不可见；声音也强依赖——四个切换点天然是四个节奏点，实战必须配
-  电子故障/开关音；
-  配法纪律见 sound-design.md（同类元素同音，连发交替双样本防机枪感）
+## Known Pitfalls
+- The demo uses grayscale and placeholder assets. These parameters are initial values, not final production settings. Verify them with real assets before first production use.
+- **Match character counts across all four phrases.** Demo uses `12–17` chars. Slot count locks to the longest phrase, padding spaces right on shorter lines. A 4-char line beside a 30-char line isolates the short line left and breaks balance.
+- Keyframes map across 6 equal segments per phrase window. Adding phrases shrinks phrase durations while ratios stay fixed, weakening scramble cuts. Above 5 phrases, widen leading and trailing `1.0` segments.
+- Final phrase must use `KF_LAST` ending at `0`. Standard `KF` leaves `t=1` scrambled, making the cut to the next shot look unfinished.
+- Dark grounds only. Cold or bright noise on dark ground defines the base look (aurora violet-black with pink/ice-blue split). RGB split disappears on light backgrounds. Sync electronic glitch or switch sounds to all four cuts (`sound-design.md` dual-sample rules).
 
-## 参考实现
+## Reference Source
 demos/typography/glitch-cycle/
-（GlitchCycle.tsx）
+(GlitchCycle.tsx)

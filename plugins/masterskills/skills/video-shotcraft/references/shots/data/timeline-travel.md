@@ -1,44 +1,40 @@
 ---
 name: timeline-travel
-一句话: 时间轴横移——镜头沿水平刻度轴加速掠过版本刻度，每过一格卡片弹立短停，末刻度急停推近
-适用: changelog/里程碑/发展史段落（"我们一直在发货"的另一种拍法）；与 scroll-brake-moves 分工：那卡是纵向列表急刹，本卡是横向时间旅行
-时长: 4–5s
-能量: 中高（加速→急刹的节奏型镜头）
-标签: camera
+summary: Horizontal timeline travel: the camera sprints past version ticks as milestone cards spring upright, then brakes sharply and zooms closer
+use: Changelog or product history segments ("we ship fast"). Use this for horizontal timelines and scroll-brake-moves for vertical lists.
+duration: 4–5s
+energy: Medium-high (sprint-to-brake rhythm shot)
+tags: camera
 ---
 
-## 意图
-把产品的版本史拍成一次沿时间轴的旅行（《反恐王国》片头判例）：
-镜头缓起→冲刺→急刹三段变速横移，v1.0/v2.0/v3.0 刻度依次掠过，
-每过一格对应卡片从刻度线上 spring 弹立——历史在窗外闪过，
-急停在"今天"并推近。速度本身讲"发展快"，急停讲"现在最重要"。
+## Intent
+Present version history as travel along a timeline, inspired by *The Kingdom* opening title sequence.
+The camera eases up, sprints past `v1.0/v2.0/v3.0` ticks while cards spring upright, and brakes hard on "today" with a closer zoom.
+Speed conveys fast shipping, while the abrupt stop marks today as the main point.
 
-## 动作阶段
-| 阶段 | 帧段参考 | 内容 |
+## Motion Phases
+| Phase | Frame Range | Content |
 |------|------|------|
-| 1 静置 | f0–12 | 空轴 + 首刻度定住 |
-| 2 加速掠过 | ~f12–100 | 世界层 translateX 分段缓动：缓起→冲刺→末 12% 急刹 |
-| 3 弹卡 | 掠过中 | 相机扫过刻度前 6f 卡片起弹（spring damping ~11 明显过冲），底边为轴 scaleY 立起 |
-| 4 急停推近 | 急停帧起 10f | scale 1→1.28 推近末刻度（out cubic），接静止 ≥30f |
+| 1 Rest | `f0–12` | Empty axis and opening tick stay static. |
+| 2 Fast pan | `~f12–100` | World `translateX` runs piecewise easing: slow start -> sprint -> hard brake in final `12%`. |
+| 3 Card spring | Mid-pan | Cards spring upright (`scaleY` from bottom, `spring damping ~11` overshoot) `6f` before camera reaches each tick. |
+| 4 Brake push | `10f` from brake frame | Zoom `scale 1→1.28` toward final tick (`out cubic`), then hold static `>=30f`. |
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
+## Parameter Table
+| Parameter | Typical Value | Tuning Notes |
 |------|--------|----------|
-| 变速曲线 | 输入断点 [0,0.15,0.88,1]→输出 [0,0.055,0.9,1] | 中段不够快就没有"旅行感"；全程匀速即廉价 PPT |
-| 弹立时机 | 相机到达刻度前 6f 起弹，由 camXAt 反查 | 到了才弹观众已经错过；早太多读作预告 |
-| 刻度密度 | 主刻度 3–5 个 + 次刻度小点若干 | 次刻度点是速度感的参照物，删掉就感觉不到快 |
-| 急停推近 | 1→1.28 / 10f | 不推近急停就只是"停了"，推近才是"到了" |
+| Speed curve | Input `[0,0.15,0.88,1]` -> output `[0,0.055,0.9,1]` | Without a fast middle sprint, travel reads like flat slides. |
+| Pop trigger | Launch each card `6f` before `camXAt` hits its tick | Triggering at arrival is late, while much earlier feels like a preview. |
+| Tick density | `3–5` major ticks + minor sub-ticks | Sub-ticks act as visual speed cues. Removing them hides travel speed. |
+| Brake zoom | `1→1.28` over `10f` | Stopping without zooming feels like a pause instead of an arrival. |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 中段冲刺快到卡片糊时可叠 CameraMotionBlur（只包快速段，轮 #8 判例）
-- 急停后静止预算前置：demo 首版静止只有 25f 不达标，急停帧前移才够
-  ——排时间线时先给末段留 ≥30f 再倒推行程
-- 每张弹立卡片是信息位：实战放真实版本亮点截图/一句话，
-  掠过速度要保证至少末两张能读（Q6 同源）
-- 声音：每次弹立一声轻打点，急停一声 impact（S2 同源）
+## Known Pitfalls
+- Parameters come from grayscale placeholder tuning and are not final. Verify them with real assets on first live use.
+- Wrap only the fast middle sprint in `CameraMotionBlur` (review rule #8) when cards need extra blur.
+- Budget the `>=30f` end hold first and move the brake frame earlier if needed (v1 failed at `25f`).
+- Put real milestone shots on popped cards, and slow the end enough that the final two cards read clearly (Q6).
+- Sound: place a light tap on each card pop and a solid impact on the final brake (S2).
 
-## 参考实现
+## Reference Code
 demos/data/timeline-travel/
-（TimelineTravel.tsx）
+(TimelineTravel.tsx)

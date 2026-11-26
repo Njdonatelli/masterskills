@@ -1,64 +1,45 @@
 ---
 name: value-stagger-gradient
-一句话: 16 根柱入场时 delay 是时间错峰，同时高度/色相/位移/模糊四个属性各自铺成从首到末的数值梯度；第二拍把错峰原点换成中心，脉冲幅度以中心为最大重新铺开
-适用: 技法演示与参数化能力的展示镜头；也可直接当数据/频谱/均衡器类界面的入场
-时长: 约 5.0s（150f@30fps）
-能量: 中高（第一拍是连续铺开，第二拍中心脉冲是明确的一次峰值）
+summary: Sixteen bars enter with staggered timing while height, hue, offset, and blur follow numeric gradients from first to last. Beat 2 moves stagger origin to center and scales pulse heights symmetrically outward.
+use: Technique demos, parametric showcases, or direct UI entries for data, spectrum, and equalizer views.
+duration: About 5.0s (150f@30fps)
+energy: Medium-High (Beat 1 sweeps steadily, Beat 2 delivers one clear center pulse peak)
 ---
 
-## 意图
-stagger 通常只被用来错开时间。这张卡要说的是它还能错开**值**——同一个索引既决定
-"什么时候动"，也决定"动到多少"。两拍是一组对照实验：第一拍原点在首位（梯度从左到
-右单调铺开），第二拍原点换到中心（梯度以中轴对称铺开）。观众看到的不是两个动画，
-而是同一个配方换了一个参数。屏幕上的代码字幕同步换成对应的 stagger 调用，明说这件事。
+## Intent
+Stagger usually offsets timing only. This card shows that stagger also distributes **values**. One index sets both *when* a bar moves and *how far* it moves. Two beats run an A/B test. Beat 1 starts at index `0` (monotonic ramp), then Beat 2 shifts origin to center (symmetric wave). Meanwhile, an on-screen code line swaps its `stagger` call to state the parameter change.
 
-## 动效核心
-- 核心工具是一个 8 行的 `staggerVal(i, n, a, b, ease)`：把索引归一化成 `k = i/(n-1)`
-  再 `lerp(k, a, b)`——等价 anime.js 的 `stagger([a, b])` 值模式，可选 ease 让梯度非线性
-- 静态梯度（写在 setup 里，一次算完）：色相 `staggerVal(i,N,200,320)`、
-  最大高度 `staggerVal(i,N,92,32)`——16 根柱天生是一道从蓝到紫、从高到矮的斜坡
-- 动态梯度（每帧用）：位移量 `staggerVal(i,N,46,14)`、模糊量 `staggerVal(i,N,8,2)`
-  ——首位柱要走 46px、糊 8px，末位只走 14px、糊 2px。**同一次入场里每根柱的行程都不同**
-- 第一拍时间错峰：`d = i*0.02`，`e = seg(t, 0.06+d, 0.28+d, E.outCubic)`——从首位起，
-  16 根摊在 0.3 的窗上；`opacity = e`、`filter = blur((1-e)*b0)`、
-  `translateY((1-e)*y0)` + 高度 `hMax*e`（底部锚定按 height 生长，圆角不被 scaleY 压扁），三者都被同一个 e 驱动
-- 第二拍换原点：`distC = |i - 7.5| / 7.5` 是到中心的归一化距离，
-  `w = seg(t, 0.56 + distC*0.13, +0.18)`——中心柱先动，波向两端扩，这就是 `from:'center'`
-- 第二拍的幅度也是梯度：`amp = lerp(1-distC, 0.06, 0.42)`，中心柱脉冲 42%、末端只有 6%；
-  `pulse = sin(w*π)` 是纯脉冲，同时叠进高度 `hMax*e*(1+pulse*amp)` 与
-  `brightness(1+pulse*0.55)`
-- 代码字幕是一条语法着色的代码条，在 t≈0.52 用约 5f 上下交叉换句（旧句上移淡出、新句自下替入），从 `scale: stagger([1, 0.35])  hue: stagger([200, 320])`
-  换成 `pulse: stagger([.06, .42], { from: 'center' })`——正好卡在两拍之间
+## Motion Core
+- Helper `staggerVal(i, n, a, b, ease)` normalizes `k = i/(n-1)` and runs `lerp(k, a, b)` (matching anime.js `stagger([a, b])` value mode).
+- Static setup gradients: hue `staggerVal(i,N,200,320)` and max height `staggerVal(i,N,92,32)` form an even blue-to-purple ramp across 16 bars.
+- Per-frame gradients: offset `staggerVal(i,N,46,14)` and blur `staggerVal(i,N,8,2)`. Bar `1` travels `46px` from `8px` blur while bar `16` travels `14px` from `2px` blur. **Every bar covers a different distance in one entry.**
+- Beat 1 timing stagger: `d = i*0.02` and `e = seg(t, 0.06+d, 0.28+d, E.outCubic)` span `16` bars over `0.3`. Drive `opacity = e`, `filter = blur((1-e)*b0)`, `translateY((1-e)*y0)`, and bottom-anchored `height = hMax*e` from one `e` without squashing corner radii.
+- Beat 2 center origin: center distance `distC = |i - 7.5| / 7.5` drives `w = seg(t, 0.56 + distC*0.13, +0.18)`. Center bars trigger first and ripple outward (`from:'center'`).
+- Beat 2 gradient amplitude: `amp = lerp(1-distC, 0.06, 0.42)` pulses center bars `+42%` and end bars `+6%`. Sine pulse `pulse = sin(w*π)` boosts height `hMax*e*(1+pulse*amp)` and `brightness(1+pulse*0.55)`.
+- Syntax-colored code caption swaps over ~`5f` near `t≈0.52` (old line lifts and drops opacity while new line rises). `scale: stagger([1, 0.35])  hue: stagger([200, 320])` updates to `pulse: stagger([.06, .42], { from: 'center' })` right between both beats.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 柱数 | N=16（`left: 8+i*5.4%`，宽 3.4%） | 16 根让梯度有足够分档；<8 根梯度读作"每根都不一样"而非一道斜坡，>24 根柱间距要重算 |
-| 时间错峰 | `d = i*0.02`（≈3f/根，总 0.3） | 3f 是连绵的铺开；>0.05 会变成逐根点名，梯度的"整体感"丢失 |
-| 单柱行程 | 窗 0.22（≈33f，outCubic） | 行程是总错峰的 0.73 倍 → 大部分时间十来根同时在动；行程 < 错峰总量时变成一根接一根 |
-| 高度梯度 | `stagger([92, 32])`px | 首末 2.9 倍差是明确斜坡；比值 <1.5 读不出梯度，>4 末端柱矮到看不见 |
-| 色相梯度 | `stagger([200, 320])` | 120° 跨度（蓝→紫）；跨度 <40° 时色相白给，>200° 会绕回红色让斜坡读作环形 |
-| 位移/模糊梯度 | `stagger([46,14])`px / `stagger([8,2])`px | 这两条是本卡的"值 stagger"主证据——把它们改成常量，动效立刻退化成普通的 stagger 入场 |
-| 第二拍原点 | `from:'center'`，`distC*0.13` | 0.13 是从中心到端点的传播延迟（≈4f）；归零则整排同时脉冲，`from` 参数就没有意义了 |
-| 脉冲幅度梯度 | `lerp(1-distC, 0.06, 0.42)` | 中心 42% / 端点 6% 是 7 倍差，波形明显；两端也给大幅度会读作整排一起鼓，中心原点看不出 |
-| 亮度脉冲 | `brightness(1 + pulse*0.55)` | 55% 提亮让脉冲在暗底上可读；这一项没做梯度（全柱同幅），是有意的——太多梯度叠一起观众读不清哪个是主角 |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| Bar count | `N=16` (`left: 8+i*5.4%`, width `3.4%`) | `16` bars show clear slope steps. Below `8` resembles isolated bars instead of a ramp. Above `24` needs spacing math updates. |
+| Time stagger | `d = i*0.02` (≈`3f`/bar, `0.3` span) | `3f` forms one continuous sweep. Above `0.05` separates into individual roll calls and breaks unity. |
+| Bar window | `0.22` (≈`33f`, `outCubic`) | `0.73x` total stagger so `~10+` bars move together. Shorter windows move one bar at a time. |
+| Height ramp | `stagger([92, 32])`px | `2.9x` ratio reads clearly. Below `1.5x` hides slope. Above `4x` makes tail bars vanish. |
+| Hue ramp | `stagger([200, 320])` | `120°` blue-to-purple span works well. Below `40°` wastes color range. Above `200°` wraps back toward red. |
+| Offset / blur | `stagger([46,14])`px / `stagger([8,2])`px | Primary proof of value stagger. Making these constant reduces the shot to plain timing stagger. |
+| Beat 2 origin | `from:'center'`, `distC*0.13` | `0.13` (~`4f`) creates outward travel. `0` pulses all bars together and invalidates `from`. |
+| Pulse ramp | `lerp(1-distC, 0.06, 0.42)` | `7x` center-to-edge drop shapes a sharp wave. Large edge pulses hide the center origin. |
+| Brighten pulse | `brightness(1 + pulse*0.55)` | `55%` lift shows clearly on dark grounds. Uniform brightness prevents overloading viewers with competing ramps. |
 
-## 已知坑
-- 第一拍与第二拍首尾相接：末柱入场结束于 `0.28+15*0.02 = 0.58`，而中心柱的脉冲在 0.56
-  就起。加柱数或加大时间错峰会让入场吃进脉冲段，两拍糊成一件事——加柱必须把 0.56 后推
-- 端点柱的第二拍窗口是 `0.69→0.87`，之后到 t=1 有约 0.13（20f）的完全静止。这是给
-  观众看清"终态梯度"的时间，不是空白
-- `distC` 的分母 `C=(N-1)/2` 在 N=1 时会除零；`staggerVal` 里已用 `n<=1 ? 0` 兜住，
-  但 `distC` 没有——柱数改成 1 会 NaN
-- 柱位 `left: 8+i*5.4%` 与宽 `3.4%` 是为 N=16 手配的（末柱右缘 8+15*5.4+3.4 = 92.4%）。
-  改柱数必须重算这两个百分比，否则柱会溢出或挤在左半边
-- 字幕是 anime.js 的 API 调用字符串，本质是**技法说明**而不是内容。用在真实成片里
-  要么换成有语义的标题，要么去掉——否则观众读到的是代码
-- 底部的 16 个小圆点（`bottom:17%`，opacity .35）是静态装饰，不参与任何动画；它们的
-  `left` 偏移 `+1.2%` 是与柱宽 3.4% 手对的居中量，改柱宽要一起改
-- 深底（`#0a0b10`）+ 高饱和柱（85%/66%）+ 12px 光晕是一套；浅色主题下光晕与
-  brightness 脉冲都失效，需要改用 saturate 或阴影表达脉冲
+## Known Pitfalls
+- Beat 1 ends on bar 16 at `0.28+15*0.02 = 0.58` while Beat 2 center starts at `0.56`. Adding bars or stagger collides entry into pulse. Delay `0.56` whenever adding bars.
+- Outer bars finish Beat 2 across `0.69→0.87`, leaving ~`0.13` (`20f`) static hold before `t=1` so viewers see the final ramp.
+- `distC` divides by `C=(N-1)/2`, causing `NaN` zero-division when `N=1` (`staggerVal` guards `n<=1 ? 0`, but `distC` omits that guard). Guard `distC` before setting `N=1`.
+- Coordinates `left: 8+i*5.4%` and `3.4%` width tune specifically for `N=16` (`8+15*5.4+3.4 = 92.4%`). Recompute both percentages whenever changing bar count.
+- The code caption prints anime.js API calls for **technique display**. Swap in meaningful copy or remove it in commercial product videos.
+- Sixteen bottom dots (`bottom:17%`, opacity `.35`) remain static ornament. Their `+1.2%` offset centers under `3.4%` bars and must adjust with width changes.
+- Dark ground (`#0a0b10`), high-saturation bars (`85%/66%`), and `12px` bloom work together. Light themes break bloom and `brightness` pulses. Use `saturate` or shadows instead.
 
-## 参考实现
+## Reference Source
 demos/ui-entrance/value-stagger-gradient/
-（ValueStaggerGradient.tsx）
+(ValueStaggerGradient.tsx)

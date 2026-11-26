@@ -1,41 +1,38 @@
 ---
 name: collab-cursor-moves
-一句话: 协作光标当演员——cast-ensemble 五光标群演氛围层（错峰飞入+正弦漂移+打字 cameo+聚拢围观）
-适用: 协作/多人主题的画布场景，给画面铺"团队在场"体温
-时长: A ~5.2s（156f）
-能量: A 低中（氛围层，可垫任何时长）
+summary: Five named team cursors enter staggered, drift on dual-sine waves across a shared board, type a cameo title, and gather around the card
+use: Team or multi-user canvas scenes adding live presence without cluttering main UI
+duration: A ~5.2s (156f)
+energy: A Low-medium (ambient layer adaptable to any runtime)
 ---
 
-## 意图
-库内光标一直是"操作工具"（cursor-flyover 的光标
-是单光标点击导览）。本卡把带身份名牌的协作光标升格成**演员**：
-五枚光标错峰入场后持续漂移当氛围粒子，"团队在场"感全靠它，其中一枚
-还能停下来打字（cameo 戏份）。SVG 光标+名牌 chip 成本极低、叙事密度
-极高，是"协作"主题最便宜的视觉论证。
+## Intent
+Whereas `cursor-flyover` uses one cursor as a click tool, this card turns team cursors into **cast members**.
+Five colored cursors drift as living presence while one types a brief cameo title before everyone gathers around the card.
+SVG cursors plus name tags render fast and prove multi-user presence visually without extra text.
 
-## 式
-| 式 | 做法 | 适用 |
+## Style
+| Style | Method | Use |
 |----|------|------|
-| A cast-ensemble | 5 枚具名彩色光标错峰 spring 飞入 video-shotcraft 的分镜白板（头像组同帧弹出、便签带作者色）→双频正弦漂移驻场→一枚挂在插入点上打出简报卡标题→结尾全员 smooth 聚拢围观 | 画布/白板类产品全片氛围层；主内容之外需要"别人也在"的背景活性 |
+| A `cast-ensemble` | Five named cursors spring onto a `video-shotcraft` board (`avatars` top right). They drift, type a title, and gather. | Canvas or whiteboard ambient layer showing active teammates alongside main content |
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
+## Parameter Table
+| Parameter | Typical Value | Tuning Notes |
 |------|--------|----------|
-| A 入场 | 5 枚 delay 2/7/11/16/22f 错峰，spring(damping 15, stiffness 80)；名牌晚 10f 淡入+上浮 12px；右上头像组同帧弹出（槽宽随弹出长） | 名牌跟光标同帧出现读作贴纸；随减速淡入才是"人到了自报家门" |
-| A 漂移 | 双频正弦叠加（0.055/0.021 rad/f，每枚相位不同），幅度 ±40/26px | 单频正弦读作钟摆；双频不同相才是"人手的随机" |
-| A 打字 cameo | 48–104f 打 29 字（1.6–2.4f/字确定性抖动，空格后多停 0.9f）；光标箭头挂在行内插入点锚点上，换行也跟着走；打字时手稳（漂移压到 0） | 箭头和插入点分开算位置必错位；行内零宽锚点让浏览器排版替你算 |
-| A 聚拢 | 98f 起 28f smooth 到卡片四周围观位（不压标题和眉题），漂移幅度衰减到 25% 保留 | 聚拢后漂移不能归零——完全静止的光标群读作死机 |
+| A Entry | Delays `2/7/11/16/22f`, `spring(damping 15, stiffness 80)`. Badge rises `12px` `10f` late as avatars join. | Delaying name badges `10f` makes teammates introduce themselves on landing instead of looking glued on. |
+| A Drift | Dual sine sum (`0.055/0.021 rad/f`, unique phase), `±40/26px` travel | Single sine waves look like pendulums. Dual mismatched waves mimic real mouse motion. |
+| A Typing cameo | `48–104f` types `29` chars (`1.6–2.4f/char` jitter + `0.9f` space pause), arrow locked to caret with `0` drift | Attach the arrow to an inline zero-width anchor so line wraps never split cursor from caret. |
+| A Gather | Start `98f`, move `28f smooth` around card edges (clear of title and eyebrow), damp drift `25%` | Never drop drift to zero after gathering. Frozen cursors look stuck. |
 
-## 已知坑
-- demo 在手搓画面上调校通过（瓷白白板 + 便签 + 简报卡，板名挂 video-shotcraft 标志，标题 "Ship a launch film by Friday."）——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 名牌颜色=身份编码，全片必须一致（蓝=Designer 就一直蓝）；中途换色观众会以为换了人
-- 换标题文案时保持字数与空格数，打字节奏（每字抖动按下标取、空格多停）与收尾帧才不变
-- 漂移光标永远不许盖住正在阅读的主内容——氛围层要让戏，漂移范围避开主体安全区
-- 与 cursor-flyover 分工：那是光标"操作 UI"（点击有 payload），本卡光标"表演给你看"（位移即剧情）；光标要点东西时回那张卡
-- 声音：入场每枚一声极轻 pop，漂移段静，打字段 keyboard 轻声
+## Known Pitfalls
+- Demo uses a custom porcelain whiteboard (`video-shotcraft` mark, sticky notes, `"Ship a launch film by Friday."`). Verify parameters with real assets.
+- Keep badge colors locked to fixed roles across the whole film (blue = Designer) so viewers never confuse teammates.
+- Match character and space counts closely when editing the cameo title so typing rhythm and end frames stay intact.
+- Keep drift paths outside active reading zones so name tags never cover key copy.
+- Choose between `cursor-flyover` (clicking controls) and this card (ambient presence and cameo typing). Never reuse one click across both.
+- Sound: add one soft pop per entering cursor, leave drift silent, and add soft key clicks during typing.
 
-## 参考实现
+## Reference Code
 demos/interaction/collab-cursor-moves/
-（CursorCastEnsemble.tsx）
-原片出处：figma-devmode 0:05 + miro-promo 全片 + pitch-app 82–90s 打字 cameo
+(CursorCastEnsemble.tsx)
+Source clip: figma-devmode 0:05 + miro-promo full + pitch-app 82–90s typing cameo

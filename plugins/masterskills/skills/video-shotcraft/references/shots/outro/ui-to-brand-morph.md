@@ -1,52 +1,44 @@
 ---
 name: ui-to-brand-morph
-一句话: UI 变品牌两式——icon-flip-bloom 图标 Y 轴翻扁成竖线、从竖线撑开成品牌标志（琥珀斜切随后划入）+ wordmark 逐字落定，与 input-morph-assemble 输入框收缩成取景框竖笔、三块图元落进构造槽位拼成完整标志
-适用: 品牌收尾/outro 前最后一拍；"你每天用的那个 UI 就是这个品牌"的视觉论证
-时长: A ~4.3s（130f）/ B ~5.6s（168f）
-能量: 中高（收尾点睛，一次完整变形讲完）
+summary: Two UI-to-brand morph styles: icon-flip-bloom flattens an icon into the mark, and input-morph-assemble collapses an input bar into the stem.
+use: Brand sign-off or pre-outro beat proving visually that the product UI itself becomes the brand mark.
+duration: Style A ~4.3s (130f) / Style B ~5.6s (168f)
+energy: Medium-high (climactic closing beat delivering one complete physical transformation)
 ---
 
-## 意图
-品牌收尾库里已有两条路：brand-ink-open 是开场描画压印、
-outro-group-photo-launch 是元素围拢合影（聚而不变）。本卡补第三条：
-**产品 UI 元素自己变形成品牌符号**——A 式是图标翻一个身变成 logo
-（同位实体交换），B 式是全片反复出现的输入框在最后一次发送后集结成
-品牌标志（多元素落位拼装）。观众看到的不是"logo 出现了"，而是
-"刚才用的东西原来就是它"，因果链本身就是品牌论证。
+## Intent
+Extend closing signatures beyond opening traces (`brand-ink-open`) and static assembly (`outro-group-photo-launch`). Here, UI widgets morph directly into the brand mark. Style A swaps identities mid-spin on one icon (`icon-flip-bloom`). Style B collapses a recurring input box into the logo's core bar and drops remaining primitives into construction slots (`input-morph-assemble`).
 
-## 两式选型
-| 式 | 做法 | 适用 |
-|----|------|------|
-| A icon-flip-bloom | 图标 anticipation 晃两下→Y 轴 scaleX 压扁成竖线（双层拖影+blur）→最薄处实体交换、标志按过冲 spring 从竖线撑开、琥珀斜切随后沿 45° 划入→mark 左移让位、wordmark 逐字落定 | 单图标产品；图标与 logo 形态差异大、需要"翻过去变身"的魔术感 |
-| B input-morph-assemble | 光标点发送→文字飞走、标志墨色从发送键漫开灌满输入框→x/y/w/h/r 五量 spring 收成取景框竖笔→上横 / 下横 / 琥珀斜切错峰从画外落进虚线构造槽位拼成标志→让位出字标 | 输入框/卡片等矩形 UI 是全片主角的片子；logo 可拆解为几何图元组合 |
+## Two-Style Selection
+| Style | Method | Use |
+|---|---|---|
+| A. `icon-flip-bloom` | Icon rocks, flattens on Y (`scaleX`), swaps at thin edge, blooms with overshoot, adds amber cut, shifts left, reveals wordmark. | Single-icon products whose app icon differs visually from the logo mark and suits a flip swap. |
+| B. `input-morph-assemble` | Cursor clicks Send, text ejects, ink floods input, 5-value `spring` morphs bar into stem, bars drop into slots, wordmark rises. | Products starring rectangular inputs or cards whose logo splits into `3-4` geometric parts. |
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| A anticipation | 12–34f 倾斜 -12°/+14°/-18°→0°，inOut(sin)，transformOrigin 钉底部 78%；接地软影随倾斜偏移、翻扁时收窄 | 幅度递增才读作"蓄力"；只晃一下读不出预备动作 |
-| A 翻扁 | 34–46f Easing.in(cubic)，scaleX 1→0.04；两层残影 opacity 0.22/0.14 + blur 6px 滞后 0.12/0.24 | 加速入是"甩"的关键；匀速翻读作 flip 卡片。0.04 是最薄处，实体交换在这帧做 |
-| A 撑开 | 46f 起 spring(damping 11, stiffness 130) 驱动标志 scaleX 0.04→1（带过冲）；53f 起斜切 spring(damping 16, stiffness 170) 沿 45° 划入（cutProgress 0→1） | 标志从闭合竖线撑开才接得住"翻过最薄处"；直接 scale 整个标志会断因果。斜切晚 7f 是第二拍，与取景框同时出现读不出"刻" |
-| A wordmark | mark 64–82f 左移 -471px 让位（字标起点 mark+187，整组居中）；逐字 2.6f 错峰、每字 12f：scale 1.9→1 + blur 14→0（snappy），原点钉基线；字标 112px 品牌字体 700、+0.03em（标志高 ≈ 字号 2.1 倍） | 对照原片：各字母由大变小落位，大的时候模糊、落位时清晰（scale+blur 联动逐字落定），不是横向扫出；错峰 <2.4f 每字的"由大变小"读不清 |
-| B 发送反馈 | 光标 20f 移入按下 scale 0.84 + 按钮闪白 6f；文字 11f ease-in 加速右上飞出（+760,-420）+ rotate -9° + 拖影 | 飞走必须加速——匀速飞读作平移不读作"发出去了" |
-| B 灌色 | 28–40f 标志墨色从发送键位置圆形 clip-path 漫开灌满输入框（全程实色） | 用 opacity 渐变填色会经过一段发灰的半透明态；文字要先飞离再灌色，否则深字压在墨上 |
-| B morph | 30f 起 spring(damping 15, stiffness 95)，1040×132 r34 → 89×330 直角（取景框竖笔，横条直接挤成竖条）五量同步，按 spring 速度加 ≤3px 拖影；输入框投影随 morph 收掉 | 五量必须同一个 spring 驱动，分开插值会中途散架 |
-| B 三块落下 | 上横 / 下横 / 琥珀斜切 58/72/86f 错峰 14f，各自 spring(damping 13) 从画外 -760px 落到槽位；落前 10f 槽位先沿轮廓画出虚线构造框（外扩 10px），落定 14f 后淡出；按速度拉伸 / 回弹压扁（原点钉底部），空中带落影、落定即平 | 错峰是"集结"的节奏感；齐落读作下雨；没有槽位预示，落点读作随机 |
-| B 落定 | 108f 起 mark 20f 左移让位并收到 0.7（给 15 字符字标腾地方）、构造网格退场，字标 110px 逐字（1.5f 错峰）从基线升起、口号逐词；124f 起整组极缓推近 2% | 落定后整段不动即死帧；逐拍 scale 呼吸容易读作抖动 |
+## Parameters
+| Parameter | Typical Value | Tuning Notes |
+|---|---|---|
+| A. Anticipation | `12-34f` tilt `-12/+14/-18->0 deg` (`inOut(sin)`), `78%` bottom origin, sliding shadow | Growing angles build momentum. One single tilt fails to show wind-up. |
+| A. Flatten | `34-46f` `Easing.in(cubic)`, `scaleX 1->0.04`, `2` blur ghosts (`0.22/0.14`, `6px`, `0.12/0.24` lag) | `ease-in` delivers whip speed. Constant speed looks like a card flip. Swap at `0.04`. |
+| A. Bloom | At `46f`, `spring(damping 11, stiffness 130)` opens `scaleX 0.04->1`. At `53f`, `45 deg` chisel enters (`spring 16/170`) | Expanding from the vertical seam keeps flip continuity. `7f` delay reads as a distinct cut beat. |
+| A. Wordmark | Mark shifts `-471px` (`64-82f`). Chars stagger `2.6f` (`12f`: `scale 1.9->1`, `blur 14->0`, `EASE.snappy`), `112px` font `700` | Letters shrink and sharpen into focus instead of wiping sideways. Under `2.4f` blurs arrival. |
+| B. Send trigger | Cursor aims `20f`, clicks (`scale 0.84` + `6f` flash). Text ejects upper-right (`+760,-420`, `11f` `ease-in`, `-9 deg` + smear) | Accelerate text departure so it feels sent rather than translated steadily. |
+| B. Ink flood | `28-40f` solid circular `clip-path` floods input from Send button with brand ink | Avoid alpha blends that cross gray tones. Eject text before flooding dark ink. |
+| B. Morph | At `30f`, `spring(damping 15, stiffness 95)` morphs `1040x132 r34 -> 89x330 r0` with `<=3px` smear as shadow fades | Drive all five values (`x, y, w, h, r`) from one `spring` so shapes stay unified. |
+| B. Piece drop | Top, bottom, and chisel drop at `58/72/86f` (`14f` stagger, `spring 13`) from `-760px` into dashed slots with stretch/squash | Staggers convey deliberate assembly. Simultaneous drops look like rain. Dashed slots anchor targets. |
+| B. Settle | At `108f`, mark shifts left `20f` and scales `0.7`, grid exits, `110px` wordmark rises (`1.5f` stagger) + motto. At `124f`, `2%` push begins | Keep `2%` subtle motion after settle, avoiding per-beat scale jitter. |
 
-## 已知坑
-- demo 终点 logo 是 video-shotcraft「镜刻」标志（A：柔光亮场 + 琥珀斜切；B：瑞士网格亮场 + 钴蓝构造线）——
-  参数是调校起点非实战定稿，首次实战须以真实素材回验
-- A 式实体交换必须发生在 scaleX ≤0.05 的最薄帧——提前换观众看见两个图形叠影，魔术穿帮
-- A 式 wordmark 已改为逐字 scale+blur 落定，错峰 2.2→2.6f；换更长的字标时按可感性判例正常速度看片再定间隔
-- B 式把标志拆成竖笔（= 输入框）+ 上横 + 下横 + 斜切四块——实战换成自家 logo 的图元分解，图元数 3–4 粒为宜，多了读作粒子不读作拼装
-- B 式同色图元叠合处抗锯齿会叠加（边缘那一行像素更深），拼缝出 1px 台阶；拼齐后（108f）把竖笔 + 上下横换成同几何的单一取景框路径
-- 变形中途别叠其他动画：morph 本身是全部信息
-- 与 outro-group-photo-launch 分工：那是全片元素飞来围住字标合影（聚），本卡是 UI 元素自己变成品牌符号（变）；同片收尾二选一
-- 声音：A 翻扁一声"唰"、撑开落定"嗒"；B 发送一声 send、每块落位一声 pop、字标段静
+## Known Pitfalls
+- Demo endpoints show the `video-shotcraft` Frame Chisel mark. Style A uses a warm light backdrop with amber cut, while Style B uses a Swiss grid. Verify with real brand geometry before production.
+- In Style A, swap entities strictly when `scaleX <= 0.05`. Early swaps expose overlapping silhouettes.
+- Style A wordmark stagger moved from `2.2f` to `2.6f` for legibility. Inspect longer names at real speed before locking intervals.
+- Style B splits the logo into stem (former input), top bar, bottom bar, and chisel. Limit custom decompositions to `3-4` parts so assembly never looks like loose confetti.
+- Antialiased seams appear along touching primitives of matching color (`1px` line). Once assembled (`108f`), swap the three bars for one unified frame path.
+- Never stack secondary animations during the morph itself. Keep full focus on the geometry change.
+- Separate from `outro-group-photo-launch`: that card gathers pieces unchanged, while this card turns UI directly into the brand mark. Pick one per film.
+- Sound: Style A pairs a quick whoosh with flatten and soft impact on bloom. Style B uses one send cue, piece landing pops, and silence on wordmark.
 
-## 参考实现
-demos/outro/ui-to-brand-morph/
-（IconFlipBloomLogo.tsx / InputMorphsIntoLogo.tsx）
-原片出处：A perplexity-promo 88–91.5s / B slack-promo 40–41s
-
-实现状态：两式均有参考实现与 Gallery 动态样片。
+## Reference Implementation
+`demos/outro/ui-to-brand-morph/IconFlipBloomLogo.tsx` / `InputMorphsIntoLogo.tsx`
+Source reference: Style A `perplexity-promo` (`88-91.5s`) / Style B `slack-promo` (`40-41s`)
+Implementation status: Both styles have reference implementations and Gallery motion samples.

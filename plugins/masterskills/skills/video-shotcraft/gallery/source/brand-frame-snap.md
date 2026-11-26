@@ -1,58 +1,48 @@
 ---
 name: brand-frame-snap
-一句话: 品牌色画框语法——一圈粗纯色画框先于内容长出包住全屏，录屏窗口落进框内；模式切换时整圈画框同帧硬翻色+窗内布局同帧换，一个 borderColor 干完章节导航/状态提示/品牌露出三件事
-适用: 双模式/双章节产品片的全片包装层（蓝=模式A、绿=模式B 颜色编码）；真实录屏素材的品牌化包裹
-时长: 单次翻色 ~4.7s（140f）；画框本身可全片驻场
-能量: 中（翻色瞬间高，其余时间是安静的包装层）
-标签: transition
+summary: A thick solid brand border grows around the screen before the UI window lands, then hard-flips color on the layout-switch frame
+use: Full-film brand wrapper for two-mode or two-chapter product demos using color coding over real screen recordings
+duration: ~4.7s per flip (140f), and the frame itself can stay on screen all film
+energy: Medium (high spike on the color-flip frame, calm wrapper elsewhere)
+tags: transition
 ---
 
-## 意图
-真实录屏直接铺满屏没有品牌存在感，加 logo 水印又廉价。本卡用一圈
-粗品牌色画框把录屏"装裱"起来：画框**先于内容出现**（先立画框再放
-画，仪式感），之后画框颜色成为全片的语义编码——demo 里钴蓝=Design、
-橘红=Dev Mode（原片是蓝/绿；关键是色相对冲 + 明度差）。章节切换时整圈画框一帧内硬翻色，无渐变，颜色硬切就是"换挡"
-声效的视觉等价物；窗内布局同帧 A→B、角标与徽标同步换字，三处同帧
-共振把"模式切换"砸实。与 theme-switch-moves 分工：那换的是 UI 本体
-肤色（有扫过边界），本卡换的是"画框"这个包装层（同帧无边界），
-语义是模式/章节切换不是主题切换。
+## Intent
+Raw full-screen recordings lack brand identity, while floating watermarks look cheap.
+This card frames recordings inside a thick border that **grows before UI arrives** (`cobalt = Design`, `tangerine = Dev Mode`).
+When modes switch, the entire border flips color in one frame as the inner layout and tags update.
+Unlike `theme-switch-moves` (which recolors the UI itself), this shot flips only the outer wrapper to mark a chapter shift.
 
-## 动效核心
-- 画框用 4 条实体色带（非 border 属性），厚度 0→60px snappy 19f
-  长出（第 2 帧就有可见框）；洞口是 22px 圆角（四角补色块），色带叠一层
-  顶亮底暗的薄釉；翻色 = 同一帧换 background，帧确定
-- 产品窗口（1560×864，原生像素布局）spring(damping 15, stiffness 115)
-  从下方 660px + 前倾 18°→0 + scale 0.88→1 落进框内（帧 10 起，画框长出
-  中段），下落按速度纵向运动模糊，阴影随高度 70→22 收紧
-- 动机：光标 56–80f 弧线滑向标题栏 Design | Dev 开关，80 按下、84 松开 = 翻色帧
-- 翻色帧四件事同帧：画框换色 + 窗内布局 A→B 硬切（右栏浅色检查器→深色
-  CSS 面板、左栏图层→tokens、蓝选框→橘标注）+ 框带角标换字
-  （DESIGN→DEV MODE，右上 video-shotcraft 字标常驻，色带上用单色白版标志）+ 开关态
-- 翻色瞬间叠 3 帧径向白闪（0.6 起阶梯衰减，框带最亮）+ 画框厚度阻尼
-  弹跳（exp(-0.24t)·cos(0.95t)·12px）+ 内容 ~1% 顿挫，给"换挡"打击感；
-  余波：标注线 3f 错峰画出、数值胶囊过冲弹出
+## Core Motion
+- Build the frame from `4` solid bands (not CSS `border`) growing `0→60px` over `19f snappy`, visible from frame 2 with `22px` corners.
+  Switch `background` on one frame for exact deterministic cuts.
+- Product window (`1560×864`) enters at frame `10` via `spring(damping 15, stiffness 115)` from `660px` below, `18°→0`, and `scale 0.88→1`.
+  Apply speed-linked vertical blur while shadows tighten (`70→22`).
+- Cursor arcs into `Design | Dev` over `56–80f`, presses at `80f`, and releases on flip frame `84f`.
+- Frame `84` flips border color, cuts light layers to dark CSS tokens, updates `DESIGN → DEV MODE`, and flips the toggle.
+  A white `video-shotcraft` mark and wordmark stay locked at top right.
+- Layer a `3f` radial white flash (`0.6` decay), damped border bounce (`exp(-0.24t)·cos(0.95t)·12px`), and `~1%` dip with `3f`-staggered callouts.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
+## Parameter Table
+| Parameter | Typical Value | Tuning Notes |
 |------|--------|----------|
-| 画框厚度 | 60px（1080p），角标 30px 粗体全大写 | 太薄读作描边、角标也放不下可读字号；>64px 开始吃内容区 |
-| 画框生长 | 19f snappy，先于窗口 10f | 画框必须先立——内容先到画框后包读作补救 |
-| 窗口落位 | spring(damping 15, stiffness 115)，y 660→0 + rotateX 18°→0 + scale 0.88→1 | 落进"框内"是语义关键，落点必须完全在框带内侧 |
-| 翻色时刻 | demo 84f（光标松开帧）；停一拍（窗口落定后 ≥30f）再翻 | 落定没坐稳就翻，观众还没建立"蓝=当前模式"的编码 |
-| 白闪脉冲 | 3f，0.6→0.2 阶梯，径向（框带处最亮） | 帮眼睛登记"这一帧变了"；>4f 读作底色频闪，抢了翻色的戏 |
-| 厚度弹跳 | exp 衰减 cos，初幅 12px | 纯硬切略干；弹跳是"挡位卡进去"的机械回馈 |
+| Frame width | `60px` (`1080p`), bold uppercase `30px` tag | Thinner bands read as thin strokes and shrink tags. Over `64px` crowds UI. |
+| Frame growth | `19f snappy`, starts `10f` before window | Build the frame first so the wrapper looks planned instead of added late. |
+| Window landing | `spring(damping 15, stiffness 115)`, `y 660→0`, `rotateX 18°→0`, `scale 0.88→1` | Land fully inside the inner opening so the framing metaphor holds. |
+| Flip timing | Demo `84f` (cursor release), wait `>=30f` after land | Flipping early breaks the viewer's link between the first color and mode A. |
+| Flash pulse | `3f`, `0.6→0.2` stepped radial (brightest at border) | Signals the single-frame cut. `>4f` feels like background flicker. |
+| Border bounce | `exp` damped `cos`, `12px` initial punch | Adds mechanical gear-shift feel that pure hard cuts lack. |
 
-## 已知坑
-- demo 用手搓的设计工具窗口调校通过（框带角标是 video-shotcraft 标志 + 字标，画布上是一张 video-shotcraft 推广卡）——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 翻色必须真同帧：画框、窗内布局、角标文字三者错开哪怕 2f，"换挡"就散成三个小动画
-- 颜色编码要全片守约：蓝框段落里不许出现绿色主 UI 元素，编码被稀释后翻色就只是换色
-- 画框是包装层不是主角：全片翻色 ≤2 次，翻多了读作霓虹灯（P4 克制原则）
-- 两个模式的品牌色对比度要够（demo 钴蓝 #2F55FF / 橘红 #FF5B1F，色相对冲 + 明度差）；同明度邻近色翻了等于没翻
-- 窗内 UI 保持中性墨色，强调色只跟模式走（蓝段的选中态是蓝、橘段的标注是橘），否则编码被 UI 自身颜色稀释
-- 声音：翻色帧钉一声干脆的机械 click/换挡声，白闪与声同帧；画框生长段可静
+## Known Pitfalls
+- Demo uses custom tool UI (`video-shotcraft` border mark and canvas card). Verify parameters with real assets on first live use.
+- Sync frame color, inner layout swap, and tag text on one frame. Even a `2f` gap breaks the snap.
+- Keep mode color coding strict: never put mode B's main accent color inside mode A UI parts.
+- Limit full-border flips to twice per film to avoid neon-sign clutter (P4 restraint rule).
+- Pair opposite high-contrast hues (`#2F55FF` cobalt and `#FF5B1F` tangerine) so single-frame flips read clearly.
+- Keep inner UI neutral ink so active highlights adopt mode color cleanly.
+- Sound: land a sharp mechanical click on the flip frame synced with the white flash, and keep growth silent.
 
-## 参考实现
+## Reference Code
 demos/effects/brand-frame-snap/
-（BrandFrameSnap.tsx）
-原片出处：figma-devmode 0:28–0:32 + 0:43–0:47
+(BrandFrameSnap.tsx)
+Source clip: figma-devmode 0:28–0:32 + 0:43–0:47

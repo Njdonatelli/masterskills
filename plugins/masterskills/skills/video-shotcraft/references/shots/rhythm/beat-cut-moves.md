@@ -1,50 +1,37 @@
 ---
 name: beat-cut-moves
-一句话: 硬切当节拍乐器——连闪定格：三次白闪各硬切同一画面的一个裁切（全景→卡片→特写），快门余韵沉降后停在特写收束
-适用: 高光段落把"切"本身打成鼓点；颁奖连拍式的仪式感、关键信息的加冕
-时长: 全程 140f ≈4.7s（活素材 30f + 三闪 + hold 70f）
-能量: 高
-标签: transition
+summary: Hard cuts act as percussion. Three white flashes cut between progressive crops of one subject before settling into a long freeze.
+use: High-impact highlight beats using hard cuts as rhythmic hits, award-style freeze bursts, or key metric emphasis.
+duration: 140f total (approx. 4.7s: 30f live footage + three flashes + 70f hold)
+energy: High
+tags: transition
 ---
 
-## 意图
-库内节奏词汇一直只管"一条运动内"的速率（speed-ramp-freeze 是同一条 take
-里定格再解冻）和"落定后停多久"（R 系呼吸判例），没有词管**多镜之间切点
-怎么排**。本卡补这一块：硬切不做任何过渡，切点间隔本身就是乐谱——
-三次白闪、间隔渐紧（22f→18f），读作快门连拍（A）。与 R 系不
-冲突：R 管落定后的停，本卡管切点排布，切串结束必须接足量 hold 把
-呼吸还回去。注意这是刻意的例外——节奏偏好判例是单向"放慢"，硬切
-串切得越狠，切完的 hold 要比平常更长。
+## Intent
+Existing rhythm cards control speed within one take (`speed-ramp-freeze`) or post-settle holds (`R` rules). This card controls multi-cut timing. Zero-transition hard cuts turn cut timing into percussion as three white flashes tighten intervals (`22f->18f`) like camera shutters. Follow the burst with an extended static hold to restore breathing room.
 
-## 选型
-| 式 | 做法 | 适用 |
-|----|------|------|
-| A paparazzi-flash 连闪定格 | 三次白闪各硬切同素材不同裁切（全景→卡片特写→「Take 1」特写），闪前对焦框锁定下一张裁切，快门余韵沉降，第三闪停在特写收束（demo：video-shotcraft 的「Shot of the Year」奖牌卡，背板是 video-shotcraft 标志 / 字标平铺） | 高光时刻仪式感：颁奖连拍、关键数字 / 关键句的加冕 |
+## Style Selection
+| Style | Method | Use |
+|---|---|---|
+| A. `paparazzi-flash` | Three flashes hard-cut between crops (wide, card, `"Take 1"` detail). Aiming brackets lock each crop before flash, recoil settles, and flash 3 freezes (`video-shotcraft` `"Shot of the Year"` card). | Highlight punctuation: rapid award snaps, key metrics, or headline statements. |
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 三闪切点 | 30/52/70（间隔 22f→18f 渐紧），闪前 30f 慢推"活素材"（背板上别家相机的小闪光）衬托闪后定格 | 闪前必须是活的，全片死素材三闪读不出"定格" |
-| 白闪层 | 每闪 opacity 0.95→0 走 4f ease-out 衰减；闪帧 ±2px seed 哈希全屏抖动 | 0.95 起步才有闪光灯的爆点；衰减 >6f 变柔光转场，失去快门感 |
-| 快门余韵 | 切入视图 scale 1.03→1 走 6f ease-out 回落 + −16px 沉降归零 | 余韵是"被拍到晃了一下"；去掉后三闪读作幻灯片翻页 |
-| 三裁切 | 同一画面换 CSS zoom 焦点：1.0 全景 / 1.6 卡片 / 2.8 特写（「Take 1」） | 层层逼近有叙事方向；乱序（特写→全景→特写）读作剪错；裁切边缘别切到半行字 |
-| 对焦预备 | 下一闪前 8f 对焦框从 1.3 倍收到下一张裁切范围（屏幕坐标投影），闪前 3f 转香槟色锁定 | 这是"预备拍"：观众提前知道下一张拍哪里，闪光才像被按下的快门 |
-| 末段收束 | 第三闪后特写 hold 70f，只有 1→1.015 极缓推近 + HUD「SAVED」淡入 | 三闪是重击，hold 要给足平常两倍以上；定格是照片，不加画内运动 |
+## Parameters
+| Parameter | Typical Value | Tuning Notes |
+|---|---|---|
+| Flash cuts | Frames `30/52/70` (`22f->18f` gaps) after `30f` live motion (subtle backdrop flashes) | Keep motion active before flash 1, or freeze flashes lose freeze contrast. |
+| White flash | `opacity 0.95->0` over `4f` (`ease-out`) + deterministic `+/-2px` jitter | Start at `0.95` for punch. Decay over `6f` turns into a soft dissolve. |
+| Shutter recoil | Entering crop drops `scale 1.03->1` over `6f` (`ease-out`) + `-16px->0` settle | Recoil adds camera punch. Removing recoil makes flashes feel like slide changes. |
+| Three crops | Change CSS `zoom` focus on one asset: `1.0` wide, `1.6` card, `2.8` detail | Escalate strictly inward. Out-of-order crops break logic. Avoid clipping text edges. |
+| Focus cue | `8f` pre-flash, brackets shrink `1.3x` onto next crop and turn champagne `3f` early | Signals the next crop target so each flash reads as a shutter press. |
+| End hold | Hold final crop `70f` with `1->1.015` subtle advance and `"SAVED"` HUD fade | Double normal hold length after rapid cuts. Keep the frozen frame still. |
 
-## 已知坑
-- **demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验**
-- **声音强依赖**手法：切点必须钉在音轨拍点上，每闪一声快门咔嚓，
-  无声版只剩画面乱跳；钉帧走 sound-design.md §4.5 相对 shot 起点，不钉绝对帧
-- 三个裁切要是"同一画面的层层逼近"而非三个无关画面——观众要在连闪
-  中始终认得这是谁；跨产品/跨场景的素材别用这式
-- 切串全片 ≤1 次（P4 克制原则）：这是全片最响的一记，第二次出现
-  第一次就白打了
-- 节奏偏好判例是单向"放慢"，本卡是刻意例外——切完的 hold（70f）
-  是底线不是建议，宁多勿少
-- 真硬切 = frame 落区间渲染对应视图，无任何过渡帧；手滑加 2f 交叉
-  淡化就不是硬切了，节拍感立即糊掉
+## Known Pitfalls
+- Demo tuning used grayscale placeholder assets. Verify parameters with real assets on first production use.
+- Sound alignment is mandatory. Pin each cut to BGM beats and shutter clicks relative to shot start (`sound-design.md` §4.5), never absolute frames.
+- Keep all three crops inside one recognizable scene so viewers preserve spatial context. Never jump across unrelated screens or products.
+- Limit to max 1 sequence per film (Rule P4 restraint). Repeating this climax weakens its punch.
+- Treat the `70f` hold as a strict minimum floor. Rapid hard cuts require generous recovery time.
+- Switch views on the exact cut frame with zero overlap. Even a `2f` cross-fade destroys hard-cut percussion.
 
-## 参考实现
-demos/rhythm/beat-cut-moves/
-（PaparazziFlash.tsx）
+## Reference Implementation
+`demos/rhythm/beat-cut-moves/PaparazziFlash.tsx`

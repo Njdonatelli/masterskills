@@ -1,50 +1,42 @@
 ---
 name: list-reveal
-一句话: 垂直菜单 6 项按 10f 的间隔依次 scale 找位、软 back 轻微过冲落定，同时整个列表容器全程匀速上移——逐项入场与整体漂移是两层不相干的运动
-适用: 导航/侧边栏/设置面板的入场；任何"界面自己长出来"的 UI 段落，也适合做旁白铺垫时的低能量底
-时长: 约 4s（120f@30fps）
-能量: 低（稳定节拍，无峰值；靠漂移维持画面不死）
+summary: Six vertical menu rows stagger every 10f via scale-led landing with gentle overshoot. Meanwhile, the parent list container drifts upward continuously at constant speed on an independent layer.
+use: Navigation, sidebar, or settings panel entries, UI self-build beats, or low-energy beds under voiceover.
+duration: About 4s (120f@30fps)
+energy: Low (steady beat without peaks, constant drift avoids static freeze)
 ---
 
-## 意图
-列表逐项淡入是最容易做得死板的一类动效：每项动完就停，画面在两项之间是完全静止的。
-这张卡的解法是给容器加一层与逐项入场无关的慢速漂移——局部在"找位"，整体在"呼吸"。
-观众读得清每一项，同时画面从头到尾没有一帧是钉死的。
+## Intent
+Staggered list entries turn rigid when rows freeze right after landing, leaving dead pauses between steps. This card adds slow continuous drift on the parent container decoupled from item entries. Rows lock into slots locally while the panel breathes continuously, keeping text legible and every frame alive.
 
-## 动效核心
-- 两层运动完全解耦：容器 `translateY(DRIFT/2 − DRIFT·f/(N−1))` 只吃全局帧，是贯穿全片的匀速漂移
-  （demo：1920 坐标下总 96px，+48 → −48，≈0.8px/f）；每项只吃自己的局部窗口，互不参与对方的计算
-- 逐项入场：起点 `2 + i·10f`、窗口 24f，stagger 10f 比常规 UI stagger 慢一档——这是"读得完"的间隔，
-  不是"快速铺开"的间隔；窗口是 stagger 的 2.4 倍 → 相邻 2–3 项同时在动，队列连绵
-- 找位动作是 scale 主导：`scale(0.82 → 1)` 配 `translateY(44 → 0)` + 对焦模糊 8px → 0，
-  观众感知到的是"从虚到实、从小长到位"，而不是"从下面飞上来"
-- 软过冲 `bezier(0.3, 1.18, 0.5, 1)`（~1.5%）——量很小，作用是把落位那一帧从"停"变成"扣住"
-- 跟随：图标晚 2f、右侧快捷键 / 徽章晚 4f 落定；透明度 `min(1, lin·2.2)`，行程 45% 就已全实
-- 当前项（Home）是全片唯一的高亮：瓷白实心条 + 落位后一次扫光（Q4）；其余项为深石墨面 + 发丝线
+## Motion Core
+- Decouple both layers: drive container `translateY(DRIFT/2 − DRIFT·f/(N−1))` from global frame time (`96px` at 1920 native, `+48 → −48`, ≈`0.8px/f`). Each item reads its own local window with zero cross-coupling.
+- Stagger rows at `2 + i·10f` across `24f` windows. `10f` runs slower than standard cascades so viewers read each label. `24f = 2.4 × stagger` keeps `2–3` rows overlapping in flight.
+- Scale leads landing: combine `scale(0.82 → 1)`, `translateY(44 → 0)`, and `8px → 0` focus blur. Rows sharpen and expand into place instead of flying from far below.
+- Subtle overshoot `bezier(0.3, 1.18, 0.5, 1)` (~`1.5%`) turns stiff stops into soft locks.
+- Follow-through: icons settle `2f` later, right shortcuts and badges settle `4f` later. Opacity hits `1` at `45%` travel (`min(1, lin·2.2)`).
+- Highlight only the active row (`Home`): solid porcelain fill plus one light sweep after landing (Q4). Keep inactive rows on dark graphite with hairlines.
 
-## 参数表（demo 为 1920×1080 原生坐标）
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 项数 | 6（Home…Sign out） | 末项 52f 起、76f 落定，尾部留 ~44f 给观众收尾；>8 项必须压 stagger，否则末项吃到收尾 |
-| stagger | 10f/项 | 10f 是"逐项读得完"；压到 4f 变成一次铺开（另一种手法），拉到 16f 以上节拍会散 |
-| 单项窗口 | 24f | 窗口比 stagger 长 2.4 倍 → 相邻项重叠；两者相等会变成一项一项硬接 |
-| 起始 scale | 0.82 | "已经能认出是个条目"的尺度；<0.5 读作从零弹出，和 pop 类手法混淆 |
-| 起始位移 / 模糊 | 44px / 8px | 位移必须小于行距（92px 行高 + 14px 间距），否则项与项之间穿插 |
-| 过冲 | 软 back ~1.5% | 要小到几乎读不出来；换 spring 或加大过冲，6 项连续抖会显得廉价 |
-| 容器漂移 | 全程匀速 96px（≈0.8px/f） | 总量是单项位移的 2 倍、速度慢一个数量级——读作"画面在呼吸"；速度接近单项入场速度时两层运动混为一件事 |
-| 透明度斜率 | `min(1, lin·2.2)` | 降到 1 会看到半透明项叠在背景上，暗场下尤其脏 |
+## Parameters (Demo Uses 1920×1080 Native Coordinates)
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| Item count | `6` (`Home`…`Sign out`) | Item 6 starts `52f` and lands `76f`, leaving ~`44f` closing read hold. Past `8` items, tighten stagger. |
+| Stagger | `10f` per row | `10f` supports per-row reading. `4f` groups into one burst. `16f+` breaks rhythm. |
+| Row window | `24f` | `2.4x` stagger overlaps neighbors continuously. Equal lengths split into isolated one-by-one beats. |
+| Start scale | `0.82` | Large enough to resemble a menu row immediately. Below `0.5` resembles an abrupt zero pop. |
+| Start offset / blur | `44px` / `8px` | Keep offset under row pitch (`92px` height + `14px` gap) so entering rows never cross neighbors. |
+| Overshoot | Soft `back` ~`1.5%` | Keep barely visible. Heavy springs across `6` rows shake cheaply. |
+| Container drift | Full-clip constant `96px` (≈`0.8px/f`) | Doubles row travel at 1/10th speed so canvas breathes. Matching row speed merges both layers into one jump. |
+| Opacity slope | `min(1, lin·2.2)` | Lowering slope to `1` creates muddy overlaps on dark grounds. |
 
-## 已知坑
-- 容器漂移是匀速且贯穿全程，末帧停在 −48px 而不是 0——这个动效**末帧不回位**。
-  要循环播放或与后一镜对齐位置，得把漂移换成收束曲线，或在末段补一个反向缓收
-- 项数变化必须重算 stagger：末项起点 `2 + (n−1)·10f`，再加 24f 窗口，要给收尾留 ≥30f
-- 行宽 700px、标签 `nowrap`——中文或更长的英文标签会顶到右侧快捷键，换文案要同步加宽；
-  列表总高 ~644px，加项前先算漂移后首末项是否仍在安全区内（demo 漂移范围 y 188–928）
-- 漂移方向（向上）与逐项位移方向（44px→0，也是向上）同向。这是有意的（同向叠加更顺），
-  但两者速度量级必须保持一个数量级差距，否则读作"一起往上飘"而非两层
-- 右侧标题要等列表铺到一半（46f）才进：开场只给列表一个主角（Q5），不然观众在两处之间来回找
-- 图标是单色线性图标，只有当前项用实心高亮、未读徽章用点缀色；浅色界面下描边和阴影都要重调
+## Known Pitfalls
+- Continuous drift finishes at `−48px` instead of `0`, so **start and end frames do not loop**. Replace constant drift with a return curve when looping or matching positions into the next shot.
+- Recompute stagger whenever item count changes: last item starts `2 + (n−1)·10f` plus `24f` window. Keep `≥30f` closing margin.
+- `700px` rows use `nowrap` labels. Longer English or Chinese labels hit right shortcuts unless widened. Total height (~`644px`) drifts across `y 188–928`. Check safe zones before adding rows.
+- Upward drift matches upward item direction (`44px→0`) intentionally for flow, provided an order-of-magnitude speed gap separates both layers.
+- Delay the right headline until half the list arrives (`46f`) so opening frames hold one focus (Q5).
+- Monochrome line icons keep only the active row solid and badge accented. Light themes require re-tuning stroke contrast and shadows.
 
-## 参考实现
+## Reference Source
 demos/ui-entrance/list-reveal/
-（ListReveal.tsx：graphite 暗场，左列表 + 右侧 120px 标题的侧边栏海报）
+(ListReveal.tsx: `graphite` dark background, left sidebar list beside `120px` right headline)

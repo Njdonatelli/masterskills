@@ -1,55 +1,40 @@
 ---
 name: draw-svg-trace
-一句话: 描边生长圈注——一条带笔头的墨线沿元素轮廓跑一圈把它"画"出来，闭合瞬间闪黑交棒、内容淡入；同套路可给标题画下划线
-适用: 单个卡片/图表/标题的被点名入场；元素级手法（整页级蓝图描线归 wall-reveal-moves B 式）
-时长: 132f（预告 10f + 描边 40f + 闪黑交棒 16f + 下划线 18f + hold 40f，约 4.4s）
-能量: 中
-标签: typography
+summary: An ink stroke with a visible pen tip traces around an element outline. It flashes black at closure to reveal content, and repeats briefly to underline a keyword.
+use: Calling attention to one card, chart, or title, element-level trace (use `wall-reveal-moves` Variant B for full-page blueprints).
+duration: 132f (10f cue + 40f trace + 16f flash handoff + 18f underline + 40f hold, about 4.4s)
+energy: Medium
+tags: typography
 ---
 
-## 意图
-"画出来"是纸墨审美里最顺手的入场隐喻：元素不是飞进来也不是淡进来，
-而是被一支看不见的笔当场描出来。库内 wall-reveal-moves B 式已有整页
-蓝图版（全屏线框逐段画+区域点亮），本卡是它的**元素级特写版**——
-一条线、一个主体、一次闭合，笔头可见、方向可读，适合"接下来讲它"
-的点名时刻。第二用法是标题下划线生长：同一套路 18f 短版，给重点词
-一笔手绘强调，与马克笔审美 token 天然同族。
+## Intent
+Drawing elements live gives the clearest entry metaphor inside an ink-and-paper look. An invisible pen draws the object on screen instead of flying or fading it. `wall-reveal-moves` Variant B handles full-screen blueprints. This card focuses on **element-level close-ups**: one line, one subject, one closure, and a visible pen tip. An optional `18f` variant draws an underline beneath a keyword to share the same marker family.
 
-## 动效核心
-- **免测周长**：SVG rect/path 设 `pathLength={1}`，strokeDasharray="1"，
-  dashoffset 1→0（40f Easing.inOut(cubic)）——不用 getTotalLength
-- **笔头**：同一路径再叠三段渐细短 dash（0.04/6.4px → 0.024/8px → 0.011/9.6px），dashoffset = 笔头长 − p，
-  天然跑在最前；再加一颗按圆角矩形弧长精确定位的实心笔尖（带落影）；
-  没有笔头就只是"边框在变长"，有笔头才是"有人在画"
-- 预告：开场 0–12f 四角先长出裁切标记（印刷对位线，错峰 2f），底下是一层中心清晰、四周隐去的绘图纸点阵——
-  第 1 帧就有画面，观众先知道"这里要画一个东西"；闭合时裁切标记外弹 22px 并淡出
-- 闭合闪：50–52f 描边冲纯黑 + 6→11px 加粗，52–58f out 回落
-  ——白底上加深加粗，不用发光（判例）
-- 交棒：56–66f 描边层淡出、元素自身发丝边淡入；50f 起卡底上墨、卡片从贴地升起（阴影长出来），
-  内容自上而下 3f 错峰由虚到实 + 上浮，柱图错峰 1.5f 从基线长出——闭合即"画完了"，内容跟着"上色"
-- 第二用法：74–92f 给重点词「100%」画一笔朱红马克笔下划线（略带弧度的手绘路径，笔头跟随），画完常驻
+## Motion Core
+- **Skip perimeter measuring:** set `pathLength={1}` and `strokeDasharray="1"` on SVG `rect`/`path` nodes. Animate `dashoffset` `1→0` (`40f`, `Easing.inOut(cubic)`) without `getTotalLength`.
+- **Pen tip:** stack three tapering dashes on the path (`0.04/6.4px`, `0.024/8px`, `0.011/9.6px`) with `dashoffset = tipLen − p` to lead the stroke. Add a solid nib with drop shadow along rounded-rect arc length. This makes motion look hand-drawn instead of a growing border.
+- Lead-in cue: across `0–12f`, grow print crop marks at all four corners (`2f` stagger) over a faint dot grid. Frame 1 establishes the drawing surface immediately. Bounce crop marks outward `22px` and clear them upon closure.
+- Closure flash: across `50–52f`, turn stroke pure black and thicken `6→11px`, then ease back across `52–58f`. Darken and thicken instead of adding glow on white grounds (prior verdict).
+- Content reveal: across `56–66f`, vanish the trace layer while the element hairline appears. From `50f`, fill card ink, raise the card with shadow, and reveal rows top to bottom (`3f` stagger, unblur + rise). Grow bars from baseline (`1.5f` stagger).
+- Second use: across `74–92f`, draw a permanent vermilion marker underline under `"100%"`. Follow a curved path with a trailing nib.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 描边速度 | 一整圈 40f（10→50f，inOut cubic 起收有呼吸） | <28f 读不出"在画"，>60f 读作加载中 |
-| 主线 / 笔头 | 主线 6px；笔头三段渐细最粗 9.6px、笔尖 r 7.5 | 笔头≤主线粗细就消失在主线里 |
-| 闭合闪 | 2f 冲黑 + 加粗到 11px，6f 回落 | 没有这一下，"画完"没有句号 |
-| 主体尺寸 | 1120×660、圆角 28（描边 rx 同值） | 主体占画宽 ~58%，描边一圈才有"画了一个大东西"的分量；描边 rx 必须等于卡片圆角 |
-| 下划线版 | 18f out cubic 单向生长，12px 朱红、路径带 ±5px 手绘弧度，画完常驻 | 用在单个重点词；一屏 ≥2 条读作装饰线 |
-| 收尾 | 交棒完成后 hold 40f（92→132f），只留 0.9% 极缓推近 | R1 |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| Trace speed | Full loop `40f` (`10→50f`, `inOut cubic` start/end) | Below `28f` feels rushed instead of drawn. Above `60f` resembles a slow progress spinner. |
+| Line / nib | Main stroke `6px`, 3-step tip up to `9.6px`, nib `r 7.5` | Nib widths equal to or thinner than the main stroke disappear into the line. |
+| Closure flash | `2f` black flash + thicken to `11px`, `6f` return | Without closure impact, finished drawing lacks punctuation. |
+| Element size | `1120×660`, corner radius `28` (`rx` must match trace) | Occupying ~58% frame width gives scale weight. Match trace `rx` strictly to card radius. |
+| Underline use | `18f` `out cubic` one-way draw, `12px` vermilion, `±5px` arc | Restrict to one keyword. Two or more lines resemble decorative dividers. |
+| Closing hold | `40f` hold (`92→132f`) with `0.9%` slow zoom only | R1 |
 
-## 已知坑
-- demo 用手搓的 video-shotcraft 渲染报告卡（paper 纸墨 look，「Cuts on the beat / 100%」+ 逐镜头能量柱 + 标志字标署名）调校——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 与 wall-reveal-moves B 式（整页蓝图描线）同族互斥：同片二选一，
-  都上读作重复报幕
-- 描边路径必须与元素真实轮廓吻合（圆角 rx 一致）——线画的是 14px
-  圆角、元素是 8px，交棒瞬间错型穿帮
-- 真实素材上内容淡入别抢在闭合前：线还没画完内容先出来，"画"的
-  因果就断了
-- 一次点名画一个主体；同屏多元素排队各画一圈读作加载动画
+## Known Pitfalls
+- Demo uses a custom `video-shotcraft` render report card (`paper` ink look, `"Cuts on the beat / 100%"`, per-shot energy bars, wordmark). These parameters are initial values, not final production settings. Verify them with real assets before first production use.
+- Mutually exclusive with `wall-reveal-moves` Variant B (full-page blueprint trace). Pick one per video to avoid repeating trace effects.
+- Match trace geometry exactly to element outlines (such as `rx`). Tracing `14px` corners onto an `8px` card causes an obvious shape jump during handoff.
+- Delay real content opacity until outline closure finishes, or coloring precedes drawing and breaks cause-and-effect order.
+- Trace one element per callout. Queuing multiple traced boxes on one screen resembles a loading animation.
 
-## 参考实现
+## Reference Source
 demos/ui-entrance/draw-svg-trace/
-（DrawSvgTrace.tsx）
+(DrawSvgTrace.tsx)

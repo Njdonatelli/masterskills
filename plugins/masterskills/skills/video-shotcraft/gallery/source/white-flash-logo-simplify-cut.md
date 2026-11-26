@@ -1,41 +1,38 @@
 ---
 name: white-flash-logo-simplify-cut
-一句话: 液态金属质感的彩色词标静置流光，蓄力后从字心炸出一记白闪过曝，曝光回落时同一位置已是扁平版字标——一次闪白完成质感降维
-适用: 品牌段落收束（华丽演绎→干净定妆）；情绪从炫技切换到正式宣告的转场拍
-时长: 约 4s（120f@30fps；演出 0–34f · 蓄力 34–46f · 冲白 44–54f · 曝光回落 54–76f · 锁定 72–96f · hold 至 120f）
-能量: 中高（一次脉冲式重音，前后都是静场）
+summary: A multi-color liquid-metal wordmark shimmers, blasts into a white flash, and reveals a flat wordmark at the exact same spot as exposure fades.
+use: Brand section lockup shifting from flashy visual performance into formal identity announcement.
+duration: Approx. 4s (120f at 30fps: shimmer 0-34f, buildup 34-46f, flash 44-54f, recovery 54-76f, lock 72-96f, hold to 120f)
+energy: Medium-high (single flash accent framed between calm opening and closing states)
 ---
 
-## 意图
-先给足华丽（虹彩液态金属在字面上流动、一次斜向高光扫过），再用一次白闪把它"净化"成扁平单色字标——观众读到的是"演出结束，这就是它的正式形象"。降维是修辞：从感性质感切到理性识别。两版同字号同位置，读作"同一个字标被净化了"，不是换了张图。
+## Intent
+Display visual spectacle first—iridescent liquid metal flowing across letters under one diagonal highlight—then simplify the exact wordmark via white flash into flat branding. Matching font size and position makes the flash read as distilling one identity rather than swapping slides.
 
-## 动效核心
-- 液态层（demo 词标是 video-shotcraft 字标「video-shotcraft」，字标字体 190px 700 字重、全小写，中心 y=500）：一个 span 叠四层背景并全部 `background-clip:text`——
-  ①虹彩底色 `background-size:300%` 每帧 1.1% 缓流 ②纵向体积（顶亮底暗）③字腰镀铬反光带 ④斜向高光
-  6–34f 扫过一次（Q4：只给主角一次、裁进字形）；字下同色 bloom（blur 38px）+ 地面翻转倒影（0.22、渐隐 mask）；整幅 0–44f 缓推 1→1.035
-- 蓄力 34–46f（EASE.exit 越来越快）：字标 brightness 1→1.7、bloom 加强；一条横向变形眩光从字心拉开（宽软光晕 + 4px 细亮核，核两端渐隐）
-- 冲白 44–50f：径向白团从字心撑满全屏（半径 80→1580px，二次 ease-in，后 3 帧肉眼可见地吞掉字标）；50–54f 纯白 hold（呼吸位），并在 50f 全白时换场
-- 曝光回落 54–76f：白层 1→0（quint-out，先快后慢，像眼睛适应强光）——底下扁平字标早已在位，只做 1.03→1 对焦收束
-- 锁定：琥珀 96px 短线 72–86f 从中间画出、字标上方镜刻标志 74–96f 描出（取景框先揭开、琥珀斜切后划入）、品牌短句「Frame motion. Craft the shot.」逐词升起（78f 起）；96–120f 极缓前推 1→1.01
+## Motion Core
+- Liquid layer (`video-shotcraft`, `190px`, `700`, lowercase, `y=500`): stack four `background-clip: text` fills on one `span`. Render rainbow flow (`300%`, `1.1%/f`), vertical shading, chrome band, and one `6-34f` diagonal pass (Rule Q4). Add `38px` bloom and `0.22` floor reflection while advancing `1->1.035` (`0-44f`).
+- Buildup (`34-46f`, `EASE.exit` acceleration): raise brightness `1->1.7`, strengthen bloom, and stretch an anamorphic horizontal flare (`soft glow + 4px core`) from center.
+- White flash (`44-50f`): expand a radial white burst from wordmark center (`80->1580px`, `t^2` `ease-in`, swallowing text over last `3f`). Hold solid white `50-54f` and switch scenes at `f50`.
+- Exposure recovery (`54-76f`): fade white veil `1->0` (`quint-out`, fast initial drop) revealing the flat wordmark settling `1.03->1`.
+- Brand lock: draw `96px` amber rule from center (`72-86f`) and trace Frame Chisel mark above (`74-96f`). Raise `"Frame motion. Craft the shot."` (`78f+`) and advance `1->1.01` across `96-120f`.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 冲白窗口 | 44–50f 径向撑满（t² ease-in）+ 50–54f 纯白 | 冲白必须"快进"；整屏均匀淡入读作剪辑软切，从字心炸出才读作"字在发光过曝" |
-| 蓄力 | 34–46f，brightness ×1.7 + 横向眩光 | 砍掉蓄力则白闪没有预兆、像丢帧；眩光核加 box-shadow 会带一圈暗边（实测） |
-| 曝光回落 | 54–76f，白层 quint-out 退去 | 用扁平字标淡入代替回落，会出现"白底上浮出一个字"的二次动作；回落让字标"一直在那儿" |
-| 扁平入场 | 1.03→1（snappy，52–78f） | >1.06 读作字标弹出；同时做淡入就和回落叠成两次揭示 |
-| 字标尺寸 | 液态 / 扁平同为 190px、同中心（15 字符字标按画宽压的字号；4 字母短词可放到 300px） | 两版位置或字号不同，读作换皮不换人 |
-| 品牌常量 | `PAPER` / `FLAT_INK` / `FLAT_ACCENT`（块顶定义；demo 已收编为 video-shotcraft 的剪辑纸 / 片场墨 / 镜琥珀） | 换成项目品牌色即完成收编；液态层虹彩一般保留（它是"演出"不是品牌）；标志只在扁平段出现、不上液态质感（品牌规范禁渐变/发光） |
+## Parameters
+| Parameter | Typical Value | Tuning Notes |
+|---|---|---|
+| Flash window | `44-50f` radial expansion (`t^2` `ease-in`) + `50-54f` pure white | Accelerate flash expansion from center. Flat fades look like soft dissolves rather than light overload. |
+| Buildup | `34-46f`, `brightness x1.7` + horizontal flare | Omitting buildup turns flashes into dropped frames. Avoid `box-shadow` on flare cores, which leaves dark fringes. |
+| Recovery | `54-76f`, `quint-out` white veil fade | Fading the flat logo upward looks like two separate appearances instead of unveiling one stationary mark. |
+| Flat settle | `1.03->1` (`EASE.snappy`, `52-78f`) | Above `1.06` looks like a new pop entrance rather than optical focus settling. |
+| Wordmark match | Exact `190px` size and center across both states (`300px` for `4`-letter names) | Any shift in size or baseline breaks single-entity continuity. |
+| Brand constants | `PAPER` / `FLAT_INK` / `FLAT_ACCENT` (`video-shotcraft` paper, ink, amber) | Swap brand colors in production while keeping rainbow performance hues. Keep final mark flat without gradients or glow. |
 
-## 已知坑
-- 换场发生在 50f 全白帧（暗场与纸面二选一渲染），白层不能在 50f 前退——否则两场同时可见
-- `WORD` = `BRAND.name`（15 字符），换词需同步调字号 `FS`；液态层 / bloom / 倒影 / 扁平层四处共用 `wordStyle` 与 `wordText`
-- 字标带 +0.03em 字距时「ft」两道横笔恰好相接，大字号下接缝露出一条抗锯齿亮线——demo 让 f 后字距归零、两笔重叠
-- 冲白配 SFX 是必选项（impact/whoosh-bright 类），无声的白闪读作素材丢帧
-- 高光必须裁进字形（background-clip:text）——做成盖在字上的径向光斑会溢出字形、在黑底上糊成白雾（Q4 光溢出）
-- 后半场底色是亮纸面——若下一镜是暗场需另接转场，或复用本卡结尾直切
+## Known Pitfalls
+- Swap dark liquid for bright paper strictly on pure white frame `50f`. Keep white opacity at `1.0` until `50f` so neither scene leaks.
+- `WORD` maps to `BRAND.name` (`15` chars). Resize `FS` for other lengths and share `wordStyle` and `wordText` across all four layers.
+- At `+0.03em` tracking, crossbars on `f` and `t` touch at `190px` and expose an antialiased seam. Zero tracking after `f` so crossbars overlap properly.
+- Pair flash peak with solid `impact` or `whoosh-bright` SFX. Silent white flashes look like corrupt video frames.
+- Keep highlights strictly inside `background-clip: text`. Overlay radial blobs spill white fog onto dark stages (Rule Q4).
+- Closing bright paper stages require an explicit transition (or matching direct cut) if followed by a dark-stage shot.
 
-## 参考实现
-demos/transition/white-flash-logo-simplify-cut/
-（WhiteFlashLogoSimplifyCut.tsx）
+## Reference Implementation
+`demos/transition/white-flash-logo-simplify-cut/WhiteFlashLogoSimplifyCut.tsx`

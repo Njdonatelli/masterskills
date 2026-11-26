@@ -1,66 +1,43 @@
 ---
 name: pill-chip-slot-cycle-handled
-一句话: 白底句式 "Your `chip` Handled" 里深色胶囊内词竖向滚轮轮换，胶囊宽度按预量文本宽插值平滑伸缩、两侧文字被自然挤开收拢，胶囊上下露出 13% 透明度的灰色幽灵项
-适用: "我们替你搞定 ___" 这类句式卖点；SaaS 功能列举的一句话收口；浅底品牌片主视觉一拍
-时长: 约 5.0s（150f@30fps：静置 → 3 次切换（0.25/0.47/0.69）→ 尾部静置）
-能量: 中（三拍稳定节拍，宽度伸缩是唯一的连续运动）
+summary: On a white background, words inside a dark pill roll vertically in `"Your chip Handled"`. Pill width interpolates across pre-measured text widths so flanking words glide apart as ghost items appear at 13% opacity.
+use: "\"We handle ___ for you\" claims, single-line SaaS feature summaries, or light-background hero beats."
+duration: About 5.0s (150f@30fps, static hold, 3 switches at 0.25/0.47/0.69, closing hold)
+energy: Medium (three steady beats with continuous width change)
 ---
 
-## 意图
-词槽轮换有两派：让句子躲开变化（宽度固定的滚轮），或者让句子**接受**
-变化（胶囊撑宽、两侧文字被挤开）。这卡是后者，代价是必须把宽度算准，
-回报是句子读起来活的——"Your" 和 "Handled" 被推着走，观众感到胶囊里
-的词有分量。上下露出的灰色幽灵项是第二个记号：它明示"这是个可以滚的
-列表"，让观众预期还有下一个词。
+## Intent
+Slot cycling follows two methods. You can freeze the sentence behind a fixed wheel. Alternatively, let the sentence **adapt** as the pill widens and pushes flanking words. This card uses the adaptive method. Computing widths precisely rewards you with responsive typography. `"Your"` and `"Handled"` shift smoothly and give the pill physical weight. Dim gray ghost items above and below also signal a scrollable list so viewers expect more items.
 
-## 动效核心
-- 宽度预量：setup 期用隐藏 `<span>` 逐词量 `offsetWidth`，各加 74px 内边距
-  存成 `widths[]`（带 `o.w.length·13` 兜底，防 setup 时未挂载量不到）
-- 位置量 `pos` 由 3 段窗累加：切换点 `[0.25, 0.47, 0.69]`，每窗 0.12
-  （≈18f），缓动 `E.inOutCubic`——**两头都缓**，对应"滚轮起步与停稳"
-- 内列 `colIn` 竖移 `-pos·48`px（行高 48 = 胶囊高）；胶囊宽度取
-  `lerp(frac, widths[ci], widths[ci+1])`，**帧内插值**所以伸缩是连续的，
-  两侧 `flex:none` 的文字被 flex 布局自然挤开
-- 幽灵项在胶囊外（chipWrap 内）上 -38px / 下 58px，取 `near = round(pos)`
-  的前后邻居文本，随滚动微移 `(pos-near)·48·0.5`（**半速视差**，比胶囊内
-  的词慢一半，才像"外圈"）
-- 幽灵项透明度 `0.13 · (0.4 + settle·0.6)`，`settle = 1 - min(1, |pos-near|·3)`
-  ——滚动中途更淡、落定时最清楚
-- 每行内是 emoji + 词的两段结构（emoji 18px、词 700 22px 白字），
-  胶囊 `#1a1c24` 底 + `0 8px 24px rgba(20,22,40,.22)` 投影 + `overflow:hidden`
+## Motion Core
+- Width pre-measurement: during `setup`, measure `offsetWidth` of each word via hidden `<span>` elements. Add `74px` padding and store in `widths[]` (include fallback `o.w.length·13` if unmounted).
+- Accumulate position `pos` across `3` windows at switch points `[0.25, 0.47, 0.69]`, each `0.12` wide (≈`18f`) with `E.inOutCubic`. **Ease both ends** to match a mechanical wheel start and stop.
+- Shift inner column `colIn` vertically by `-pos·48`px (line height `48` matches pill height). Interpolate pill width via `lerp(frac, widths[ci], widths[ci+1])` **per frame** so width adjusts continuously while `flex:none` side text shifts directly in flex layout.
+- Place ghost items outside the pill inside `chipWrap` at top `−38px` and bottom `58px`. Pull neighbor text around `near = round(pos)` and offset by `(pos-near)·48·0.5` (**half-speed parallax**, half inner speed, to suggest an outer drum).
+- Drive ghost opacity with `0.13 · (0.4 + settle·0.6)`, where `settle = 1 - min(1, |pos-near|·3)`, so ghosts dim mid-roll and sharpen at rest.
+- Each row pairs an `18px` emoji with `22px` `700`-weight white text inside a `#1a1c24` pill (`0 8px 24px rgba(20,22,40,.22)` shadow and `overflow:hidden`).
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 词表 | 4 词 + emoji（Shots/Camera/Sound/Renders——video-shotcraft 包办的镜头/运镜/音效/渲染），3 次切换 | 词长差决定挤开幅度的观感：demo 最短 5 字母最长 7 字母；差 >2 倍胶囊跳变太猛，句子重心左右甩 |
-| 切换点 | `[0.25, 0.47, 0.69]`，窗 0.12（≈18f） | 段间约 0.10（≈15f）静置读词；起手 0.25 前的静置让观众先认出句式 |
-| 缓动 | `E.inOutCubic` | 两头缓才像滚轮起停；outCubic（只后缓）读作被甩上来，胶囊宽度也会跟着突变 |
-| 胶囊 | 高 48px、圆角 99、`#1a1c24`、宽 = 文本宽 + 74 | +74 是左右内边距 + emoji 位；<50 词贴边，>100 胶囊胖成按钮 |
-| 幽灵项 | 上 -38 / 下 58px，基础透明度 0.13 | 0.13 是"看得见但不抢"的甜点；>0.25 读作三行并列文字，不是幽灵；删了列表暗示就没了 |
-| 幽灵视差 | `(pos-near)·48·0.5`（半速） | 半速是"外圈更远"的立体感来源；同速则三行像一整块滑动，幽灵失去意义 |
-| 句子字号 | 两侧 30px/800、胶囊内 22px/700 | 胶囊内比句子小是正确层级（徽章依附句子）；等大或更大就读作两个标题打架 |
-| 配色 | 底 `#fbfbfd`、句子 `#15171d`、胶囊白字 | 浅底 + 单一深色块是本卡的身份证；深底版会让胶囊消失，需整套重配 |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| Word list | 4 words + emojis (`Shots`/`Camera`/`Sound`/`Renders`), 3 switches | Length variance sets jump size. Demo spans `5` to `7` letters. Over `2x` length jump snaps the pill violently and jerks sentence balance. |
+| Switch points | `[0.25, 0.47, 0.69]`, window `0.12` (≈`18f`) | Leaves ~`0.10` (≈`15f`) static read holds between shifts. Holding until `0.25` lets viewers read the pattern first. |
+| Easing | `E.inOutCubic` | Ease on both ends mimics wheel start and stop. `outCubic` snaps upward and jerks pill width abruptly. |
+| Pill geometry | Height `48px`, radius `99`, `#1a1c24`, width = text + `74` | `+74` covers horizontal padding and emoji space. Below `50` crowds edges. Above `100` bloats the pill into a giant button. |
+| Ghost items | Top `−38` / bottom `58px`, base opacity `0.13` | `0.13` stays legible without competing. Above `0.25` resembles three stacked rows. Removing ghosts erases the list cue. |
+| Ghost parallax | `(pos-near)·48·0.5` (half speed) | Half speed creates outer-ring depth. Equal speed slides all three rows together like one flat block. |
+| Font size | Side text `30px/800`, pill text `22px/700` | Smaller pill text keeps badge hierarchy below the sentence. Equal or larger pill text makes two titles compete. |
+| Color palette | Ground `#fbfbfd`, text `#15171d`, white text inside pill | Dark badge on light ground defines this look. Dark themes hide the pill and require full redesign. |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- **宽度靠 setup 期 `offsetWidth` 实测**：字体没加载完时量到的是回退字体
-  的宽度，胶囊会偏窄或偏宽——移植时须确保 webfont 就绪后再量，或改用
-  离屏 canvas `measureText`；`length·13` 那条兜底只保证不崩，不保证准
-- 词长差要控制在 2 倍内：宽度自适应是本卡的卖点也是风险，
-  5→8 字母（如 `Sales`→`Workflow`）这一跳已经是可接受上限，再大句子两侧甩得晃眼
-- 两侧文字必须 `flex:none`：不然 flex 会去压缩它们而不是移动它们，
-  "挤开"变成"字被压扁"
-- 幽灵项文本取 `round(pos)` 的邻居，所以在切换的正中间（pos=x.5）会
-  **跳一次文本**——被 `settle` 压到最淡时发生，肉眼基本不可察；但若把
-  透明度调高到 0.25+，这一跳就会露出来
-- emoji 在不同平台字形宽度不一（尤其 `⚙️` 带变体选择符），会让实测宽度
-  漂移几像素；实战建议换成项目自己的单色图标，别依赖系统 emoji
-- 与 vertical-word-roll-blur-cycle 分工：那卡宽度固定、裸词、带滚筒 blur
-  （词是句子成分），本卡宽度自适应、深色胶囊、带幽灵项（词是徽章）——
-  同片只留一个；声音上三次落定是三个节奏点，配轻质开关/胶囊贴合音，
-  连发交替双样本，配法纪律见 sound-design.md
+## Known Pitfalls
+- The demo uses grayscale and placeholder assets. These parameters are initial values, not final production settings. Verify them with real assets before first production use.
+- **Width relies on `offsetWidth` during `setup`.** Measuring before webfonts load captures fallback widths and mis-sizes the pill. Wait for webfonts or use off-screen canvas `measureText`. The `length·13` fallback only stops crashes, not width errors.
+- Keep word length differences within `2x`. Adaptive width creates charm and risk. Jumping from `5` to `8` letters (such as `Sales` to `Workflow`) hits the upper limit before flanking words whip visually.
+- Keep `flex:none` on flanking text. Otherwise flex squashes flanking words instead of shifting them sideways.
+- Ghost text reads neighbors of `round(pos)`, swapping once at midpoint (`pos=x.5`). At `0.13` opacity, `settle` hides this swap. Raising ghost opacity to `0.25+` exposes the jump.
+- Emoji glyph widths vary across platforms (especially `⚙️` with variation selectors) and shift widths by several pixels. Replace system emojis with monochrome custom icons in production.
+- Split role from `vertical-word-roll-blur-cycle`: that card uses fixed width, bare words, and drum blur (sentence words). This card uses adaptive width, a dark pill, and ghosts (badges). Keep at most one per video. Sync the 3 landings with light switch clicks alternating dual samples (`sound-design.md`).
 
-## 参考实现
+## Reference Source
 demos/typography/pill-chip-slot-cycle-handled/
-（PillChipSlotCycleHandled.tsx）
+(PillChipSlotCycleHandled.tsx)

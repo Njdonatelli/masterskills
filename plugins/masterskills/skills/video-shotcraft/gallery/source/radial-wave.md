@@ -1,49 +1,38 @@
 ---
 name: radial-wave
-一句话: 17×9 圆点阵列按到波源的欧氏距离错峰点亮，每点 scale 过冲到 1.5 再落回常亮，第一道波扫完后第二道亮蓝脉冲从外圈反向收拢回中心
-适用: 产品/品牌开场的"系统上电"一拍；也用作数据网格、节点地图、覆盖范围类叙事的建立镜头
-时长: 约 3.8s（114f@30fps）
-能量: 中高（起手爆发一次，波前过后转为常亮低能量底子）
+summary: A 17×9 dot grid illuminates outward from center and overshoots to 1.5x before settling lit. A bright blue second pulse then sweeps inward from outer edges back to center.
+use: System power-on opening beats, or establishing shots for data grids, node maps, and network coverage.
+duration: About 3.8s (114f@30fps)
+energy: Medium-High (opens with a burst, then holds as a steady low-energy lit base)
 ---
 
-## 意图
-把"很多点同时存在"这件静态事实，改写成"能量从一个源头扩散到全体"的动态事实。观众
-看到的不是一张点阵图，而是一次通电：中心先亮，亮度像水波推过去，走完之后整张阵列
-留在常亮态——为下一拍要放的内容铺好底。第二道反向波是回执，告诉观众这个系统会回应。
+## Intent
+Turn the static fact that many nodes exist into visible action: energy spreads from one source to all nodes. Viewers watch an activation wave ripple outward and leave the array lit for upcoming elements. A reverse pulse then returns to confirm system feedback.
 
-## 动效核心
-- 阵列 17×9 共 153 点，dot 用百分比定位（`left:(c+0.5)/COLS`），因此改变行列数不需要
-  重算坐标；每点预存归一化距离 `dist = hypot(c-cx, r-cy) / maxD`（maxD = hypot(8,4)）
-- 第一道波：`seg(t, dist*0.35, dist*0.35+0.18, E.outCubic)`——起点由距离线性推迟（最外
-  圈延后 0.35），单点自己的行程恒定 0.18；波前是"起点错峰"而不是变速
-- 每点的 scale 不是简单 0→1，而是 `w1*(1+0.5*sin(w1*π))`：中途鼓到约 1.5 再收回 1，
-  正弦包络让过冲发生在行程正中而非落位时
-- 第二道波：`seg(t, 0.62+(1-dist)*0.25, +0.15)` 把偏移量反号（外圈先动），取
-  `sin(w2*π)` 做纯脉冲，叠加 0.8 的 scale 增量与 0.25 的透明度增量，走完不留状态
-- 脉冲峰值处（`pulse2 > 0.3`）硬切成 `#b9f2ff` 并挂 `0 0 12px #7fd8ff` 光晕——只有第二
-  道波带发光，第一道波全程是 `#6c8cff` 常色，两道波在视觉上不会混成一件事
+## Motion Core
+- Grid `17×9` (`153` dots) uses percentage positions (`left:(c+0.5)/COLS`) so changing counts needs no coordinate rework. Precompute normalized distance `dist = hypot(c-cx, r-cy) / maxD` (`maxD = hypot(8,4)`).
+- Wave 1: `seg(t, dist*0.35, dist*0.35+0.18, E.outCubic)`. Stagger starts linearly by distance (`0.35` outer delay) with fixed `0.18` per-dot window so staggered starts drive the wavefront.
+- Dot scale uses `w1*(1+0.5*sin(w1*π))`. Each dot swells to `1.5` mid-travel before settling at `1` so overshoot peaks mid-flight instead of at rest.
+- Wave 2: reverse offset `seg(t, 0.62+(1-dist)*0.25, +0.15)` starting from outer edges. Pure sine pulse `sin(w2*π)` adds `+0.8` scale and `+0.25` opacity with zero leftover state.
+- At pulse peak (`pulse2 > 0.3`), switch color hard to `#b9f2ff` with `0 0 12px #7fd8ff` glow. Keep glow strictly on Wave 2 and solid `#6c8cff` on Wave 1 so both waves stay distinct.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 阵列规模 | COLS=17 / ROWS=9（153 点） | 点数决定波前的"分辨率"；<8 列时距离分档太粗，波读作三四圈同心环在跳 |
-| 波速系数 | `dist*0.35` | 这个 0.35 就是波速倒数：调大波走得慢、拖尾长；>0.5 时最外圈要等到全片过半才亮 |
-| 单点行程 | 0.18（≈21f） | 决定波前的厚度；<0.1 波前锐利像扫描线，>0.3 全场几乎同时亮，扩散感消失 |
-| 过冲幅度 | `1+0.5*sin(w1*π)` → 峰值 1.5 | 系数 0.5 是"弹一下"的量；去掉正弦项就是平淡的 0→1 淡入，>0.8 点会互相咬边 |
-| 第二道波 | 起点 `0.62+(1-dist)*0.25`，窗 0.15，幅度 0.8 | 0.62 是两波之间的呼吸；提前到 0.5 以下会和第一道波尾巴叠在一起读作一团乱闪 |
-| 常亮底 | `opacity = 0.25 + w1*0.5 + pulse2*0.25` | 0.25 是未点亮点的存在感；调到 0 则波前之外一片黑，阵列的"规模"交代不出来 |
-| 高亮阈值 | `pulse2 > 0.3` 切色 + 光晕 | 阈值越低发光段越长；这是硬切不是渐变，阈值贴近 0 时会看到明显的开关跳变 |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| Grid size | `COLS=17 / ROWS=9` (`153` dots) | Sets wavefront sharpness. Below `8` columns reduces wave into coarse stepped rings. |
+| Wave speed | `dist*0.35` | Inverse wave speed. Raising above `0.5` delays outer dots past shot midpoint. |
+| Dot window | `0.18` (≈21f) | Controls wavefront thickness. Below `0.1` resembles a thin scanner line. Above `0.3` illuminates the whole grid together. |
+| Overshoot peak | `1+0.5*sin(w1*π)` → peak `1.5` | `0.5` creates visible swell. Removing sine degrades to flat fade. Above `0.8` collides dots with neighbors. |
+| Wave 2 timing | Start `0.62+(1-dist)*0.25`, window `0.15`, boost `0.8` | `0.62` adds pause after Wave 1. Below `0.5` tangles both waves into noisy flicker. |
+| Lit baseline | `opacity = 0.25 + w1*0.5 + pulse2*0.25` | `0.25` keeps unlit dots visible to establish scale. `0` hides grid size outside the wavefront. |
+| Glow threshold | `pulse2 > 0.3` switch color + glow | Hard switch rather than gradient. Lower values stretch bright frames. Values near `0` pop abruptly. |
 
-## 已知坑
-- 波源写死在几何中心（`cx=(COLS-1)/2, cy=(ROWS-1)/2`）。要改成从角落或某个"节点"起波，
-  必须同时改 cx/cy 与 maxD，否则归一化距离 >1，最外圈的起点会被推到 t=1 之外永不点亮
-- 末帧不完全静止：中心点（dist=0）的第二道波窗是 0.87→1.02，t=1 时才走到 87%，
-  `pulse2≈0.41` 仍在高亮。要做循环或干净收尾，得把第二道波起点压到 0.85 以内
-- dot 的 `width:10px` 与 `margin:-5px` 是绑定的一对（靠负 margin 居中），改点径必须同步改
-  margin，否则整阵列会朝右下偏半个点径
-- 颜色只有两档（常色 `#6c8cff` / 峰值 `#b9f2ff`），换品牌色要改这两处加光晕色共三处；
-  背景 `#0a0b10` 是发光的前提，白底上这套亮度脉冲基本看不见
+## Known Pitfalls
+- Wave origin sits fixed at geometric center (`cx=(COLS-1)/2, cy=(ROWS-1)/2`). Moving the origin to a corner or node requires updating `cx/cy` and `maxD` together. Otherwise normalized distance exceeds `1` and skips outer dots past `t=1`.
+- Final frame does not stop still: center dot (`dist=0`) runs Wave 2 across `0.87→1.02` (`pulse2≈0.41` glowing at `t=1`). Pull Wave 2 start inside `0.85` for exact end holds or loops.
+- Dot `width:10px` pairs strictly with `margin:-5px` for centering. Update negative margin whenever resizing dots, or the grid shifts down-right by half a dot.
+- Color scheme relies on two blues (`#6c8cff` base / `#b9f2ff` peak) plus glow on `#0a0b10` dark ground. Brightness pulses disappear on white backgrounds.
 
-## 参考实现
+## Reference Source
 demos/ui-entrance/radial-wave/
-（RadialWave.tsx）
+(RadialWave.tsx)

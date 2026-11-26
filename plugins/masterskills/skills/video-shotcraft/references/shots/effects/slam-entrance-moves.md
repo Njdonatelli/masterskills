@@ -1,55 +1,46 @@
 ---
 name: slam-entrance-moves
-一句话: 高能砸入三式——kanada-perspective-snap 金田透视急停、score-slam 比分砸落、impact-burst-kit 落点冲击套件（波及邻卡）
-适用: 主角卡/KPI 卡的重拳入场；impact-feedback 管落位后的反馈，本卡管入场本身就是冲击
-能量: 高
-时长: 单式动作段 6–22f + 冲击余波 ~16f + hold ≥45f（demo：A 120f / B 135f / C 140f）
-标签: ui-entrance
+summary: Three high-energy slam entries: kanada-perspective-snap whips a skewed card flat, score-slam drops heavy KPI numbers, and impact-burst-kit shoves neighbor cards
+use: Peak hero card or KPI entries where impact itself leads the beat (use impact-feedback for post-landing hit effects)
+energy: High
+duration: 6–22f move + ~16f settle + >=45f hold per style (demo: A 120f / B 135f / C 140f)
+tags: ui-entrance
 ---
 
-## 意图
-库内入场词汇的力度上限一直是 deck-deal-flyin 的"发牌"——快但不重。
-本卡补"砸"这一档，三种口味：A 是方向感——卡片带鱼眼级夸张透视贴着
-镜头甩进来，"啪"地弹平，动漫金田流的潇洒；B 是重量感——KPI 卡从
-镜头前 2.6 倍大小砸落，圆环+尘点+震屏三件套同帧起爆，体育比分弹窗
-的分量；C 是传导感——B 的三件套之上，冲击波前沿扫过左右邻卡时把
-它们可见地推开再弹回，"这一下震到了邻居"，一件事说清力量大小。
-选型按叙事需要：告诉观众"它来了"用 A，"它很重"用 B，"它震动了
-全场"用 C。
+## Intent
+This card adds heavy impact beyond `deck-deal-flyin` speed across three styles.
+Style A (`kanada-perspective-snap`) whips a card in with steep anime perspective and snaps it flat on landing.
+Style B (`score-slam`) drops an oversized `2.6×` KPI card straight down with a synced ring, sparks, flash, and shake.
+Style C (`impact-burst-kit`) adds a radius-timed shockwave that shoves settled neighbor cards `34px` outward with damped rebound.
 
-## 三式选型
-| 式 | 做法 | 适用 |
+## Three-Style Guide
+| Style | Method | Use |
 |----|------|------|
-| A kanada-perspective-snap | perspective 260→1800px + rotate3d 62°→0 + scale 1.8→1 甩入 18f（姿态比位移晚收），末 5f 过冲 +6° 弹簧弹平 + 集中线，长斜影收正 | 单卡潇洒亮相；调性偏动漫/轻快 |
-| B score-slam | 卡从镜头前 scale 2.6/rotate 5° 六帧 ease-in(quad) 砸落，落点帧冲击环+碎片火花+震屏+白闪同帧，比分数字晚 3/6f 二次落地 | KPI/比分类重磅数字登场 |
-| C impact-burst-kit | 主卡从镜头前砸进页面空槽 + B 三件套 + 冲击波前沿按半径-距离精算扫过邻卡帧，邻卡外推 34px + rotate ±3.5° 阻尼弹回 | 页面上已有邻居时的"全场震动" |
+| A `kanada-perspective-snap` | Whip `perspective 260→1800px`, `rotate3d 62°→0`, `scale 1.8→1` over `18f` (flattening late), overshoot `+6°`, and fire speed lines. | Agile anime-style hero card reveal |
+| B `score-slam` | Drop a `scale 2.6 / rotate 5°` card (`6f ease-in(quad)`). Fire shock ring, sparks, shake, and flash, then drop digits `3/6f` late. | Heavy KPI or scoreboard number reveals |
+| C `impact-burst-kit` | Drop hero into an empty slot with Style B's kit. Shove neighbor cards `34px` outward (`±3.5°` tilt) as the ring passes. | Full-page shake showing impact across existing layout |
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
+## Parameter Table
+| Parameter | Typical Value | Tuning Notes |
 |------|--------|----------|
-| A 甩入 | 18f：translateX −1350→0 走 EASE.snappy（急停），透视/扭转/缩放走晚收曲线 bezier(.62,0,.3,1) 16f——卡片"扭着"冲到位、最后几帧才拍平；按 x 速度给水平 SpeedBlur（0.2×速度、≤26px）+ 身后 7 条速度线 | 快于 12f 读不到鱼眼畸变，慢于 24f 泄劲；姿态与位移同曲线同时收，到位前几帧就已经平了，鱼眼感只剩第一帧 |
-| A 落定 | rotateY 15–20f 冲到 +6°，20f 起 spring(damping 16) 回 0 + 8px 震屏 2f + 48 道集中线 9f 向外退散 + 斜长影收正；卡内文字晚 3f 落定（片名 −10° skew 收正） | "啪"在过冲回弹那一下，不在位移结束；集中线超过 10f 读作特效贴纸 |
-| B 砸落 | 0–9f 悬在镜头前（2.75→2.6、虚化 10px、半透看得见背景）→ 9–15f ease-in(quad) 砸到 0.965 → spring(damping 14) 回 1 | ease-out 落地是"放下"，ease-in 才是"砸" |
-| B 三件套 | 冲击环直径 120→1500px/16f（白芯 9→1.5px + 金色柔辉）+ 14 片多边形玻璃/金箔碎片飞 280–580px（+16 道火花）+ 震屏 18px 指数衰减 5f（偏竖向）+ 2f 白闪 | 原案(720px/10px 尘/8px 震)全档不可感，实渲已 ×1.5–2；实黑粗环/黑方块尘读作"贴纸" |
-| B 解耦命门 | 环/尘的"扩散"用 out-cubic、"消散"用线性帧时间 | 同用 out-cubic 前段跑太快，刚扩开就淡没 |
-| C 波及帧 | 前沿过邻卡中心距反解（环半径 100→1100/16f，514px 距 ≈ 落点后 3f）；包络 cos(t/2)·e^(−t/8)，40f 硬钳 0；推开瞬间按速度给水平拖影 | 邻卡与主卡同帧动读作整版抖动，晚 3f 才是"被波及" |
-| C 悬停蓄力 | 0–16f 主卡悬在空槽上方：上提 20px、scale 1.55→1.6（smooth）、槽内接触影随高度变实，再 16–22f ease-in(cubic) 砸进槽 | 悬停段死停读作"卡住了"；蓄力幅度大于 30px 就成了另一个动作 |
-| 景深 | B/C 离镜头近（scale 大）时按高度给虚化（B ≤10px、C ≤7px），落地清晰 | 近镜头元素锐利反而读不出"从镜头前砸下来" |
-| 收尾 | 全部余波归零后真静止 ≥45f | 重拳 hold 按平常两倍给（同 beat-cut A 判例） |
+| A Whip curve | `18f`: `translateX -1350→0` (`EASE.snappy`), `perspective/tilt/scale` on late `bezier(.62,0,.3,1)` (`16f`), `SpeedBlur` (`0.2×`, `<=26px`) + `7` speed lines | Faster than `12f` hides fisheye warp, and slower than `24f` loses punch. Delay tilt settle behind X travel. |
+| A Snap settle | `rotateY +6°` (`15–20f`) -> `spring(damping 16)` -> `0` + `2f 8px` shake + `48` lines (`9f`) + text `3f` late | The snap lives in the overshoot rebound. Remove focus lines by `10f` so they never look like stickers. |
+| B Hover & drop | `0–9f` float (`2.75→2.6`, `10px` blur, translucent) -> `9–15f ease-in(quad)` to `0.965` -> `spring(damping 14)` to `1` | `ease-out` feels like placing a card, whereas `ease-in` feels like dropping weight. |
+| B Shock kit | Ring `120→1500px/16f` (`9→1.5px` white + gold glow), `14` foil shards (`280–580px`), `16` sparks, `18px` `5f` shake, `2f` flash | Smaller `720px/8px` values failed render tests. Avoid solid black rings or square chips. |
+| B Curve split | Expand ring/debris via `out-cubic` and fade via linear frame time | Using `out-cubic` for fade erases particles before they cross frame. |
+| C Neighbor hit | Wave hit frame by distance (`100→1100px/16f`, `514px ≈ +3f`), `cos(t/2)·e^(-t/8)` clamped `40f`, with speed blur | Delaying neighbor shoves `~3f` proves wave travel instead of whole-page jitter. |
+| C Slot hover | `0–16f` lift `20px` (`scale 1.55→1.6 smooth`) + slot shadow -> `16–22f ease-in(cubic)` slam into slot | Keep pre-drop motion within `30px` lift so the card never looks stuck. |
+| Depth blur | Near-lens blur (`B <=10px`, `C <=7px`), sharp at landing | Sharp near-camera cards lose depth distance. |
+| End hold | `>=45f` complete stop after all waves settle | Double normal holds after heavy slams (match `beat-cut` A). |
 
-## 已知坑
-- demo 用 video-shotcraft 的宣传内容调校（A 发布片首映卡 / B「Shotcraft vs Keyframes」终场比分 / C 成片规格页 Launch film 卡）——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 亮场（C）上冲击环要配一层白色压力盘打底、环本身用饱和强调色，暗场（A/B）用白芯 + 色辉；
-  亮底上的白环 / 暗底上的黑环都几乎不可见
-- 三式都带震屏，震屏族（impact-feedback）同一镜头
-  只能有一个震源；三式互相之间同镜头也只能选一
-- 声音强依赖：A 的"啪"、B/C 的音爆必须同帧钉（sound-design §4.5），
-  无声版 B/C 的三件套读作"卡在抽搐"
-- C 式邻卡必须先驻场稳定 ≥15f 再被波及——邻卡自己还在入场时被推开，
-  因果链读不出来
-- 全片砸入 ≤2 次；三次以上每次都响等于都不响（P4）
+## Known Pitfalls
+- Demo uses `video-shotcraft` sample cards (`Premiere`, `"Shotcraft vs Keyframes"` score, `Launch film` spec). Verify parameters with real assets.
+- Place a white pressure disk plus colored ring on light scenes (`C`). Use a white core plus glow on dark scenes (`A/B`).
+- Keep one shake source per shot across `slam-entrance-moves` and `impact-feedback`, and pick one style per shot.
+- Sync sharp sound impacts to `A` snap and `B/C` slam frames (`sound-design §4.5`). Silent bursts look broken.
+- Let Style C neighbor cards settle `>=15f` before the hero slams so shoves read clearly.
+- Limit slams to `<=2` per film so the effect keeps impact (P4).
 
-## 参考实现
+## Reference Code
 demos/effects/slam-entrance-moves/
-（ImpactBurstKit.tsx / KanadaPerspectiveSnap.tsx / ScoreSlam.tsx）
+(ImpactBurstKit.tsx / KanadaPerspectiveSnap.tsx / ScoreSlam.tsx)

@@ -1,53 +1,46 @@
 ---
 name: glow-flyline-moves
-一句话: 暗场光斑与飞线三式——glow-orb-ambient 光斑底噪、flyline-arc 飞线连接、orb-flyline-relay 同帧共振组合
-适用: 全片唯一暗场段落的氛围与数据叙事：铺底噪用 A、讲数据流向用 B、要背景给前景搭腔用 C；Linear 官网味
-时长: A 170f（~5.7s）/ B 140f（~4.7s）/ C 165f（5.5s）
-能量: A 低（底噪级）/ B 中 / C 中高
-标签: data
+summary: Three dark-scene lighting effects: drifting ambient orbs, glowing bezier flylines between cards, and synced orb-to-line relays
+use: Ambient depth and data flow inside one dark section. Use A for glow backdrop, B for metric flow, and C for synced relays.
+duration: A 170f (~5.7s) / B 140f (~4.7s) / C 165f (5.5s)
+energy: A Low (ambient) / B Medium / C Medium-high
+tags: data
 ---
 
-## 意图
-这是库内第一张整卡住在**暗场**的卡。白底提亮不可见判例反过来读就是：
-要玩光，先去暗场。A 是空间的呼吸——深色底三团大光斑有机漂移，从中央
-磨砂玻璃卡背后游过、颜色透过玻璃染进卡面，卡缘随最近光斑靠近而泛光，
-背景不再是死的；B 是数据的动词——发光弧线从 A 卡"打"到 B 卡，
-亮点头领跑、渐隐光尾，落点描边脉冲点亮，指标关联第一次有了方向；C 是 A+B 的焊接——飞线落点帧邻近光斑同帧涨亮一拍，
-氛围层与事件层**同帧共振**，互相搭腔而非各演各的（组合命门：拆开共振帧
-就退化成两张卡并置）。
+## Intent
+Light effects fail on bright white backgrounds, so this card lives strictly in dark scenes.
+Style A (`glow-orb-ambient`) drifts three radial orbs behind a glass card, tinting glass and rim-lighting card edges by distance.
+Style B (`flyline-arc`) sends glowing bezier arcs between cards with fading tails and arrival pulses to show metric flow.
+Style C (`orb-flyline-relay`) links A and B: each orb surges on the exact frame its flyline lands so backdrop answers foreground.
 
-## 三式选型
-| 式 | 做法 | 适用 |
+## Three-Style Guide
+| Style | Method | Use |
 |----|------|------|
-| A glow-orb-ambient | 三团 760–1200px 多段径向渐变光斑（screen 叠加，不做实时 blur），双正弦漂移；中央 1100×600 磨砂玻璃卡（backdrop 模糊 + 提饱和）让光斑透色；卡缘辉光按光斑距离 [240,760]px→[1,0] 加权取 max 驱动 + 朝主导光斑的定向轮廓光 | 暗场段落铺底；卡呼吸感 |
-| B flyline-arc | 暗场 dashboard 压暗当底，卡心到卡心的手写 bezier 100 段采样，22f out-cubic 生长；光头 + 彗尾条件挂载领跑，段 opacity 按离头距离渐隐、到站 10f 抹匀；起点锚亮起、落点节点常驻；落点卡描边脉冲 + 冲击环，可接力 | 数据流向/指标关联；dashboard 叙事 |
-| C orb-flyline-relay | A+B 焊接：三颗玻璃节点各配一团背后光斑，光斑 surge 与节点点亮共用落点帧常量，涨亮 1+1.6×surge 并放大 12%、5f 起升 15f 消散；飞线到站后消散成细点虚线 | 暗场高光段；三站接力收束 |
+| A `glow-orb-ambient` | Drift three `760–1200px` orbs (`screen`) behind a `1100×600` glass card. Add distance-based (`[240,760]px→[1,0]`) rim light. | Dark-scene backdrop depth and soft card breathing |
+| B `flyline-arc` | Dim dark backdrop and trace a `100`-step bezier (`22f out-cubic`) with mounted head/tail. Fire an arrival pulse and ring. | Data flow and metric links across dashboard modules |
+| C `orb-flyline-relay` | Pair three nodes with orbs on `LIT_B / LIT_C` so orbs surge (`+12%`, `5f` rise, `15f` decay) as lines dot. | Dark highlight segments with a three-stop node relay |
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
+## Parameter Table
+| Parameter | Typical Value | Tuning Notes |
 |------|--------|----------|
-| A 光斑 | 潮青 / 深海蓝 / 珊瑚，峰值 0.55/0.5/0.42；漂移振幅 280–300px、周期 96–150f 交叉不等 | 同周期漂移读作整体晃动不是"有机" |
-| A 玻璃卡 | backdrop blur 44px + saturate 1.5；祖先不能带 filter / opacity<1 | 祖先成为 backdrop root 时玻璃里看不到光斑（入场淡入放在玻璃层自身） |
-| A 卡缘辉光 | box-shadow 0→90px 主导光斑色 0.32 + 1.5px 定向渐变轮廓光 | 无辉光光斑与卡互不认识 |
-| A 收敛 | 115–145f out-sine 收敛冻结（振幅 60/π，起始斜率 = 1 速度连续），末 25f 真静止 | 硬停一帧读作卡死；缓动收敛才有真静止 |
-| B 线体 | 暗场版（demo）：白芯 3.5px butt 分段 + 7px/18px 两层靛蓝辉光；浅底版：白线 4.5px + 9px 深色衬底 | 浅底无衬底白线直接消失（判例）；分段用圆头会在渐隐尾叠出珠串 |
-| B 光头 | 白点 r7 + r40 halo + 9 点彗尾，仅生长期条件挂载 | opacity 到 0 不算摘罩，永不真静止 |
-| B 脉冲 | 描边扩散 out-cubic 6f / 消散 12f 到残余 0.25；暗场版提亮（强调色描边 + 外辉光 + 极淡卡面提亮）+ 14f 冲击环；f86 后全静止 | 白底禁提亮——浅底版用加深罩 0.16 替代 |
-| C 共振 | 落点帧同帧起 surge（同一常量 LIT_B / LIT_C）；节点 8f 亮到 1 + 描边脉冲残余 0.35 + 20f 冲击环 | 错 2f 以上共振读不出"搭腔" |
-| C 时间轴 | 动作 f98 前结束、光斑 110–140f 收敛冻结，末 25f 真静止 | 氛围层最后冻，事件层先收 |
+| A Glow orbs | Teal, deep blue, coral (`0.55/0.5/0.42`), `280–300px` paths across `96–150f` | Equal wave periods make the whole backdrop sway together mechanically. |
+| A Glass card | `backdrop blur 44px + saturate 1.5`, zero `filter`/`opacity<1` on ancestors | Ancestor filters hide behind-card orbs. Put initial opacity fade directly on the glass layer. |
+| A Rim glow | `box-shadow 0→90px` at `0.32` orb color + `1.5px` edge stroke | Without rim glow, orbs and glass cards look unrelated. |
+| A Settle | `115–145f out-sine` drift settle (`60/π` amp, slope `1`) + `25f` stop | Clamping drift abruptly looks frozen. Smooth easing gives a natural stop. |
+| B Arc stroke | Dark: `3.5px` white (`butt`) + `7px/18px` glow. Light: `4.5px` white + `9px` dark back | Pure white lines vanish on light backdrops. Round caps bead up fading tails. |
+| B Line head | `r7` dot + `r40` halo + `9`-dot tail, mounted only while growing | Keeping `opacity: 0` layers mounted stops clean end states. |
+| B Hit pulse | `6f out-cubic` grow, `12f` decay to `0.25`, `14f` ring, stop at `f86` | On light backgrounds, darken (`0.16`) on arrival instead of brightening. |
+| C Relay sync | Trigger orb surge on exact `LIT_B / LIT_C` landing frame (`8f` light + `20f` ring) | A `2f` offset breaks the link between orb and line. |
+| C Timeline | Finish moves by `f98`, settle orbs `110–140f`, hold `25f` full stop | Lock foreground events before freezing ambient orbs. |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 暗场段与纸墨浅底主视觉切换成本高——全片暗场段 ≤1 段，进出
-  用 shot-transitions 藏切族垫，别生切明暗
-- 光斑漂移末段**必须**缓动收敛到静止再冻结——匀速漂移直接 clamp
-  是一次可见的急刹（A 式 out-sine 收敛判例）
-- 实战品牌色版：光斑用品牌色对（如蓝紫），灰阶参数只保证明度关系，
-  色相对比要重调
-- B 接力线 ≥3 条时改用 C——纯飞线连打读作大屏模板，共振才有作者感
-- 声音：B/C 每次落点一声轻打点，A 无声（sound-design §4.5）
+## Known Pitfalls
+- Parameters come from grayscale placeholder tuning and are not final. Verify them with real assets on first live use.
+- Switching between light paper scenes and dark scenes adds heavy contrast. Limit dark sections to one per film and bridge with `shot-transitions`.
+- Decelerate orb drift with `out-sine` before freezing. Hard-clamping constant velocity reads as a sudden stutter.
+- Match orb colors to brand pairs (such as blue/purple) on live projects and re-tune contrast for hue shifts.
+- Switch from Style B to Style C when chaining 3 or more relay lines so the screen avoids template clutter.
+- Sound: pair each B or C arrival hit with a light tap, and keep Style A silent (`sound-design §4.5`).
 
-## 参考实现
+## Reference Code
 demos/effects/glow-flyline-moves/
-（FlylineArc.tsx / GlowOrbAmbient.tsx / OrbFlylineRelay.tsx）
+(FlylineArc.tsx / GlowOrbAmbient.tsx / OrbFlylineRelay.tsx)

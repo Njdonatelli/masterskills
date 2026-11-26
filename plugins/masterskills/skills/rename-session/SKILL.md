@@ -1,6 +1,6 @@
 ---
 name: rename-session
-description: Rename the current session based on a concise summary of the entire conversation. Use when the user asks to rename, retitle, or auto-title this session, chat, or conversation, or invokes /rename-session.
+description: "Rename the current session from a concise summary of the conversation. Use when asked to rename/retitle this chat or on /rename-session."
 ---
 
 # Rename Session

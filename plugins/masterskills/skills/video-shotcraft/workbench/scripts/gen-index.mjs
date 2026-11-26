@@ -65,7 +65,7 @@ if (restoreGitSymlink(demosDir)) {
 }
 const framesIn = (text) => { const m = text && /(\d{2,4})\s*f\b/.exec(text); return m ? Number(m[1]) : 0; };
 const cardMdFrames = (category, slug) => {
-  try { const md = readFileSync(join(repo, "references/shots", category, `${slug}.md`), "utf8"); const m = /^时长:\s*(.*)$/m.exec(md); return framesIn(m?.[1]); } catch { return 0; }
+  try { const md = readFileSync(join(repo, "references/shots", category, `${slug}.md`), "utf8"); const m = /^(?:时长|duration):\s*(.*)$/im.exec(md); return framesIn(m?.[1]); } catch { return 0; }
 };
 let libForDur = { cards: [] };
 try { libForDur = JSON.parse(readFileSync(join(repo, "gallery/api/library.json"), "utf8")); } catch { /* 下面再报 */ }

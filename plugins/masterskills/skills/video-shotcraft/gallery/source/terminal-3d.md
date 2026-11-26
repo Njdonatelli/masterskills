@@ -1,42 +1,47 @@
 ---
 name: terminal-3d
-一句话: 三个终端窗散布 3D 空间，相机窗间飞行、途中正弦拉远，每到一窗打字机敲命令、结果逐行滑出——命令执行的空间叙事流
-适用: 开发者产品的 CLI/工作流演示：把"三步命令"拍成三站空间旅程
-时长: 约 8.2s（246f@30fps；三站各约 2–3s 停留 + 两段 30f 飞行）
-能量: 中（飞行给动感、打字给节奏，整体是沉稳的技术叙事；收在 ● READY 一记亮点）
+summary: Three terminal windows float in 3D space while the camera flies between them with a sine pull-back, typing commands and printing lines at each stop
+use: CLI and developer workflow demos turning a three-step command sequence into a three-stop spatial journey
+duration: ~8.2s (246f@30fps: three ~2–3s stops + two 30f flights)
+energy: Medium (flight adds motion and typing sets pace, finishing on one lit ● READY cue)
 ---
 
-## 意图
-终端输出天生是"平面滚动"的反电影语言，这张卡把它空间化：每条命令占据空间中一个实体窗口，相机像穿过机房一样逐窗拜访。飞行途中的拉远让观众瞥见"还有更多窗口"——工作流的全貌感。
+## Intent
+Terminal output normally looks like flat vertical scrolling, which slows visual pacing.
+This card turns each command into a physical window in 3D space so the camera visits each stop like touring a server room.
+Widening the camera mid-flight shows all three windows together and reveals the entire workflow.
 
-## 动效核心
-- 三窗各持 pose（x/y/z/ry，世界坐标 px），相机走**逆变换**：`translateZ(-pull) rotateX(tilt) rotateY(view−ry) translate3d(-x,-y,-z)`——写窗口姿态表即得相机路径；每站留 8–10° 侧视角（VIEW 表），落定时窗口不完全正对，读得清且有体积
-- 窗口按真实屏幕尺寸布局（1180×620，命令 52px / 输出 38px 等宽），相机落定时 1:1 栅格化——不靠外层放大，文字不糊（Q2）
-- 两段飞行各 30f（swift 不对称 in-out），途中 `sin(π·u^0.85)×1250px` 拉远鼓包——峰值处画面缩到 ~0.6，三窗同框，"瞥见全貌"；按相机屏速加横向方向性模糊（只在飞行段生效）
-- 景深：每窗按与当前站点的距离算 focus → `blur 0–3px + brightness 0.62–1 + opacity 0.72–1`；拉远时景深整体变深（离焦量随 pull 收窄），全景里三窗都认得出是终端
-- 空间锚点：地面是按与 world 完全同构的投影公式逐线画出的 SVG 透视网格（线宽恒定不闪）；焦点窗背后一团背光、脚下一摊强调色反光（都按窗心投影到屏幕）；每窗后方立一枚 560px 描边步骤号，飞行时与窗口产生视差
-- 打字机三要素：命令逐字符（每字 0.75–1.65f 确定性抖动、空格多停 0.6f）、块光标紧贴字尾（打字中常亮 / 打完 8f 半周期闪）、敲完停 2f 再回车；输出是终端式快速打印（每行 6f snappy 淡入 + 左移 10px 收回，行距 4f），状态位先转 braille 小菊花 ~6f 再落成 ✓
-- 打字起点 TYPE_AT `[8, 94, 184]` 均在到站后——飞行中不打字，注意力不分裂；全片唯一泛光给第三窗的 ● READY 成片名（Q4）
+## Core Motion
+- Three windows store world poses (`x/y/z/ry`), while the camera runs the **inverse chain** `translateZ(-pull) rotateX(tilt) rotateY(view−ry) translate3d(-x,-y,-z)`.
+  Each stop keeps an `8–10°` side angle (`VIEW` table) so landed windows show 3D volume and stay sharp.
+- Lay out windows at true screen pixels (`1180×620`, `52px` commands, `38px` mono output) for `1:1` detail without transform upscaling (Q2).
+- Two `30f` flights (`swift` curve) add a `sin(π·u^0.85)×1250px` widen arc peaking near `0.6x` so all three windows appear together.
+  Apply horizontal directional blur only during flight.
+- Depth of field maps stop distance to `blur 0–3px`, `brightness 0.62–1`, and `opacity 0.72–1`, cutting blur `45%` during widen arcs.
+- An SVG floor grid renders line-by-line from `project()` without stroke shimmer, paired with backlight, floor glow, and a `560px` step number.
+- Commands type at `0.75–1.65f` per char with seeded jitter (`+0.6f` after spaces) and a solid block cursor (`8f` blink only when idle).
+- After a `2f` pause, output lines print fast (`6f snappy`, `10px` left shift, `4f` stagger), spinning a `6f` braille spinner into `✓`.
+- `TYPE_AT [8, 94, 184]` types only after arrival so flight never splits focus, and only Window 3's `● READY` glows (Q4).
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
+## Parameter Table
+| Parameter | Typical Value | Tuning Notes |
 |------|--------|----------|
-| 拉远鼓包 | sin(π·u^0.85)×1250px | 砍掉后飞行是"平移"没有"起降"；<800 时飞行中只看得见两窗，全貌感没了 |
-| 飞行/停留 | 飞 30f，站内 ~60–90f | 停留必须容下打字 ~20f + 输出 ~20f + 读秒 ≥14f |
-| 侧视角 | 8–10°（VIEW 表） | 0° 退化成平面截图；>18° 等宽字被透视压扁读不清（Q6） |
-| 景深 | blur ≤3px，拉远时 ×(1−0.45) | 离焦太狠时飞行全程一片糊，空间关系读不出 |
-| 打字节奏 | 0.75–1.65f/字 + 空格 +0.6f | 匀速逐字读作机器回放；>2.5f/字 观众等得不耐烦 |
-| 输出打印 | 6f snappy、行距 4f | 终端是"吐"出来的，慢滑入（>12f）读作 PPT |
-| 窗口姿态 | x 间距 ~1500px，z −220~+260，ry ±14–28° | 角度差与前后错落是"空间散布感"来源；全部朝正前会退化成平面轮播 |
+| Widen arc | `sin(π·u^0.85)×1250px` | Removing the arc flattens flight into a slide. Values under `800` hide Window 3 mid-flight. |
+| Flight / Hold | `30f` flight, `~60–90f` hold per stop | Reserve enough hold time for `~20f` typing, `~20f` printing, and `>=14f` reading. |
+| Side angle | `8–10°` (`VIEW` table) | `0°` looks like flat screenshots. Angles over `18°` squash mono text (Q6). |
+| Depth blur | `blur <=3px`, `×(1−0.45)` during widen | Heavy blur turns wide mid-flight frames muddy and hides spatial layout. |
+| Typing rhythm | `0.75–1.65f/char` + `0.6f` space pause | Even speed looks robotic, while past `2.5f/char` drags pacing. |
+| Output print | `6f snappy`, `4f` line stagger | Terminal text prints fast. Slow slides (`>12f`) feel like slide decks. |
+| Window layout | `~1500px` X spacing, `z -220..+260`, `ry ±14–28°` | Varied depth and yaw build 3D scatter. Straight rows mimic flat carousels. |
 
-## 已知坑
-- 相机是逆变换实现，**窗口 transform、world transform、地面/背光的 project() 三处必须同构**——改姿态只改 POSES / VIEW 数据，改相机链就三处一起改，否则地面网格和窗口会"滑"
-- 命令/输出文案是示意的 video-shotcraft 出片流程（shotcraft init / render / export：搭分镜 → 渲染 → 混音导出），换项目真实命令时保持"命令短、输出 3–5 行"的信息结构
-- 光标闪烁按帧取模（8f 半周期），改时长不影响；"打字中常亮、待机慢闪"的对比要保留
-- 第三窗 READY 行在 ~220f 弹出，之后至少留 ~24f hold，否则尾帧没有落定
-- 光标必须紧贴已打出的字符：未打出的字符不要用 opacity 0 占位（会把光标顶到行尾空处悬着）
-- 整摞 SpeedBlur 是全屏 SVG 滤镜，只在飞行段速度 >0 时启用；静止段零开销，别改成常驻
+## Known Pitfalls
+- Keep **window transform, world transform, and `project()`** identical. Edit only `POSES` or `VIEW` for tweaks, or update all three together.
+- The demo uses sample `video-shotcraft` commands (`shotcraft init / render / export`). Keep real project commands short with `3–5` output lines.
+- Modulo cursor blinking (`8f` half-period) survives duration edits. Keep solid cursor while typing and blinking cursor while idle.
+- Window 3 prints `READY` near `220f`, so leave `>=24f` hold afterward for a clean stop.
+- Never reserve untyped characters with `opacity: 0` spans because they push the block cursor away from typed text.
+- Enable the full-screen `SpeedBlur` SVG filter only when flight speed is positive so static holds pay zero filter cost.
 
-## 参考实现
+## Reference Code
 demos/camera/terminal-3d/
-（Terminal3D.tsx）
+(Terminal3D.tsx)

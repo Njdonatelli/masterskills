@@ -1,63 +1,51 @@
 ---
 name: assemble-then-type-flyin
-一句话: 空的暗底网格上，无文字的组件骨架先从四面八方飞入贴合；随后各处文字逐字从 3D 空间旋转着飞来落位，先大标题后小标注，全部落位后页面成形
-适用: 页面/海报"自己长出来"的开场；排版类产品的能力展示；从骨架到成稿的两段式叙事
-时长: 约5.6s（168f@30fps）
-能量: 中高（骨架段稀疏、文字段密集，能量单调上升到收尾）
+summary: Textless component shells enter an empty dark grid from all sides and meet, then letters rotate from 3D space from titles down to labels
+use: Self-building page or poster openings, layout demos, and two-stage shell-to-copy sequences
+duration: ~5.6s (168f@30fps)
+energy: Medium-high (sparse shell entry, dense text wave rising to finish)
 ---
 
-## 意图
-把"页面生成"拆成两个语义清楚的阶段：先立骨架（框、卡片、分隔线、
-色块，全部无字），再填文字。文字用逐字 3D 旋转落位，是因为骨架段
-只有平面位移——两段的运动维度必须不同，否则观众读不出"这是第二步"。
+## Intent
+Split page assembly into two acts: build wordless shells (cards, lines, swatches, frames) first, then move typography into place.
+Letters rotate through 3D space because shells move only in 2D.
+Switching motion axes in act two tells viewers clearly that stage two started.
 
-## 动效核心
-- demo 成形后是 video-shotcraft 的暗场发布页（graphite look，胶片金 accent2 是唯一强调色；导航条是镜刻标志 +
-  video-shotcraft 字标，大标题是品牌短句「Frame motion. / Craft the shot.」），
-  1920×1080 原生坐标；开场第 1 帧先有 12 栏版式参考线，骨架齐后退淡
-- 10 个骨架件（导航条、调色台卡 + 胶片画面色块、镜刻标志、三只色轮圈、分隔线、CTA、次按钮、三枚指标块）
-  按起飞帧 6/10/15/19/23/27/31/35/39/44 依次飞入，每件 16f `EASE.overshoot` 过冲贴合，
-  `from` 位移 120–420px + ±7° 旋转（旋转晚 4f 收敛）
-- 骨架运动中按真实速度（px/帧）给方向性运动模糊（`SpeedBlur` ×0.32，上限 18px），静止即为 0
-- 19 个文字块按起始帧 58→114 依次开始：112px 衬线大标题最先（58/66），
-  然后导航、eyebrow、说明句、按钮字（76–95），指标数字（96–102），最后各处 mono 小标注（104–114）
-- 逐字 3D：每个字符持有确定性种子随机的
-  `dx ±260px / dy ±200px / dz −200→−760 / rotateX ±170° / rotateY ±190° /
-  rotateZ ±120°`，走 `perspective(900px) translate3d + rotateX/Y/Z`，
-  每字 16f `EASE.snappy` 落位，飞行中按离焦距离给景深模糊，`a>=1` 时 transform 直接设 `none`
-- 块内字符间隔自适应：`step = clamp((128 − start − 16)/字符数, 0.35, 1.6)` 帧
-  ——保证不论块多长都在 f128 前落完，尾段留 40f 整页静止呼吸（1.5% 极缓推近）
-- 落定后的"定稿"一笔：CTA 由描边通电成金色实底（118–132），胶片画面被一道金色竖线从 log 灰片
-  擦除成暖调成片（124–146），三只色轮控制点同步从中性位推到偏色位
-- 随机全部来自 `rand(i) = frac(sin(i*127.1 + 311.7) * 43758.5453)`，
-  确定性、可 seek
+## Core Motion
+- Output matches the dark `graphite` `video-shotcraft` launch page (`1920×1080` native pixels) with film-gold `accent2`.
+  The nav holds ShotcraftMark and wordmark, and the headline reads `"Frame motion. / Craft the shot."`
+  A 12-column grid starts visible at frame 1 and fades to zero once shells settle.
+- Ten wordless shells (nav bar, grading card, ShotcraftMark, three color wheels, divider, CTA, secondary button, three metric blocks) launch at `6/10/15/19/23/27/31/35/39/44`.
+  Each enters over `16f` (`EASE.overshoot`) from `120–420px` away with `±7°` tilt that levels `4f` late.
+- Shells apply directional `SpeedBlur` (`×0.32` px/frame speed, cap `18px`) only while moving, dropping to zero at rest.
+- Nineteen text blocks launch across frames `58–114`: `112px` serif headline (`58/66`), nav/eyebrow/body/buttons (`76–95`), metrics (`96–102`), and mono notes (`104–114`).
+- Each character runs seeded 3D offsets (`dx ±260px`, `dy ±200px`, `dz -200→-760`, `rotateX ±170°`, `rotateY ±190°`, `rotateZ ±120°`) via `perspective(900px) translate3d + rotateX/Y/Z`.
+  Each glyph settles in `16f` (`EASE.snappy`) with depth blur and clears `transform: 'none'` at `a>=1`.
+- Glyph step `clamp((128 − start − 16)/charCount, 0.35, 1.6)` finishes every block before `f128`, leaving a `40f` `1.5%` slow-creep hold.
+- Finishing touches polish settled UI: CTA turns solid gold (`118–132`), a gold line grades the film swatch (`124–146`), and wheel dots shift.
+- All random seeds use `rand(i) = frac(sin(i*127.1 + 311.7) * 43758.5453)` for exact frame seeking.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
+## Parameter Table
+| Parameter | Typical Value | Tuning Notes |
 |------|--------|----------|
-| 骨架时序 | 10 件，起飞帧 6→44（间隔 4–5f） | 骨架段占前 30%；压缩到 20f 内就和文字段糊在一起 |
-| 骨架飞入 | overshoot、16f、位移 120–420px + ±7° | 与 `scanline-assemble-flyin` 同一手法，去掉扫描线后靠时序读顺序 |
-| 骨架残影 | 方向性运动模糊，按速度 ×0.32、封顶 18px | 只在快速段出现；常驻模糊读作失焦 |
-| 两段断点 | 骨架齐（f50）→ 文字起（f58）留 8f，参考线同期退淡 | 没有这半拍观众读不出"这是第二步" |
-| 文字起点 | 大标题 58/66，小标注 104→114 | 大字先落是可读性要求：小字先落观众会去读小字 |
-| 逐字位移 | dx ±260 / dy ±200 / dz −200→−760 | dz 是"从远处来"的主力；只给 dx/dy 就成了平面散入 |
-| 逐字旋转 | rotateX/Y/Z 各 ±120°–190° | 大角度才有"翻着飞"的手感；±30° 只像抖动 |
-| perspective | 900px（写在每个字符自己的 transform 里） | 112px 大字配 600px 会过度畸变；1400px 以上 3D 感基本消失 |
-| 字间隔 | clamp((128−start−16)/n, 0.35, 1.6) 帧 | 上限 1.6f 是"逐字可辨"的下限速度 |
-| 落位清零 | a>=1 → transform:'none' | 不清零会留下 19 个块的合成层，长片会掉帧 |
+| Shell timing | `10` parts, starts `6→44f` (`4–5f` apart) | Shells fill the first `30%`. Packing them under `20f` blurs act one into act two. |
+| Shell entry | `overshoot`, `16f`, `120–420px` + `±7°` | Shares flight physics with `scanline-assemble-flyin`, trading the scanline for staggered order. |
+| Shell blur | Directional blur `×0.32` speed, cap `18px` | Apply only on fast frames so settled shapes stay sharp. |
+| Act gap | Shells done (`f50`) -> text starts (`f58`), `8f` gap | Without this `8f` pause and grid fade, viewers miss act two starting. |
+| Text order | Headline `58/66`, micro-labels `104→114` | Land large titles before small notes so eyes follow hierarchy. |
+| Glyph travel | `dx ±260 / dy ±200 / dz -200→-760` | `dz` creates incoming depth. Using only `dx/dy` looks flat. |
+| Glyph spin | `rotateX/Y/Z ±120°–190°` | Large angles create tumbling flight. `±30°` reads as jitter. |
+| `perspective` | `900px` inside each character's `transform` | `600px` warps `112px` letters heavily, while `1400px+` flattens 3D spin. |
+| Glyph spacing | `clamp((128−start−16)/n, 0.35, 1.6)` frames | Keep `1.6f` ceiling as the minimum speed where letters stay readable. |
+| Transform clear | `a>=1` -> `transform: 'none'` | Leaving `19` active composite layers drops frame rate in longer clips. |
 
-## 已知坑
-- 字符 span 走正常排版流（`display:inline-block`），动画只动 transform——
-  不要用绝对定位逐字摆位，换文案就全乱
-- 空格字符必须显式塞成不换行空格（代码里用 `ch === ' ' ? '\u00a0' : ch`），
-  否则 inline-block 的空 span 宽度归零，词间距消失
-- `start` 是手写的 19 个数值，换文案（尤其字符数变化大时）要回看
-  最后一块是否仍在 f128 前落完；`step` 只保证块内，不保证块间
-- 内容是 video-shotcraft 的示例发布页（标题 / 指标 / 色轮标注），落地换成项目自己的；
-  GOLD（graphite 的 accent2 `#e4c58a`）为强调色槽位，CTA 字色随通电由金转深要一起换
-- 与 `scanline-assemble-flyin` 的区别是**没有扫描线**：那张靠扫描线
-  解释顺序，这张靠"先骨架后文字"的两段式解释顺序，两者不要混用
+## Known Pitfalls
+- Keep character `span` tags in `display:inline-block` flow and animate only `transform`. Absolute letter coordinates break when copy changes.
+- Render spaces as non-breaking spaces (`ch === ' ' ? '\u00a0' : ch`) so `inline-block` spans keep word gaps.
+- Check all `19` hand-tuned `start` frames after copy edits so every block still finishes before `f128`.
+- Replace demo `video-shotcraft` copy and update CTA text color alongside `GOLD` (`#e4c58a`) when recoloring for a brand.
+- Never mix this shot with `scanline-assemble-flyin`. That shot explains order with a scanline, whereas this shot splits shells from text.
 
-## 参考实现
+## Reference Code
 demos/effects/assemble-then-type-flyin/
-（AssembleThenTypeFlyin.tsx）
+(AssembleThenTypeFlyin.tsx)

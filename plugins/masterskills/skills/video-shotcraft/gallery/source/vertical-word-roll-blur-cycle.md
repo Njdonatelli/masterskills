@@ -1,63 +1,44 @@
 ---
 name: vertical-word-roll-blur-cycle
-一句话: 句尾词换成竖向滚轮，3 次换词各 0.55s（outQuint 七成 + outBack 三成，前快后极慢带微过冲），相邻行按距离上垂直 blur 与灰度，中心词落定瞬间从灰染成强调色
-适用: "Crafted for ___" / "Built for ___" 这类句干 + 受众/对象列举的一句话卖点；浅底品牌片的干净一拍
-时长: 约 5.0s（150f@30fps：静置 → 3 次换词 → 尾部整组淡出）
-能量: 中（稳定三拍，无峰值）
+summary: A vertical wheel replaces the trailing word across 3 rolls of 0.55s (`0.7·outQuint + 0.3·outBack`). Neighbor rows receive vertical blur and gray dim by distance while the center word shifts to accent color upon landing.
+use: "Single-line \"Crafted for ___\" or \"Built for ___\" audience lists on light backgrounds."
+duration: About 5.0s (150f@30fps, static hold, 3 rolls, full group opacity fade at end)
+energy: Medium (three steady beats without spikes)
 ---
 
-## 意图
-句尾换词的最优解是滚轮而不是淡入淡出：滚轮自带**方向**（往上翻页），
-观众知道"还有下一个"。这卡的两个身份记号是相邻行的**垂直 blur**
-（滚轮景深，模拟机械转筒的失焦）和落定时的**染色**（灰→强调色，
-"这个才是答案"）。句干（demo `Crafted for`）全程纹丝不动——眼睛钉在滚轮上，
-句干一晃列举感就散。
+## Intent
+A vertical wheel beats plain opacity swaps for trailing words because it conveys **direction** and signals more choices follow. Two cues define this shot. First, **vertical blur** dims adjacent rows for drum depth of field. Second, **accent tinting** marks landing as gray turns to accent color. Keep the stem (`"Crafted for"` in demo) completely still so eyes stay locked on the wheel.
 
-## 动效核心
-- 位置量 `p` 由 3 段窗累加：`STEPS = [0.16, 0.36, 0.56]`，每段窗 0.11
-  （≈16f，约 0.55s），段间留 0.09 静置给观众读词
-- 每段缓动是**混合曲线**：`0.7·E.outQuint(u) + 0.3·E.outBack(u)`——
-  outQuint 给"前快后极慢"的机械减速，outBack 那三成给落定的微过冲回落
-- reel 定位 `translateY(ROW - p·ROW)`，ROW=44px，mask 高 `ROW·3`=132px
-  （露三行）——中心行恒定是 mask 第二行
-- 距离驱动的三通道，`d = |i - p|`：
-  - blur：`d<1` 时 `3d`，`d≥1` 时 `3 + 2·min(d-1,1)`（最远 5px）；demo 用 SVG
-    `feGaussianBlur stdDeviation="0 b"` 只糊纵向，转动时再按滚轮速度叠 ≤4px 纵向运动模糊（静止为 0）
-  - opacity：`d<1` 时 `1 - 0.65d`，否则 `max(0.1, 0.35 - 0.23(d-1))`
-  - 颜色：`mixHex(ACCENT_DIM, ACCENT, clamp01(1 - 2.4d))` —— **d>0.42 就完全
-    是暗色**，所以只有真正落定的那一刻才是强调色，滚动中途全程灰
-- 收尾 `seg(t, 0.9, 0.985)` 整组（句干 + 滚轮）淡出，不留残影给下一镜
+## Motion Core
+- Accumulate position `p` across `3` windows: `STEPS = [0.16, 0.36, 0.56]`. Each window spans `0.11` (≈`16f`, ~`0.55s`) with `0.09` static pause between steps.
+- Blend two curves per step: `0.7·E.outQuint(u) + 0.3·E.outBack(u)`. `outQuint` gives mechanical fast-start braking, while `outBack` adds a subtle rebound click at landing.
+- Position the reel via `translateY(ROW - p·ROW)` with `ROW=44px` and mask height `ROW·3 = 132px`. Showing `3` rows ensures the active word always lands in row `2`.
+- Drive three channels from distance `d = |i - p|`:
+  - Blur: `3d` for `d<1`, `3 + 2·min(d-1,1)` for `d≥1` (max `5px`). Demo applies vertical-only SVG `feGaussianBlur stdDeviation="0 b"`, plus up to `4px` velocity blur (`0` at rest).
+  - Opacity: `1 - 0.65d` for `d<1`, else `max(0.1, 0.35 - 0.23(d-1))`.
+  - Color: `mixHex(ACCENT_DIM, ACCENT, clamp01(1 - 2.4d))`. Values above `d>0.42` stay dim, so words shift to accent color only at landing.
+- Drop opacity of the entire group (stem and wheel) across `seg(t, 0.9, 0.985)` so no residue carries into the next shot.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 词表 | 4 词（Launches→Demos→Promos→Every Shot），3 次换词 | 末词是结论（最宽那个词），前三个是例子；>5 词观众开始数，<3 词读不出"列举" |
-| 拍点 | `[0.16, 0.36, 0.56]`，窗 0.11（≈16f） | 段间 0.09（≈13f）静置是给读词的，读不完的拍子等于没换；窗 >0.18 新旧同屏太久 |
-| 缓动配方 | `0.7·outQuint + 0.3·outBack` | outQuint 是机械减速的来源；outBack 那三成给落定"咔"一下，纯 outQuint 读作电子屏滑动 |
-| 行高/视窗 | ROW 44px、mask `44×3`px、词宽 190px | 露三行才有滚筒感（露一行读作淡入淡出）；宽度写死 190 是为不挤句干，词更长要同步加 |
-| 相邻行 blur | 邻行 3px，最远 5px，**仅垂直向感知** | blur 是"滚筒景深"的身份证，删了退化成词条平移；>8px 邻行糊成灰条看不出是字 |
-| 落定染色 | `1 - 2.4d` 映射 ACCENT_DIM→ACCENT | 系数 2.4 让染色只发生在落定瞬间；<1.5 滚动中途就上色，答案感散掉 |
-| 字号字重 | 句干与滚轮同为 30px/800、`letter-spacing:-.5px` | 必须完全一致——滚轮词比句干大就读作两个元素，不是一句话 |
-| 收尾淡出 | `seg(t, 0.9, 0.985)` 整组 | 末词落定后约 40f 静置再淡出；不 hold 等于白列举 |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| Word list | `4` words (`Launches`→`Demos`→`Promos`→`Every Shot`), `3` rolls | End on the widest concluding word after `3` examples. Above `5` feels repetitive. Below `3` hides list rhythm. |
+| Timing beats | `[0.16, 0.36, 0.56]`, window `0.11` (≈`16f`) | Leaves `0.09` (≈`13f`) read holds between steps. Tighter pacing prevents reading. Above `0.18` overlaps two words too long. |
+| Curve blend | `0.7·outQuint + 0.3·outBack` | `outQuint` drives mechanical braking while `outBack` adds tactile snap. Pure `outQuint` resembles flat digital scroll. |
+| Row / mask | `ROW 44px`, mask `44×3`px, width `190px` | Showing `3` rows creates drum depth. `1` row resembles a plain fade. Widen `190px` mask if words grow longer. |
+| Neighbor blur | `3px` adjacent, `5px` max, vertical axis only | Signals drum depth. Without blur it resembles flat text translation. Above `8px` turns neighbors into gray smudges. |
+| Landing tint | `1 - 2.4d` mapping `ACCENT_DIM→ACCENT` | Factor `2.4` holds gray until arrival. Below `1.5` tints words too early mid-scroll. |
+| Font specs | Stem and wheel both `30px/800`, `letter-spacing:-.5px` | Match exactly. Larger wheel text breaks sentence unity into two separate graphics. |
+| Exit fade | `seg(t, 0.9, 0.985)` whole group | Holds ~`40f` static on final word before clearing. Skipping hold wastes the list. |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- **mask 宽度写死 190px**：换词表时最长词（demo `Every Shot`，带空格的词组要 `white-space: nowrap`）必须能装进去，
-  否则被裁字；反之词都很短则右侧留大片空白，句子重心偏左——换词表必须
-  重量一次宽度
-- 词长差别不宜过大：mask 宽度是固定的（本卡不做宽度自适应，那是
-  pill-chip-slot-cycle-handled 的活），词长差 >2 倍时短词在框里显得孤立
-- 句干必须钉死：demo 用 `flex + gap:14px` 是因为 mask 宽度恒定不会推挤
-  句干——一旦改成宽度自适应的滚轮，就必须换成绝对定位锚左端，
-  否则句干随词宽左右甩
-- `p` 是三段窗**累加**出来的，所以三段窗不能重叠：重叠会让 p 在一帧内
-  跨越一整行，滚轮"跳格"
-- 与 pill-chip-slot-cycle-handled 分工：那卡是深色胶囊 + 宽度自适应挤开
-  （词是徽章），本卡是裸词滚轮（词是句子成分）——同片只留一个
-- 声音：每次落定是一个节奏点，配轻机械/开关音；三连发要交替双样本
-  防机枪感，配法纪律见 sound-design.md
+## Known Pitfalls
+- The demo uses grayscale and placeholder assets. These parameters are initial values, not final production settings. Verify them with real assets before first production use.
+- **Mask width fixes at `190px`.** Ensure the longest phrase (demo `"Every Shot"` with `white-space: nowrap`) fits without clipping. If all words are short, blank right space pushes visual balance left. Re-measure whenever copy changes.
+- Keep word lengths uniform. Unlike `pill-chip-slot-cycle-handled`, this card keeps mask width fixed, so length jumps over `2x` isolate short words awkwardly.
+- Keep the stem stationary. Demo uses `flex + gap:14px` safely only because mask width stays constant. If adapting to variable width, pin the stem left with absolute positioning so the stem never jumps sideways.
+- Because `p` sums three windows, windows must never overlap. Overlapping windows jump two rows in one frame.
+- Separate role from `pill-chip-slot-cycle-handled`. That card uses a dark adaptive pill and ghosts (badges), while this card uses a fixed bare wheel (sentence words). Keep at most one per video. Sync each landing to a light click alternating dual samples (`sound-design.md`).
 
-## 参考实现
+## Reference Source
 demos/typography/vertical-word-roll-blur-cycle/
-（VerticalWordRollBlurCycle.tsx）
+(VerticalWordRollBlurCycle.tsx)

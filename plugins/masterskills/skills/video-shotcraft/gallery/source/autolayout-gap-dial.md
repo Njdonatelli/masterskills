@@ -1,60 +1,49 @@
 ---
 name: autolayout-gap-dial
-一句话: 间距拨盘驱动布局——一排链接块带框选描边+缝隙间距标注，徽章数字逐格跳动、块被参数实时推开再弹簧回弹归位；"参数驱动布局"的可视化
-适用: 设计工具/低代码产品的"改一个数、界面跟着动"卖点镜头；"用设计工具语义做包装"的品类语言
-时长: ~5s（150f：框选入场 + 预备回收 10f + 拉松 34f + 屏息 hold 20f + 弹簧回弹 + 落定 hold）
-能量: 中（工具理性型，爽点在数字与位移的锁定同步）
+summary: A live gap dial pushes a row of link blocks apart as badge digits tick in sync, then an underdamped spring rebounds into rest
+use: Design-tool or low-code demos showing live numeric layout control wrapped in editor chrome
+duration: ~5s (150f: box entry + 10f dip + 34f expand + 20f hold + spring rebound + rest hold)
+energy: Medium (precise tool feel locked to synced digits and block spacing)
 ---
 
-## 意图
-"参数改了、UI 变了"是设计工具的核心承诺，但通常拍成"点面板→切
-结果"的前后对比，因果被剪掉了。本卡把因果拍成连续镜头：间距徽章
-数字逐格跳，链接块**同帧**被推开，测量线实时拉长——数字就是缰绳，
-布局就是马。框选描边+8 手柄+间距标注全是设计工具的母语，观众一眼
-认出"这是在工具里调参数"。回程故意用欠阻尼弹簧过冲（缩到比起点
-更紧再回稳），把"归位"做成一次有弹性的收尾。与 type-and-filter
-分工：那是"输入内容→列表收敛"的检索因果，本卡是"拨数值→几何
-重排"的参数因果。
+## Intent
+Design tools promise live layout updates, yet promos often jump straight from clicking a panel to the finished screen.
+This shot keeps cause and effect intact: badge digits tick step-by-step while blocks shift on the **exact same frame**.
+Bounding frames, `8` handles, and guides borrow editor UI language, while an underdamped spring rebounds tighter than start.
+Use `type-and-filter` when typed search narrows lists, and use this card when numeric input drives layout spacing.
 
-## 动效核心
-- **gap 一个参数管全部**：块位置由 gap 重算（整排保持居中）、测量
-  线宽=gap、徽章钉缝隙中心、顶部大读数与拨盘刻度尺——所有元素从同一数值派生，锁定同步
-  是本卡的全部说服力
-- 参数曲线：先预备回收 12→6（10f swift，"往回收再冲出去"）；去程 6→104 走 34f swift
-  （不对称 in-out：起步稍快、落点很软）；屏息 hold 20f；回程 spring(damping 9, stiffness 80,
-  mass 1.1) 故意过冲到起点以下再回稳（过冲段 ×0.45 压缩：104→约 7 再回 12，gap 永不为负）
-- 读数做主角：顶部 196px 细体 tabular 数值 + px 单位 + 760px 拨盘刻度尺（刻度随 gap 横滚过中心
-  金针）；拨动中读数由白转测量金（带 ~6f 余温），松手回稳后褪回白；数值步进 2 显示，
-  跳数 scale 脉冲 1+0.06·|sin| × 速度门限
-- 导航块按自身速度做横向运动模糊（块速度 = (i−2)·dgap/dt，外侧块拖影最长），静止为 0
-- 框选描边 spring 从外侧 26px 收拢，8 手柄 1.2f 错峰弹出，图层名旁实时显示整排尺寸；
-  间距标注 = 虚线延长线 ×2 + 测量线带端刺 + 跟随徽章，错峰升起
-- demo 美术：graphite 暗场，选择白 + 测量金两色语义（画面里只有被拨动的数是有颜色的）；
-  相机整段极缓推近 2.5%
+## Core Motion
+- **One `gap` value drives everything**: block positions, gap lines, badges, top readout, and ruler dial compute from one variable per frame.
+- Value curve: dip `12→6` (`10f swift`), expand `6→104` (`34f swift` in-out), and hold `20f`.
+  Return via `spring(damping 9, stiffness 80, mass 1.1)` (`×0.45` squeeze to `~7`, clamped `>=0`).
+- Top readout (`196px` tabular digits + `px` + `760px` sliding ruler under a gold needle) turns gold with `~6f` trail while moving.
+  Digits step by `2` with `1+0.06·|sin|` speed-gated scale ticks.
+- Outer link blocks get stronger horizontal blur (`blockSpeed = (i−2)·dgap/dt`), dropping to zero at rest.
+- Bounding outline springs inward from `26px` out as `8` handles pop (`1.2f` stagger) with total size and dashed guide lines.
+- Dark `graphite` demo colors only the active digit gold while the camera creeps `2.5%` closer.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
+## Parameter Table
+| Parameter | Typical Value | Tuning Notes |
 |------|--------|----------|
-| gap 幅度 | 12→104px（原片 20→24，demo 按裁决加大） | 原片幅度肉眼几乎不可感——可感性判例：看不出就加大做极端版；实战至少 4–5 倍行程 |
-| 预备 | 12→6，10f swift | 先收后放给主动作蓄力；回收 >30% 读作数值抖动 |
-| 去程时长 | 34f swift | 快了读作抽搐；慢过 60f 数字跳动和位移的绑定感松掉 |
-| 屏息 hold | 20f | 让观众读清"最松"的那一帧；<12f 读不到峰值 |
-| 回程弹簧 | damping 9 → 过冲到起点以下再回稳（过冲段 ×0.45，最紧约 7px） | 过冲是"松手回弹"的手感来源；damping ≥13 直落可惜 |
-| 数字步进 | 步进 2 + 跳数 scale 脉冲 0.06 × 速度门限 | 逐 1 跳太碎读作毫秒表；步进是"拨盘咔哒"的颗粒感 |
-| 运动模糊 | 横向 stdDeviation = min(9, |块速度|×0.5) | 只在拨动段出现；全程常驻会让块字读不清 |
-| 标注几何 | 延长线 58px、测量线钉块底 +74px、徽章钉缝隙中心 | 标注必须随 gap 实时重算——任何一处滞后即穿帮 |
-| 块宽 | 不等宽（252/206/278/268/220，高 120） | 等宽读作示意图；不等宽才像真导航 |
+| Gap range | `12→104px` (enlarged from `20→24` source) | Small shifts barely show at video speed. Multiply range `4–5×` so viewers see the move. |
+| Recoil dip | `12→6` over `10f swift` | Recoiling before pushing builds force. Dips past `30%` read as jitter. |
+| Expand time | `34f swift` | Faster moves look twitchy, while past `60f` breaks the link between ticks and spacing. |
+| Peak hold | `20f` | Holds below `12f` hide the widest gap layout. |
+| Return spring | `damping 9`, overshoot `×0.45` down to `~7px` | Underdamped overshoot adds tactile release feel. Values `>=13` stop flat. |
+| Digit step | Step by `2`, `0.06 × speedGate` scale pulse | Single-unit ticks blur like millisecond timers. Stepping by `2` mimics notched dials. |
+| Motion blur | Horizontal `stdDeviation = min(9, \|blockSpeed\|×0.5)` | Enable only while blocks move so text stays sharp during holds. |
+| Guide math | `58px` guide ticks, `+74px` measure line, centered badge | Compute guides live from `gap` so no line lags by even `1` frame. |
+| Block widths | Mixed widths (`252/206/278/268/220`, height `120`) | Equal widths look like diagrams. Mixed widths feel like real nav links. |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 数字与位移必须同源同帧：徽章显示值和块坐标都从同一个 gap 派生，分开动画哪怕差 1f，"参数驱动"的信任即碎
-- demo 顶部大读数 + 拨盘刻度尺与布局同源同帧，实战里若画面已有真实工具面板（检查器数值框）就删掉大读数，别双重报数
-- 同族扩展：gap 只是一维，radius/padding/rotation 同语法可换参数——但一镜只拨一个参数，两个以上读作乱调
-- 框选描边+手柄是"设计工具语义"借用（figma/framer 母语），非设计工具受众的片子慎用，读不懂框选就只剩块在挪
-- 声音：徽章每跳一格一声极轻 tick（拨盘咔哒），回弹落定一声 pop；tick 密度跟步进走
+## Known Pitfalls
+- Parameters come from grayscale placeholder tuning and are not final. Verify them with real assets on first live use.
+- Compute badge digits and block coordinates from one shared `gap` source on the exact same frame (`1f` lag breaks trust).
+- Remove the huge top readout and ruler dial if your live shot already displays a real inspector input box.
+- Reuse this pattern for one metric per shot (`radius`, `padding`, or `rotate`). Changing two at once confuses viewers.
+- Reserve bounding outlines and handles for design-tool audiences who recognize Figma or Framer editor chrome.
+- Sound: play a light dial click at each stepped number tick and a soft pop when the spring settles.
 
-## 参考实现
+## Reference Code
 demos/interaction/autolayout-gap-dial/
-（AutolayoutGapDial.tsx）
-原片出处：framer-ai 4.5–5.5s
+(AutolayoutGapDial.tsx)
+Source clip: framer-ai 4.5–5.5s

@@ -1,56 +1,47 @@
 ---
 name: product-card-progressive-assemble
-一句话: 详情卡像被逐字段抓取般自建——一枚"填充光标"领先跳格，图→标题→分类 pill 依次 pop→原价出现后被划线降级、强调色新价 spring 跳出→正文逐行揭示且高亮块由左向右刷过→色卡点亮→按钮填满，整卡全程极慢 scale 前推
-适用: 商品/条目详情页的能力展示；"结构化抽取""自动填充""数据自己长出来"类叙事的主镜头
-时长: 约 5.7s（172f@30fps）
-能量: 中（连续小事件密集排布，无单点爆发；靠前推保持推进感）
+summary: A detail card builds field by field behind a jumping autofill box. Photo, title, pills, price strike with springing discount, body highlights, swatches, and button fill sequentially under slow card advance.
+use: Product or item detail showcases, structured capture demos, or autofill narratives.
+duration: About 5.7s (172f@30fps)
+energy: Medium (dense micro-events unified by slow forward advance)
 ---
 
-## 意图
-一张详情卡直接淡入，观众只看到"有一张卡"。逐字段落位则把卡变成一份**正在被填写的
-表单**：每个字段各自到位，观众的注意力被牵着走一遍卡的信息结构——图在哪、标题在哪、
-价格在哪、正文重点在哪。价格划线降级是全片唯一的语义事件（不是"出现"而是"改变"），
-所以它被安排在中段最显眼的位置。
+## Intent
+Showing an entire product card at once proves only that a card exists. Assembling it field by field turns the card into an **active form**. Viewers follow visual structure across photo, title, price, and highlighted key phrase. Striking the old price and springing the new price supplies the sole state-change event mid-timeline.
 
-## 动效核心
-（demo：瓷白 look，原生 1920 坐标；1520×840 详情卡占画宽 79%，商品是 video-shotcraft 自己：棚拍图里放标志，标题 Shotcraft、卖点与色卡都是它的）
-- 字段时间表直接用 30fps 帧号：光标到达 图 8 / 标题 20 / pill 30 / 价格 42 / 正文 76 / 色卡 96 / 按钮 114，
-  字段在光标到达后 2f 开始落位；同组内部间隔 3f（pill、正文行、色卡），跨组间隔 10–20f——间隔的疏密就是信息分组
-- 填充光标：钴蓝 2.5px 描边框 + 外圈 6px 淡光 + AUTOFILL 小签，在相邻两个字段框之间用不对称 in-out
-  （`cubic-bezier(.4,0,.2,1)`，6f）同时插值位置与宽高；最后收进按钮（ease-in 8f 淡出）。这是全片唯一的光效
-- 骨架槽位：字段落位前槽位里是浅灰骨架条，落位时骨架随进度淡出——"表单正在被填"不是"元素在出现"
-- 两种落位：`rise`（上移 10–26px + 6px→0 失焦淡入，expo-out 14f）给图/标题/价格/正文；`pop`
-  （物理弹簧 damping 13，scale 0.4→1 一次可见过冲）给 pill 与色卡；小件 pop、大件 rise
-- 价格降级 f62（$449 完整落位后 hold 18f）：6f 内同窗"scale 1→0.46 + 变灰 + 9px 删除线从左划过"，
-  f63 起钴蓝新价 Free（Apache-2.0 开源）弹簧（damping 14）从 1.18 收到 1，OPEN SOURCE chip f69 滑入
-- 马克笔高亮：钴蓝 16% 底块 `scaleX 0→1`（origin 左），f86 / f90 起各 6f——比字段落位还快，读作"笔一划过去"
-- 按钮：墨黑底色 f116 起 12f 由左向右填满，文案 f122 淡入
-- 整卡呼吸：`scale 1→1.035`（不对称 in-out）摊在 0–132f；入场 0–14f scale .96→1 + 上移 30px；末段 40f 静止定格
+## Motion Core
+- (Demo uses porcelain look at 1920 native coordinates. A `1520×840` detail card spans 79% width showing `video-shotcraft` studio art, title `Shotcraft`, feature pills, and brand swatches.)
+- Schedule fields directly in 30fps frames. Cursor hits Photo `8`, Title `20`, Pills `30`, Price `42`, Body `76`, Swatches `96`, Button `114`. Trigger each field `+2f` after cursor arrival. Stagger `3f` within groups and `10–20f` between groups so clusters define hierarchy.
+- Autofill box: draw `2.5px` cobalt stroke, `6px` soft outer halo, and `AUTOFILL` badge. Interpolate position and size between fields over `6f` (`cubic-bezier(.4,0,.2,1)`). Tuck into the button (`ease-in` `8f` fade to `0`) as the sole light effect.
+- Skeleton slots: show light gray placeholder bars before arrival. Dim them to `0` during entry so fields fill real form slots.
+- Dual entry styles: use `rise` (`10–26px` up + `6px→0` defocus + opacity, `14f` `expo-out`) for photo, title, price, and body. Use `pop` (spring `damping 13`, `scale 0.4→1` with 1 overshoot) for pills and swatches. Reserve `pop` for small parts and `rise` for large parts.
+- Price strike at `f62` (after `18f` hold on `$449`): shrink `scale 1→0.46` and turn gray. Draw a `9px` strike line left to right over `6f`. At `f63`, spring cobalt `"Free"` (`Apache-2.0` open source, `damping 14`, `1.18→1`), followed by `"OPEN SOURCE"` chip at `f69`.
+- Marker highlights: `16%` cobalt blocks expand `scaleX 0→1` (left origin) across `6f` from `f86` and `f90`. They move faster than text entry like marker strokes.
+- Button: ink-black fill sweeps left to right over `12f` from `f116` as label opacity rises at `f122`.
+- Card breathing: advance `scale 1→1.035` (`in-out`) across `0–132f` after `0–14f` entry (`scale .96→1`, `+30px` rise). End with `40f` complete stillness.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 字段时间表 | 光标 8/20/30/42/76/96/114，落位 +2f | 同类字段间隔 3 帧、跨类间隔 10–20 帧；全部改成等间隔会读作机械点名 |
-| 光标跳格 | 6f，swift in-out，框形同步变形 | <4f 读作闪现；>10f 光标拖在字段后面，"领先抓取"变成"事后框选" |
-| 单字段行程 | 14f expo-out | 行程远大于组内间隔 → 同组几个字段同时在动，画面是"涌"而非"点" |
-| rise 位移 | 10–26px（按字号） | 大标题位移大、小字位移小；>40px 会与整卡前推的方向感打架 |
-| pop | 弹簧 damping 13，0.4→1 | pill 与色卡尺寸小，过冲不会撞到邻居，大件用 pop 就会显得廉价 |
-| 价格降级点 | f62（价格落位后 hold 18f） | 必须留出"先看清原价"的时间，紧贴落位会读作从来就是打折价 |
-| 新价 spring | damping 14，1.18→1 | 全片唯一的放大回弹事件；阻尼调小会抖两下，与旁边的划线动作抢注意力 |
-| 高亮刷过 | 6f，`scaleX` 从左 | 5–6f 是马克笔速度；>12f 读作背景色渐变而不是划线 |
-| 整卡前推 | `scale 1→1.035`，0–132f | 摊在 4.4s 上是纯呼吸；>8% 卡会撞到画框 |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| Field cues | Cursor `8/20/30/42/76/96/114`, field `+2f` | Use `3f` intra-group and `10–20f` inter-group gaps. Uniform gaps turn groups into flat roll call. |
+| Cursor jump | `6f`, `swift` in-out, morphing size | Below `4f` flashes invisibly. Above `10f` drags behind fields instead of leading capture. |
+| Field window | `14f` `expo-out` | Longer than `3f` intra-group gaps so group items overlap continuously into steady flow. |
+| `rise` offset | `10–26px` by font size | Scale offset with type size. Above `40px` clashes with slow forward card scale. |
+| `pop` spring | `damping 13`, `0.4→1` | Safe on small pills and swatches without touching neighbors. Large blocks look cheap when popped. |
+| Strike trigger | `f62` (`18f` hold after price lands) | Lets viewers read original price first. Immediate strike makes it look originally discounted. |
+| New price spring | `damping 14`, `1.18→1` | Sole rebound bounce in shot. Lower damping bounces twice and competes with the strike line. |
+| Highlight sweep | `6f`, `scaleX` from left | `5–6f` feels like a fast marker stroke. Above `12f` resembles a slow background fill. |
+| Card advance | `scale 1→1.035`, `0–132f` | Stretched over `4.4s`, feels like gentle breathing. Above `8%` hits frame borders. |
 
-## 已知坑
-- 字段框（光标落点）是写死的绝对坐标：改字号或文案后要同步改 `F` 表里的 box，否则光标框不住字段
-- 最后一个字段在 ~f128 落定，之后 ~1.3s 只有极缓前推——给观众通读整卡的时间，别当成 bug 砍掉
-- 三行正文 `white-space: nowrap` 写死不换行（34px，行宽 ≤ 700px）。换更长文案或中文时会溢出卡边，
-  落地必须重新配字号与行长
-- 新价与折扣 chip 是绝对定位（按 112px 粗体数字宽度估的 x），换价格位数要重排，否则 chip 压字
-- 内容是 video-shotcraft 的示例填法（$449 划掉→Free、卖点文案、品牌四色色卡；$449 只是示意原价），字段结构本身才是可复用的部分。
-  换成真实商品数据后字段数量往往变化，时间表要按新的字段分组重排间隔
-- 高亮的起点（f86/90）晚于所在行开始落位（f78/81）8–9f；改行落位时间必须同步改高亮，否则出现"高亮先到、文字后来"
-- `BLUE`（钴蓝）是全卡唯一色相来源（光标 + 新价 + chip + 高亮），换品牌色改 look 的 accent 即可；其余全是中性色
+## Known Pitfalls
+- Cursor target boxes use fixed coordinates. Update box tables in `F` whenever changing font sizes or copy so the box wraps fields accurately.
+- Last field finishes around `f128`, leaving ~`1.3s` of gentle zoom so viewers read the card. Keep this hold intact.
+- Three body lines force `white-space: nowrap` (`34px`, width `≤ 700px`). Re-tune font sizes and line breaks for longer English or Chinese copy so text stays inside card margins.
+- New price and discount chip use fixed x coordinates sized for `112px` bold digits. Re-align positions when changing digit counts so the chip never overlaps digits.
+- Demo copy (`$449` struck to `Free`, claims, brand swatches) serves as an example, and `$449` is mock pricing. Re-group cue intervals whenever changing field count in production.
+- Highlights (`f86/90`) trail line entries (`f78/81`) by `8–9f`. Shift highlight cues together with line timings so highlights never precede text.
+- `BLUE` (cobalt) acts as sole accent across cursor, new price, chip, and highlights. Swap look accent color directly for new brands while keeping everything else neutral.
 
-## 参考实现
+## Reference Source
 demos/ui-entrance/product-card-progressive-assemble/
-（ProductCardProgressiveAssemble.tsx）
+(ProductCardProgressiveAssemble.tsx)

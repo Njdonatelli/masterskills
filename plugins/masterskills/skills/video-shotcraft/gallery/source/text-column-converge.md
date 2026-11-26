@@ -1,61 +1,42 @@
 ---
 name: text-column-converge
-一句话: 双词对峙合拢——左"NEW"右特性词钉死在等屏边距两侧硬切轮换、全程零收缩，换到最后一词才唯一一次 ease-in-out 滑到居中咬合成短语，下方小字近乎硬切浮现；收尾揭晓型文字卡
-适用: 特性清单收束到产品名/口号的段落（"NEW × 一串特性 → NEW <产品名>"式）；发布会式 recap、版本号揭晓
-时长: 轮换 7–16f/词 × 8–9 词 + 合拢 ~36f + 小字后静置；全段约 5–6s
-能量: 中低（机器节奏、小字规格清单气质，不是砸字）
-标签: outro
+summary: Two words hold equal margins ("NEW" left, cycling features right) with zero drift during swaps. After the last word settles, one ease-in-out slide centers both into one phrase before small italic copy appears.
+use: Feature lists uniting onto a product name or slogan ("NEW × features → NEW <product>"), launch recaps, or version reveals.
+duration: 7–16f/word × 8–9 words + ~36f converge + post-subtext hold, total ~5–6s
+energy: Medium-Low (machine rhythm with technical spec-sheet poise rather than heavy hits)
+tags: outro
 ---
 
-## 意图
-两词分踞左右像目录页对峙，观众以为只是轮换字幕；直到最后一词
-停稳才发现左右其实是同一句话的两半——唯一一次连续合拢把整段
-轮换追认为"悬念铺垫"。命门是**钉死**：轮换期两词位置一像素不动、
-左右屏边距完全相等（原片实测 412 vs 413@1280），任何渐进收缩都会
-提前剧透合拢、把揭晓稀释成进度条。合拢只许发生一次，且必须在
-最后一词之后——这是收尾揭晓，不是持续动效。
+## Intent
+Two facing words resemble a catalog index, leading viewers to expect only cycling labels. When the last word stops, both halves converge once into one complete phrase, reframing the entire rotation as suspense buildup. Keep **margins strictly fixed** (reference measured `412` vs `413` at 1280px). Gradual inward creep spoils the reveal and turns it into a progress bar. Converge strictly once at the end because this is a closing reveal, not continuous motion.
 
-## 动效核心
-- 左词左缘、右词右缘各自钉死在等屏边距处（原片实测 412/413px
-  @1280，×1.5 → 618/1302@1920）；右词换长换短一律右缘定位
-- 词轮换纯硬切，停留帧数不均（16/12/9/8/7/8/10/12f，机器节奏
-  带人味）；轮换全程间距零收缩（判例：渐进收缩版被用户驳回重做）
-- **唯一一次合拢**：末词停稳 ~10f 后，~1.2s（36f）ease-in-out
-  （cubic）连续滑动，两词滑到以屏幕中线居中定格
-- 合拢终点按等宽字体实际步进算（0.6em+letterSpacing × 字符数），
-  两词恰好一空格咬合，无重叠无缝隙；无 stamp 缩放、无二次补偿移动
-  （demo：video-shotcraft 八个特性词轮换，末词为全小写字标 video-shotcraft，终点按 `NEW ` + 字标字符数算；
-  小字为品牌短句后半 "CRAFT THE SHOT."）
-- 定格 ~18f 后斜体小字近乎硬切浮现（4f 快淡、零位移），与整行
-  同左缘、字号同正文
-- 质感：冷色深底 + 极淡顶光 + 暗角/颗粒；词换瞬间 1 帧提亮；NEW 轮换期为次级灰、
-  合拢中随进度提亮到主色；合拢滑动按速度加水平运动模糊（≤4px，静止为 0）；
-  demo 全长 180f（导出 `TEXT_COLUMN_CONVERGE_DURATION`）
+## Motion Core
+- Pin left edge of word 1 and right edge of word 2 to equal margins (`412/413px` at `1280`). At `1920`, use `618/1302`. Right-align every cycling right word regardless of length.
+- Cut words instantaneously with uneven hold durations (`16/12/9/8/7/8/10/12f`) for human-paced machine rhythm. Keep separation fixed throughout cycling (reviews rejected progressive narrowing).
+- **Single converge:** `10f` after the last word settles, slide both words continuously over ~`1.2s` (`36f`) with `ease-in-out` (`cubic`) until centered.
+- Compute final offsets from monospace glyph advance (`0.6em + letterSpacing × charCount`). Both words meet across exactly one space with zero overlap, gap, stamp scale, or extra nudge. Demo cycles `8` features before `video-shotcraft` (`"NEW "` + wordmark width) with `"CRAFT THE SHOT."` below.
+- `18f` after settling, show small italic copy rapidly (`4f` opacity rise, `0` offset). Align it left to the main edge at body size.
+- Texture: cold dark ground, faint top light, vignette, and grain. Flash incoming words brighter for `1f` at swaps. Tint `"NEW"` gray during cycling and brighten to primary color during converge. Apply horizontal velocity blur during slide (`≤4px`, `0` at rest). Demo exports `TEXT_COLUMN_CONVERGE_DURATION = 180`.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 屏边距 | 618px@1920（**原片实测** 412/413@1280 ×1.5） | 左右差 >2px 读作没对齐；边距是本卡身份，别改成黄金分割 |
-| 词停留 | 7–16f 不均 | 均匀停留读作节拍器；<7f 读不完词 |
-| 合拢触发 | 末词停稳 +10f（原片 32.4→32.7s 实测） | 停稳期太短，观众没意识到"这词不换了"就开始滑 |
-| 合拢时长 | 36f ease-in-out cubic（**原片实测** ~1.2s 连续滑动） | <24f 读作弹跳归位；>50f 读作拖 |
-| 咬合步进 | 0.6em+letterSpacing/字符，等宽字体 | 非等宽字体步进不可预测，会重叠或漏缝 |
-| 字号 | 42@1080p（**原片实测**字高 ~20/720） | 这段是小字规格清单气质，放大到 60+ 就成了砸字（单词重锤去用 outline-word-fill） |
-| 小字浮现 | 定格 +18f，4f 快淡零位移（原片 34.4→34.6s 间直接出现） | 加滑入/长淡入就抢了合拢的戏 |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| Screen margin | `618px@1920` (measured `412/413@1280 × 1.5`) | Asymmetry above `2px` looks misaligned. Equal margins define this shot. Avoid golden-ratio offsets. |
+| Word hold | Uneven `7–16f` | Uniform holds feel robotic. Below `7f` prevents reading. |
+| Converge trigger | `+10f` after last word settles (measured `32.4→32.7s`) | Shorter pause starts sliding before viewers realize cycling stopped. |
+| Converge span | `36f` `ease-in-out` cubic (measured ~`1.2s` slide) | Below `24f` snaps like a rebound. Above `50f` drags. |
+| Join advance | `0.6em + letterSpacing` per char, monospace | Proportional fonts break exact offset math and leave gaps or overlaps. |
+| Font size | `42@1080p` (measured height ~`20/720`) | Keeps compact spec-list poise. Enlarging to `60+` clashes with the quiet tone (use `outline-word-fill` for heavy hits). |
+| Subline appear | `+18f` post-settle, `4f` fast opacity, `0` offset (`34.4→34.6s`) | Sliding or slow opacity steals focus from the converge. |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 与 type-rhythm-sync（字属性节拍）/beat-cut-moves（硬切节拍）撞
-  领域：那两张是"轮换本身即内容"；本卡命门是**位置钉死 + 末次合拢**
-  的收尾揭晓，轮换只是铺垫。若段落没有"合拢揭晓"就别用本卡
-- 合拢只许一次——每切一词收一档的渐进收缩版已被原片对照证伪并
-  删除，别复活
-- 必须等宽字体（demo 用 SF Mono）；比例字体下咬合终点算不准
-- 原片词换瞬间带 1 帧亮度闪烁（打字机换行感），demo 已加回 1f 提亮；
-  闪烁 >1f 会读作故障
+## Known Pitfalls
+- The demo uses grayscale and placeholder assets. These parameters are initial values, not final production settings. Verify them with real assets before first production use.
+- Separate role from `type-rhythm-sync` (attribute beat) and `beat-cut-moves` (hard-cut montage). Those cards make cycling the main event, whereas this card pairs **pinned cycling with one closing merge**. Never use without a converging reveal.
+- Converge only once. Testing proved progressive per-step narrowing wrong and removed it.
+- Require a monospace font (`SF Mono` in demo). Proportional fonts break end-position alignment math.
+- Keep the `1f` flash on word swaps (like a typewriter carriage return) restored in demo. Flashes exceeding `1f` resemble glitches.
 
-## 参考实现
+## Reference Source
 demos/typography/text-column-converge/
-（TextColumnConverge.tsx）
-原片出处：raycast-teams.mp4 28–36s
+(TextColumnConverge.tsx)
+Source clip: raycast-teams.mp4 28–36s

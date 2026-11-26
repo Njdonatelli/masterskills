@@ -1,43 +1,43 @@
 ---
 name: list-stack-press
-一句话: 列表卡从画面底部逐张飞上摞起，每张落地压弹整摞、计数器同步跳一格
-适用: feed/雷达/收件箱类"每天有新东西"的镜头；强调持续积累的资产列表
-时长: 约 3s（18–88f）
-能量: 中
+summary: List cards rise from below frame to stack upward. Each landing presses the pile down while an odometer counter ticks per card.
+use: Daily feed, radar, or inbox shots showing steady item piling over time.
+duration: About 3s (18–88f)
+energy: Medium
 ---
 
-## 意图
-"堆叠有重量"：每张新卡落上来，已落定的整摞被压下再弹回——观众从物理反馈里读出"这是实打实攒下来的东西"。计数器同步跳格把数量感钉死。
+## Intent
+Stacking needs physical mass. Every incoming card presses the entire settled pile downward before rebounding. Viewers feel tangible weight from accumulated items while a synced counter locks the total.
 
-## 动效核心
-- **预备拍（anticipation，借鉴迪士尼法则 2）**：首张升入前给一拍段落级预备——计数器先于首卡 4–6f 亮起归零/微缩 scale(0.96)→1，把视线引到堆叠区，再让首卡入画。只做段落级一次，不逐卡加
-- 卡从画面下方升入，交替微倾斜收平，等距节拍逐张摞起
-- 每张到场压下整摞 6px、8f 弹回（stackPress 脉冲——即法则 5 的 follow-through：新卡的动能传给整摞再缓冲耗散，这一笔就是"有重量"的来源）
-- 落地后按拖拽层级依次收尾（法则 5）：卡体先停 → 整摞弹回 → 高亮条再长出（滞后 2–4f）——三者同帧发生读作贴图切换
-- 收尾一道 glaze 扫光掠过整摞
-- 屏幕空间 DigitRoll 计数器落一张滚一格；相机跟随堆叠向下
+## Motion Core
+- **Anticipation beat (Disney Principle 2):** trigger one prep beat `4–6f` before card 1 enters. Light the zero counter with `scale(0.96)→1` to draw eyes toward the stack zone, then launch card 1. Run once per sequence, never per card.
+- Cards rise from below screen at even beats with alternating subtle tilts that flatten on landing.
+- Each landing presses the pile `6px` and rebounds in `8f` (`stackPress` follow-through per Principle 5 to convey mass).
+- Follow drag hierarchy on landing (Principle 5). The card stops first, the stack rebounds next, and the highlight bar grows `2–4f` later.
+- Sweep one `glaze` highlight across the full stack at the end.
+- Screen-space `DigitRoll` ticks one step per card while the camera tracks down with stack growth.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 节拍 | CUES=[18,30,42,54,66]（12f 等距），每张飞 22f，bezier(0.45,0.05,0.25,1.12) 末端过冲 | 少量卡（5 张）可以等距；大批量入场才需要递加速（对照 deck-deal 的 R2） |
-| 入场 | 从下方 600px 升入，交替 ±2° tilt 收平，scale 1.06→1 | 交替倾斜打破对称；同向倾斜读作复制粘贴 |
-| 堆叠压感 | 后一张到场时整摞压下 6px、8f 弹回（脉冲 [cue,cue+4,cue+8]→[0,6,0]） | 这是"有重量"的关键一笔，砍掉后堆叠变成简单排版 |
-| 阴影 | 两层 softShadow 随离地高度变化：空中 elevation≈56、落定 3（被压时更贴地）；飞行段按速度加纵向运动模糊 | 阴影随高度收敛，和 deck-deal/spotlight 同一套语言 |
-| 联动高亮 | 落地后滞后 2–4f 在项目名那一行（截图实测卡内 y156–176）长出与项目名等宽的强调色（模板片为琥珀）荧光笔底色，multiply 叠在字下（7f 长 + 5f 淡）；最后一张离切点仅 ~12f，压到 5f 长 + 4f 淡 | 高亮是次级动作（法则 5/8）：在主动作（落地压弹）之后跟进，不与之同帧抢戏；末尾元素的节拍要按剩余帧预算压缩，不能照抄前面的 |
-| glaze 扫光 | 360px 宽、rotate 14°、mixBlendMode soft-light，最后一张落定后帧 74→87 从 −500 扫到 2300，裁进每张卡的圆角内 | 扫光全镜头只此一次、扫整摞不逐卡（Q4） |
-| 计数器（digit-roll 手法） | 连续里程计位置 pos：每张卡落地让 pos 沿数字带 +1 格，单格 8f 滚定，bezier(0.25,0.8,0.25,1)；滚动量=pos·lineH 沿双份 0-9 带连续下滚 | 计数与落地不同步立刻穿帮；**单格滚动必须短于落卡间距（12f）且尾格在镜头收尾前滚定**——以 count 为 key 重挂重滚的写法每次都要从 0 滚 22f，12f 节拍下前一次永远滚不完、尾帧停在 4（PR #40 判例）；数字带双份拼接+overflow hidden+tabular-nums（不开 tabular 会横向抖） |
-| 相机 | zoom 1.35→0.86 一条连续曲线跟随堆叠向下（逐帧喂给 PageCam2D，避免分段关键帧处速度归零） | 正视机位（见已知坑），相机只做纵向跟随 |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| Cadence | `CUES=[18,30,42,54,66]` (`12f` step), `22f` flight, `bezier(0.45,0.05,0.25,1.12)` overshoot | Small sets (5 cards) handle even timing. Large batches need accelerating cues (compare `deck-deal` R2). |
+| Entry path | Rise `600px` from bottom, `±2°` alternating tilt to flat, `scale 1.06→1` | Alternating tilts break symmetry. Uniform tilt looks copy-pasted. |
+| Stack press | Press pile `6px`, rebound `8f` (`[cue,cue+4,cue+8]→[0,6,0]`) | Primary source of physical weight. Removing it flattens stacking into plain layout entry. |
+| Shadows | Dual `softShadow` by height: `elevation≈56` in air, `3` at rest (tighter on press), vertical motion blur | Shares depth language with `deck-deal` and `spotlight`. |
+| Highlight bar | `2–4f` post-land, grow accent bar (amber in template) under title (`y156–176`) via `multiply` (`7f + 5f`, final `5f + 4f` inside `~12f` tail) | Secondary motion trails landing press without competing. Compress final element to fit before the cut. |
+| Glaze sweep | `360px` wide, `rotate 14°`, `mixBlendMode soft-light`, sweeps `−500→2300` across `f74→87`, clipped to card corners | Sweep once across the whole stack rather than per card (Q4). |
+| Counter (`digit-roll`) | Continuous odometer `pos` (`+1` per card, `8f` roll, `bezier(0.25,0.8,0.25,1)`) via `pos·lineH` on doubled `0–9` strip (`overflow hidden`, `tabular-nums`) | Must finish each roll under `12f` card gap before end. Re-keying on `count` restarts 22f rolls from `0` and freezes on `4` (PR #40 ruling). Enable `tabular-nums` to stop horizontal jitter. |
+| Camera | Continuous `zoom 1.35→0.86` tracking down stack (`PageCam2D` per-frame input prevents stops at keyframes) | Keep straight front-on camera only (see Known Pitfalls). |
 
-## 声音
-每张落地不逐张配长音；计数落定钉 click-camera（模板片钉在 f648）、段落切入钉 transition-soft（f623）。若逐张配 pop 参照 S2 三招防机枪。
+## Sound
+Omit long sounds on individual landings. Lock `click-camera` to counter settle (`f648` in template) and `transition-soft` to shot entry (`f623`). Follow S2 anti-machine-gun rules if adding per-card pops.
 
-## 已知坑
-- 堆叠/列表信息镜头必须正视（Q6）——全片倾斜化时本镜头曾被单独回滚回正视；风格化机位逐镜头验证，不全局套用
-- 逐卡 glint 高亮扫过被否两次（Q4），高亮用静态强调色底色条即可，动感交给压弹
-- 与 history-list-stack（document-typewriter-reveal 卡尾段）是同一动作词汇——全片同一手法只当一次主角（P4），两处并用时一处必须降为配角
-- anticipation/拖拽层级参数借鉴自迪士尼 12 法则（pixel2motion skill 内置提炼版），非用户判例——是默认建议不是令；与判例冲突时判例优先
-- 预备动作幅度必须过肉眼阈值（deck-deal 判例 2026-07-09：小幅度用户完全无感，放大 12 倍才通过）——渲染后自查"不逐帧能否看出蓄力"
+## Known Pitfalls
+- Dense stack and list shots **must stay straight front-on (Q6)**. This shot rolled back to straight view during a stylized-angle pass. Validate stylized angles per shot instead of globally.
+- Per-card `glint` sweeps failed review twice (Q4). Keep row highlights as static bars and let stack compression drive motion.
+- Shares motion vocabulary with `history-list-stack` (`document-typewriter-reveal` tail). Keep one dominant stacking shot per video (P4) and demote secondary uses.
+- Anticipation and drag ratios follow Disney's 12 Principles (`pixel2motion`) and yield to explicit review rulings when conflicts arise.
+- Verify anticipation visually at playback speed (`deck-deal` 2026-07-09 ruling: invisible offsets required 12x boost). Never trust micro-ratios invisible outside frame stepping.
 
-## 参考实现
-demos/ui-entrance/list-stack-press/ListStackPress.tsx（原 template/src/aifl/live/ScenePapers.tsx）
+## Reference Source
+demos/ui-entrance/list-stack-press/ListStackPress.tsx (originally `template/src/aifl/live/ScenePapers.tsx`)

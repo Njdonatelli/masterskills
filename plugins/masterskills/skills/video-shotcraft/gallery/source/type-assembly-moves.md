@@ -1,45 +1,37 @@
 ---
 name: type-assembly-moves
-一句话: 文字集结三式——split-text-stagger 逐字裂升、letterform-drift-assembly 漂移合拢、text-on-path 沿线流入
-适用: 大标题/标语的入场；与 type-entrance-moves、document-typewriter-reveal 同属标题入场大品类，全片 ≤2 种
-时长: 单式 4–5.5s（动作段 A ~56f / B ~104f / C ~110f；demo 全长含 hold：A 130f / B 150f / C 160f，各自导出 `*_DURATION`）
-能量: A 中 / B 中高 / C 中
+summary: "Three title-assembly methods. split-text-stagger lifts glyphs from clips. letterform-drift-assembly merges scattered glyphs. text-on-path rides an arc."
+use: Main title or tagline entries. Shares the title-entry group with `type-entrance-moves` and `document-typewriter-reveal`. Limit to ≤2 variants per video.
+duration: 4–5.5s per variant (A ~56f / B ~104f / C ~110f, demo A 130f / B 150f / C 160f, `*_DURATION`)
+energy: A Medium / B Medium-High / C Medium
 ---
 
-## 意图
-标题入场已有"原位变形系"（字符坠落/打字机——字在原地换形态）。本卡补"集结系"：字符从别处**汇聚成**标题，运动轨迹
-本身有戏。A 琴键式——每字从看不见的裁切线下滑升，理性利落，通用度
-最高；B 片头式——字符四散带模糊漂入、逐个锁定加深，Stranger Things
-的仪式感，适合品牌名亮相；C 语义式——字符沿一条上升曲线鱼贯流入
-再摆正，曲线可以正好描着图表增长线走，文字与数据同框叙事。
+## Intent
+Existing in-place methods (`letter-drop-physics` and typewriter) transform glyphs at their final slots. This card covers **assembly moves**, where letterforms travel from elsewhere to form the title and the path itself carries meaning. Variant A slides glyphs up from invisible clip lines with controlled precision. Variant B drifts blurred scattered letters together and darkens on lock like a title sequence. Variant C rides a rising chart curve before leveling upright, linking typography directly to data.
 
-## 三式选型
-| 式 | 做法 | 适用 |
-|----|------|------|
-| A split-text-stagger 裂升 | 每字 overflow 盒内 translateY(115%→0) 带 10% 过冲，delay i×2f，基线同步生长（demo：亮场 136px 品牌短句「FRAME MOTION.」） | 通用默认；利落理性 |
-| B drift-assembly 漂移合拢 | 字符 seed 方向 ±260–360px + blur 8px + 旋转 ±24° + 纵深 1.22 漂入错峰归位，锁定帧加深脉冲，合体后整词呼吸 1.04（demo：亮场 148px 品牌名「Shotcraft」） | 品牌名/片头级亮相 |
-| C text-on-path 沿线流入 | 整串字按真实步进沿弧长刚性推进（末字领跑、切线角旋转，行进中可读），到达后逐字沿弧线抬升到左上标题位（demo：midnight 暗场营收增长线 + 数值牌） | 曲线有语义时（增长线/流程线） |
+## Three Variants
+| Variant | Method | Use Case |
+|---------|--------|----------|
+| A `split-text-stagger` | Glyphs rise inside `overflow` masks (`translateY(115%→0)`) with `10%` overshoot and `i×2f` delay as baseline grows (demo: light `136px` `"FRAME MOTION."`). | General default, brief and controlled. |
+| B `drift-assembly` | Seeded glyphs drift from `±260–360px` (`blur 8px`, `±24°` spin, `1.22` depth scale) into slots. Each darkens on lock, then all breathe `1.04` together (`"Shotcraft"` `148px`). | Brand reveals and opening title sequences. |
+| C `text-on-path` | Full string advances rigidly along arc length by real glyph width (last char leads, rotates by tangent). Glyphs then lift sequentially onto a top-left line (`midnight` revenue curve). | Curves carrying semantic meaning such as growth or workflow paths. |
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| A 过冲 | 10%（14f out-cubic 升到 −10% 再 6f 回落；原案 6% 可测不可感，实渲加码） | 正常速度要看得见回落那一下；升起快段按竖向速度加 y 向模糊 |
-| B 锁定脉冲 | 字色深到 #000 + 描边 0→3px→0 / 8f | 白底上加深+描边，不用发光（判例） |
-| B 漂移绑定 | 位移 (1−p)、旋转、纵深缩放、blur 8(1−p)、opacity 0.35→1 共用一条 p（Easing.out(cubic)，每字 45f、错峰 3f） | 分曲线走，字会"到了还糊着" |
-| C 摆正 | 到达停 8f 再从左到右 1.1f 错峰、18f 抬升：y 用带 ~4% 过冲的快曲线、x 用 in-out、旋转晚 2f 收敛 → 轨迹是弧；终位按实测字宽排版 | 不摆正就永远是"挂在线上"，读不出标题；抬升行程大时过冲 >5% 会顶进眉题 |
-| C 曲线 | evolve（dashoffset 按弧长比例）随车头字符同步生长；demo 做成图表增长线（电光蓝 5px 描边 + 外发光 + 线下渐变面积 + 青色车头光点与到顶脉冲 + 网格刻度 + 季度标记） | 曲线先画完字再走，读作两个动画 |
-| 收尾 | 全员落定真静止 ≥30f | R1 |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| A overshoot | `10%` (`14f` `out-cubic` to `-10%`, `6f` settle, boosted from invisible `6%`) | Ensure settle drop stays visible at playback speed. Apply vertical velocity blur during ascent. |
+| B lock pulse | Darken text to `#000` + stroke `0→3px→0` over `8f` | Use darkening plus stroke on white grounds. Avoid glow (prior verdict). |
+| B drift binding | Offset `(1−p)`, angle, depth scale, `blur 8(1−p)`, opacity `0.35→1` share one `p` (`Easing.out(cubic)`, `45f`/char, `3f` stagger) | Splitting curves causes glyphs to stop moving while still blurred. |
+| C upright lift | Pause `8f` at end, lift left to right at `1.1f` stagger over `18f`. Use `~4%` y overshoot, `in-out` x, and `2f` delayed angle settle. | Skipping lift leaves text stuck along the curve. Lift overshoot above `5%` collides with eyebrow text. |
+| C curve growth | `evolve` (`dashoffset` by arc length) grows in sync with leading glyph. Demo draws a growth chart (`5px` electric blue, glow, gradient fill, cyan spark, arrival pulse, ticks, quarters) | Finishing the curve before text departs splits motion into two separate animations. |
+| Closing hold | `≥30f` complete stillness after all elements settle | R1 |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 标题入场大品类现已五式（本卡三式 + type-entrance-moves + document-typewriter-reveal），
-  **同片 ≤2 种**（P4）铁律不变
-- B 式与 C 式都是高注意力入场，别再叠相机动作——字在飞的时候镜头必须稳
-- C 式别让字符各自起跑：后面的字要追越前面的字，曲线低段必然挤成一团（原版踩过）；
-  按弧长刚性推进、字间距取真实步进才读得出整句；字号 >80px 时曲线拐弯处字会互相啃角，
-  大字改用更平缓的曲线或减字数
+## Known Pitfalls
+- The demo uses grayscale and placeholder assets. These parameters are initial values, not final production settings. Verify them with real assets before first production use.
+- Five title-entry methods exist across this card, `type-entrance-moves`, and `document-typewriter-reveal`. Enforce **≤2 methods per video** (P4).
+- Variants B and C already command strong attention. Keep the camera steady while letters fly rather than adding camera moves.
+- Never launch glyphs independently in Variant C. Otherwise trailing glyphs overtake leading glyphs and bunch on flat curve segments (caught in v1). Advance glyphs rigidly by arc length with true spacing. Soften bends or shorten copy above `80px` to prevent corner overlap.
 
-## 参考实现
+## Reference Source
 demos/typography/type-assembly-moves/
-（LetterformDriftAssembly.tsx / SplitTextStagger.tsx / TextOnPath.tsx）
+(LetterformDriftAssembly.tsx / SplitTextStagger.tsx / TextOnPath.tsx)

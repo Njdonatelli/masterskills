@@ -1,65 +1,44 @@
 ---
 name: countdown-arc-scatter
-一句话: 纸面表盘 9 个等大数字沿大弧切向排布，整盘扫过 96° 后减速急停，"5" 停在弧顶随即平移落位成标题首字符，其余数字带 blur 原地散去，标题逐词模糊淡入、末词转强调色
-适用: 倒计时/时长承诺类文案（"5 min to install"）；数据揭晓的一拍；需要"仪表盘"语汇的浅底短镜
-时长: 约 3.3s（100f@30fps：扫动 ~30f + 落位 20f + 标题成句 + hold 22f；最短可压到 33f 单拍）
-能量: 高（96° 大幅扫动压进 ~20 帧，纯冲击）
+summary: Nine uniform digits align tangentially along a dial arc. The dial sweeps 96° and stops abruptly. Digit "5" lands at apex and slides into the title slot while other digits blur out and title words emerge.
+use: Countdown or time-promise copy ("5 min to install"), data reveals, or light-background shots using a gauge motif.
+duration: About 3.3s (100f@30fps, sweep ~30f, settle 20f, title reveal, 22f hold, minimum 33f beat)
+energy: High (wide 96° sweep compressed into ~20 frames for strong impact)
 ---
 
-## 意图
-"5 分钟装完"写成静态字卡没人信。表盘扫过的做法把这个数字放进一个
-**量程**里：45、35、28、22、17、10 一路扫过去，停在 5——观众看到的是
-"从很多降到很少"，数字自带论证。停下后 "5" 不消失而是**平移变成标题的
-首字符**，一个元素完成从仪表到文案的身份切换，这是本卡最值钱的一手。
+## Intent
+Static text claiming "installs in 5 minutes" lacks credibility. Sweeping a dial places that number on a **scale**. Values `45, 35, 28, 22, 17, 10` sweep past and stop at `5`. Viewers watch a large number drop to a small one, so the number proves itself. After stopping, `"5"` does not vanish. It **translates into the first slot of the title**, switching roles from gauge digit to headline character in one move.
 
-## 动效核心
-- 弧线排布：9 个数字挂在同一圆心上（demo 按 1920×1080 原生作画：圆心 (960,1150)、R=700，弧顶 y=450），
-  `ang = (i-6)·24`°，位置 `x = cx + sin·R`、`y = cy - cos·R`，自身再 `rotate(位置角)` —— **切向排布**，
-  数字随弧倾斜像刻在盘面上；数字 112px Helvetica 粗体 tabular，等大同字重
-- 整盘扫动：先 5f 反向蓄力 +3°（anticipation），再一记物理弹簧 99°→0°（damping 12 / stiffness 60，
-  ~24f 冲过 0° 约 2°、~34f 落定）——"减速急停 + 一次表针回弹"是"到位"的全部力道
-- 弧两端淡入淡出：`op = clamp((70 - |pa|)/22)`，位置角超过 ±70° 就归零、±48° 起渐显——
-  **不用遮罩，用角度算透明度**，所以数字是"转进视野"的
-- `i=6` 的 "5" 角度设计为 0（扫完正停弧顶），回弹落定前 2f 即起飞：20f 不对称 in-out（EASE.swift）
-  平移到标题首字符槽，同一条曲线做 112→150px 放大与自转回正。标题首槽是固定宽 0.6em 的空位，
-  飞行的 "5" 也用同宽居中盒，所以落点与槽中心严格对齐、不需要换元素
-- 其余 8 个数字 28→44f 原地失焦淡出（`blur(out·6)`，**不位移**，位移会跟 "5" 的平移抢戏），早于 "5"
-  起飞 4f 先让路；扫动快速段每个数字按切向速度做方向性运动模糊（停稳归零）
-- 盘面层次：数字内侧一圈随盘同速转的细刻度（每 4° 一根、数字位加长）；强调色指针挂在 `rot·0.35`
-  上跟转——**0.35 倍差速**，两条转速造出"盘面 + 指针"的层次；外侧一道静止发丝弧 + 顶部强调色读数标，
-  盘面散去后以 35% 留在海报上（标题像是从仪表上读出来的）
-- 标题三词逐词 `blur((1-p)·10)` + 淡入 + 0.12em 上浮，窗 42–56 / 46–60 / 50–66f（重叠 = 一句话）；
-  末词在 64–76f 从墨色插值到强调色（demo 朱红）——全片唯一的颜色事件；下方 mono 34px 命令行补一句产品事实（demo 为 video-shotcraft 的真实安装命令 `npx skills add Vincentwei1021/video-shotcraft`；右上角是 video-shotcraft 字标）
+## Motion Core
+- Arc layout: Nine digits share one center (demo at 1920×1080 native: center `(960,1150)`, `R=700`, apex `y=450`). Set `ang = (i-6)·24`°, `x = cx + sin·R`, `y = cy - cos·R`, and `rotate(positionAngle)`. **Tangential layout** tilts digits like dial markings. Use 112px Helvetica bold tabular figures with equal size and weight.
+- Dial sweep: First apply 5f reverse anticipation (`+3°`). Next drive a spring from `99°` to `0°` (`damping 12 / stiffness 60`, overshooting ~2° near 24f and settling near 34f). Abrupt braking plus one needle rebound delivers full stopping impact.
+- Arc edge fades: Compute `op = clamp((70 - |pa|)/22)`. Opacity drops to `0` past `±70°` and rises from `±48°`. **Compute opacity from angle instead of masks**, so digits rotate smoothly into view.
+- Digit `"5"` at `i=6` targets `0°` at the apex. Two frames before rebound ends, it launches on a `20f` curve (`EASE.swift`) to the title slot. Simultaneously it scales `112→150px` and rotates upright. The title reserves a fixed `0.6em` slot. Digit `"5"` uses a matching box for exact alignment.
+- Other 8 digits defocus in place across 28→44f (`blur(out·6)`, **zero offset**, so motion never competes with `"5"`). They start clearing 4f before `"5"` launches. Apply tangential velocity motion blur during rapid sweep frames (0 at rest).
+- Dial layers: Inner fine ticks spin with the dial (every 4°, longer at digits). An accent pointer follows at `rot·0.35`. This **0.35x speed differential** separates dial face and needle. A static outer hairline arc and top index stay at 35% opacity on the poster.
+- Three title words emerge with `blur((1-p)·10)`, opacity, and `0.12em` rise. Windows span `42–56f`, `46–60f`, and `50–66f` so overlap unifies the phrase. The final word shifts from ink to accent color across `64–76f` as the sole color event. Below it, `34px` monospace text states a product fact (`npx skills add Vincentwei1021/video-shotcraft`, with `video-shotcraft` wordmark at top right).
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 数列 | `[45,35,28,22,17,10,5,4,3]`，间距 24° | 递减不等距（45→35→28…）才像真量程，等差数列读作刻度尺；"5" 必须在 i=6 位（前 6 个扫过、后 2 个预留） |
-| 弧半径 | R=700px，圆心在画面下方（弧顶 y≈450） | 半径决定弧的曲度：<R/3 帧宽数字挤成小圈，弧近乎直线时表盘感消失；整条可视弧应横跨画面 60–70% |
-| 扫动 | 蓄力 +3° 5f → 弹簧 99°→0°（damping 12 / stiffness 60，~2° 过冲） | 过冲 >4° 读作弹簧玩具；无过冲的 inOut 缓停没有仪表的干脆 |
-| 可视角窗 | `(70-|pa|)/22`（±70° 外全透） | 22 是渐变宽度（约一格）；调大成 40 数字半透着进出，糊；调 0 就是硬切出现 |
-| "5" 落位 | 32→52f（20f，EASE.swift），112→150px，同步回正 | 落位紧接扫停，中间不留静置——留了就断成两个动作；落点必须是标题首字符槽（固定槽宽保证对齐） |
-| 其余淡出 | 28→44f + `blur(out·6)` | 淡出**早于** "5" 起飞起手，先让路；blur 让散去像失焦而非消失 |
-| 刻度差速 | 指针 `rot·0.35`；标题逐词窗重叠约 10f、`blur (1-p)·10`px | 差速是"盘 vs 指针"的层次来源，1.0（同速）读作一整块贴图在转；逐词窗重叠才是"一句话"，排队读作三个词各自出场 |
-| 末词染色 | 64→76f → 强调色 | 全片唯一的颜色事件，落在最后一个词上就是句子的落点 |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| Sequence | `[45,35,28,22,17,10,5,4,3]`, 24° step | Uneven steps resemble a real range, whereas even steps resemble a ruler. Place `"5"` at `i=6` (6 past, 2 spare). |
+| Arc radius | `R=700px`, center below frame (apex `y≈450`) | Controls curvature. Below `R/3` frame width crowds digits into a ring. Flat arcs lose dial feel. Span 60–70% of frame width. |
+| Sweep curve | +3° anticipation 5f, then spring 99°→0° (damping 12 / stiffness 60, ~2° overshoot) | Overshoot above 4° resembles a loose toy spring. Damped `inOut` curves lack mechanical snap. |
+| Visible arc | `(70-|pa|)/22` (transparent past ±70°) | `22` sets fade width (~1 step). Raising to `40` leaves pale ghosts. Setting `0` causes abrupt edge pops. |
+| `"5"` landing | 32→52f (20f, `EASE.swift`), 112→150px, rotate upright | Launch right as sweep stops with zero idle gap, or motion splits into two separate acts. Match target slot width exactly. |
+| Other digits exit | 28→44f + `blur(out·6)` | Start before `"5"` leaves to clear space. Blur makes them defocus rather than vanish abruptly. |
+| Speed differential | Pointer `rot·0.35`, title windows overlap ~10f with `blur (1-p)·10`px | Speed differential separates dial from pointer, whereas `1.0` resembles a flat sticker. Overlap unifies words into one sentence. |
+| Final word tint | 64→76f to accent color | Keep this as the shot's sole color event so the last word anchors the sentence. |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- **33f 是极限压缩**（motion-lab 原稿：扫动 17f、"5" 落位 6f、三词淡入各约 5f），信息密度远高于可读上限；
-  demo 已拉到 100f。再改时长时把各时间窗按**同一比例**缩放（比例关系是调校过的），别只拉扫动段
-- **换文案时要重估标题宽度**：demo 用 `TITLE_EM`（按字宽估算的整行 em 宽）把标题居中，"5" 的落点
-  由固定 0.6em 首槽推出——文案变了只改 `WORDS` 与 `TITLE_EM`，落点自动对齐，但整行居中要重估
-- 盘面数字必须**等大同字重**（demo 112px/700）：大小不一读作数据可视化，
-  不是仪表盘扫过
-- "5" 的角度设计（i=6 → ang=0）是本卡的地基：改数列长度或改哪个数字
-  是主角，都必须让主角的 `ang` 算出来正好是 0，否则扫停时它不在弧顶
-- 浅底优先：暖白纸底 + 墨色数字 + 单一强调色是这卡的干净感来源；深底版
-  需整套重配（且淡出用的 blur 在深底上会发灰）
-- 声音：扫停那一下 + 落位那一下是两个紧连的节奏点（相隔仅数帧），
-  配两记不同音色的短音（扫停用机械止停、落位用轻质落定）；同音连发
-  会糊成一声，配法纪律见 sound-design.md
+## Known Pitfalls
+- The demo uses grayscale and placeholder assets. These parameters are initial values, not final production settings. Verify them with real assets before first production use.
+- **33f is the hard lower limit** (original draft: `17f` sweep, `6f` `"5"` move, ~`5f`/word). That pace exceeds comfortable reading. Demo stretches to `100f`. Scale all timing windows proportionally when changing duration instead of stretching only the sweep.
+- **Recompute title width when changing copy.** Demo centers title via `TITLE_EM` (estimated total em width). It derives `"5"` target x from the `0.6em` slot. Update `WORDS` and `TITLE_EM` together.
+- Dial digits must use **identical font size and weight** (112px/700 in demo). Mixed weights suggest a data chart instead of a gauge sweep.
+- Designing `"5"` at `i=6 → ang=0` is mandatory. Whenever changing sequence length or hero number, ensure the hero index computes to `ang = 0` at sweep end.
+- Prefer light backgrounds: warm white paper, ink digits, and one accent color give clarity. Dark themes require full color re-balancing because exit blur turns muddy gray on dark grounds.
+- Sound: Dial stop and `"5"` landing are two adjacent beats only frames apart. Pair them with distinct short hits (mechanical stop, then light settle). Identical sounds merge into a muddled double hit (`sound-design.md`).
 
-## 参考实现
+## Reference Source
 demos/typography/countdown-arc-scatter/
-（CountdownArcScatter.tsx）
+(CountdownArcScatter.tsx)

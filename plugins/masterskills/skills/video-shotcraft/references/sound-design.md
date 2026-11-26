@@ -9,7 +9,7 @@ This repository no longer maintains a shared SFX library. Legacy template audio 
 1. During storyboarding, record each action, material, duration, and timbre. Anchor SFX precisely after locking the visual timeline.
    For beat-synced videos with user-selected BGM, analyze rhythm via [music-beat-sync.md](music-beat-sync.md) before storyboarding.
 2. Lay BGM first to establish the energy frame, then anchor unique visual actions. Dense drum beats already carry rhythm, so avoid adding `impact` on every beat.
-3. Choose SFX by video genre and real sound source: `whoosh` (camera movement), `impact` (landing), `riser` (buildup), `sparkle` (light effect), and `transition` (scene change). Add real Foley for recognizable actions.
+3. Choose SFX by video genre and real sound source (`whoosh`, `impact`, `riser`, `sparkle`, `transition`). Add real Foley for recognizable actions.
 4. Audition candidates in context inside the edited video. Download counts, ratings, descriptions, and waveforms are screening evidence only. Never report them as listening results.
 5. Download files into `public/audio/sfx/` inside the active project, keeping `audio-manifest.json` and `FREESOUND-CREDITS.md` alongside them. Remotion reads only local files and never fetches audio during rendering.
 6. Derive the audio timeline from `SHOTS` and reuse it in the workbench. Re-verify every row after timeline edits, and pass Section A checks in [final-review.md](final-review.md).
@@ -58,17 +58,17 @@ Uploader descriptions mentioning exact sources and recording gear provide useful
 
 - Keep one central `{ from, src, volume }[]` registry with optional `durationInFrames`. Annotate each entry with its visual action, mount it via `<Sequence>`, and derive workbench tracks from this same table.
 - Trust the `analysis` output of the downloaded file rather than webpage source duration or sample rate stats. `get` runs analysis automatically. Run `analyze` again after editing or replacing any file to update the manifest and hash.
-- Set explicit playback windows for action sounds, especially keyboard, ambient, and mechanical files longer than `5s`. Trim action clips with `Sequence` to match action duration, span ambient beds across scenes, and keep natural `impact` reverb tails past the landing frame.
+- Set explicit playback windows for action sounds, especially keyboard, ambient, and mechanical files longer than `5s`. Trim action clips with `Sequence` to match action duration. Span ambient beds across scenes. Keep natural `impact` reverb tails past landing frames.
 - Replace or preprocess quiet files whose peak falls below `-12dB` first, then re-analyze. Applying gain `>1` works when necessary, but preview and render behavior can differ. Verify peak levels on the rendered output to prevent clipping.
-- Analysis tools report 10ms-window RMS energy peaks, sample peaks, and overall RMS, **not LUFS or true peak**. For multi-hit or swelling recordings, locate semantic cue points manually instead of treating the file-wide maximum peak as every action's anchor.
+- Analysis tools report 10ms-window RMS energy peaks, sample peaks, and overall RMS, **not LUFS or true peak**. For multi-hit or swelling files, locate cue points manually. Never use one file-wide maximum peak for every cue.
 
 ### 4.2 Prevent Machine-Gun Repetition in Bursts
 
-Alternate two distinct samples, decrease volume in steps (such as `0.40→0.25`), and accelerate intervals to follow animation easing. When hits become too dense to hear individually, crossfade into a `swoosh` or fade out so long tails never pile into noise.
+Alternate two distinct samples, decrease volume in steps (such as `0.40→0.25`), and accelerate intervals to follow animation easing. When hits become too dense to hear individually, crossfade into a `swoosh` or fade to silence. That prevents tails from overlapping as noise.
 
 ### 4.3 `riser→impact→sparkle`: Closing Cadence Pattern
 
-Start `riser` during assembly, lock `impact` to main landing, and add `sparkle` for decay shimmer. Time all three intervals to actual shot landings and source matching Freesound recordings rather than copying template filenames or frame numbers. Follow the storyboard instead of forcing this pattern onto every ending.
+Start `riser` during assembly, lock `impact` to main landing, and add `sparkle` for decay shimmer. Time all three intervals to actual landings. Source matching Freesound recordings instead of copying template filenames or frame numbers. Follow the storyboard instead of forcing this pattern onto every ending.
 
 ### 4.4 Re-Verify After Visual Rework
 
@@ -87,9 +87,9 @@ Sequence.from = target peak frame - asset peak lag frames - output audio offset 
 ```
 
 **Offset 1: Output audio track lag (measure once per render pipeline).**
-Every rendered video shows a fixed audio delay relative to video. The output encoding and muxing chain causes this lag, not `<Audio>` or `Sequence.from`. AAC encoders insert priming padding at file start, typically `2048` samples (`1.28f@30fps` at `48kHz`). In `AiflPromo`, `click` lagged `2032` samples and `impact` lagged `2066` samples (`≈1.27–1.29f`), matching AAC priming because `aifl-ref.mp4` omitted pre-roll trim declarations (`elst media time=0`). Remotion tracks this class of issue in `remotion-dev/remotion#7099`.
+Every rendered video shows a fixed audio delay relative to video. The output encoding and muxing chain causes this lag, not `<Audio>` or `Sequence.from`. AAC encoders insert priming padding at file start, typically `2048` samples (`1.28f@30fps` at `48kHz`). In `AiflPromo`, `click` lagged `2032` samples and `impact` lagged `2066` samples (`≈1.27–1.29f`). That matches AAC priming because `aifl-ref.mp4` omitted `elst media time=0` pre-roll trim declarations. Remotion tracks this class of issue in `remotion-dev/remotion#7099`.
 
-- **Record per pipeline, not per video**: Output offset depends on four parameters: Remotion version, audio codec, sample rate, and container. Record the measured constant alongside those four parameters. Reuse the constant only when all four match, and re-measure whenever any parameter changes. Priming length varies by encoder (FFmpeg built-in AAC `≈1024`, `fdk-aac` `2048`, Apple AAC `≈2112` samples), so never assume a preset value.
+- **Record per pipeline, not per video**: Output offset depends on four parameters: Remotion version, audio codec, sample rate, and container. Record the measured constant alongside those four parameters. Reuse the constant only when all four match, and re-measure whenever any parameter changes. Priming length varies by encoder (`≈1024` built-in FFmpeg AAC, `2048` `fdk-aac`, `≈2112` Apple AAC). Never assume a preset value.
 - Older `promo-ink` builds measured `4f` (`≈133ms` / `6400` samples), far beyond priming scale with an unverified root cause. Keep that number solely as a warning against transferring constants across pipelines.
 
 Measurement procedure (run once per pipeline after rendering):
@@ -103,7 +103,7 @@ Run normalized cross-correlation (such as `numpy` `np.correlate`) between `2–3
 **Offset 2: Internal peak lag of each audio asset (measure per file).**
 Many assets place their energy peak away from file start due to swells or pre-roll silence. Aligning by file start delays the audible hit. Measured examples: `brush-write` `2f`, `paper-slide` `10f`, and `ink-char` `24f`. Locate peak position from the audio energy envelope and record it with `max_volume` on import (see §4.1 and `music-beat-sync.md` §4).
 
-Render implementation: Keep the §4.1 `{ from, src, volume }` SFX table schema intact, and compute all three terms inside `from` rather than editing raw table frames:
+Render implementation: Keep the §4.1 `{ from, src, volume }` SFX table schema intact. Compute all three terms inside `from` instead of editing table frames:
 
 ```tsx
 // Measured on this pipeline: Remotion 4.x + AAC 48kHz mp4, 2026-08-23, dual-probe cross-correlation
@@ -118,6 +118,6 @@ Note two boundary conditions:
 - **Do not add offset to `durationInFrames`**: Shifting the start window earlier moves both start and end correctly. Extending `durationInFrames` on trimmed clips plays extra unwanted audio past the intended cutoff.
 - `Math.max(0, …)` clamps negative frames to zero, preventing full compensation inside the first `~2f` of the video. Log any clamped residual in the acceptance table, and avoid placing sharp accents in the first `2` frames.
 
-Apply the same method to BGM in a different constant: leave `SOURCE_BEAT0` untouched as the source audit truth, and place output lag inside the render constant used by `beatT` (see `music-beat-sync.md` §5b). Both tracks use the same cross-correlation measurement method.
+Apply the same method to BGM in a separate constant. Leave `SOURCE_BEAT0` unchanged as the source audit baseline. Place output lag inside the render constant used by `beatT` (`music-beat-sync.md` §5b). Both tracks use identical cross-correlation measurement.
 
 Acceptance check: Re-render after applying compensation and repeat cross-correlation across `2–3` probes. Residuals `≤0.5f` pass.

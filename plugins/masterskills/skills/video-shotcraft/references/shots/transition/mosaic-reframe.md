@@ -1,49 +1,40 @@
 ---
 name: mosaic-reframe
-一句话: 12 张瓦片在规则网格、feature mosaic、对角瀑布串三种排版间连续变形，位置宽高各自插值、逐片微错峰，段间留 hold
-适用: "同一批内容多种看法"的陈列转场：作品集/模板库/相册产品的布局能力展示
-时长: 约 7.1s（214f@30fps；浮现 0–22f · hold A · A→B 56–92f · hold B · B→C 132–176f · hold C 至 214f）
-能量: 中（连续流动的重排，无爆点，气质从容）
+summary: Twelve tiles morph across a regular grid, a featured mosaic, and a tilted cascade by interpolating center, size, and rotation individually.
+use: Multi-layout showcase proving flexible content views for portfolios, template galleries, or photo managers.
+duration: Approx. 7.1s (214f at 30fps: enter 0-22f, hold A, A->B 56-92f, hold B, B->C 132-176f, hold C to 214f)
+energy: Medium (continuous composed layout transitions with zero harsh impacts)
 ---
 
-## 意图
-让观众看见"布局本身在思考"：同样 12 张内容，从整齐档案态（网格）变成有主次的策展态（feature mosaic），再变成有态度的动态态（对角瀑布）。## 动效核心
-- 三套布局按 1920×1080 原生像素硬编码为坐标表（内容区 x 96–1824、y 212–984）：A=4×3 规则网格（间距 24）；
-  B=6×4 单元格 mosaic（首片占 3×2 大位，间距 16）；C=竖幅相纸 300×372 沿 (850,214)→(1724,930) 对角摊开，
-  `rot = −15° + i·3°` 递增旋转
-- 每片对中心 x/y、w/h、rot **独立插值**，不走 transform 整体缩放——宽高真实变化，圆角阴影不变形；
-  位置先到：w/h 晚 2f、旋转晚 4f 收敛，B→C 的旋转带一次轻过冲（bezier 0.45,0,0.3,1.22）
-- 换位曲线 bezier(0.75,0,0.15,1)（慢起 → 急走 → 长尾软落），A→B 每片 26f、B→C 每片 30f；
-  途中按段进度 sin 包络抬起（放大 3.5% + 阴影变大变虚），落位贴回
-- 因果驱动：右上角分段控件 Grid / Mosaic / Cascade 的强调色胶囊先滑到下一档（snappy 12f，途中横向拉长），
-  瓦片晚 4f 才开始重排（父先动、子跟随）
-- 错峰：A→B 按序号先密后疏扫过（10f 跨度）；B→C 像发牌一样等间隔依次摊开（14f 跨度），
-  B→C 起叠放次序切换为"后发的压上面"（B 态无重叠，切换不可见）
-- 三态三种语气：B 态主图压衬线大字图注（Featured shot / Golden Hour / Shot 01 · Crash zoom · 4.5 s 逐词升起）；
-  C 态瓦片长出 14px 相纸白边，左下留白处升起衬线大标题 + 副行，尾帧是完整海报
-  （demo 是 video-shotcraft 的 12 镜分镜板：页眉标志 + 字标 + Storyboard，收尾「Every shot, in sequence.」+ 品牌 tagline）
-- 开场：12 张照片沿对角线错峰升起（16f snappy），全程相机极缓推近 1→1.025
+## Intent
+Show intelligent layout adaptation instead of static grids. Twelve tiles move continuously from an orderly archive (`4x3` grid), into a curated editorial layout (featured `mosaic`), and finally into an angled diagonal `cascade`.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 段时长 / hold | A→B 26f、B→C 30f；hold A 30f、B 36f、C 34f | hold 是读版面的呼吸位，压到 <20f 三段糊成一段 |
-| 控件→瓦片滞后 | 4f | 0 = 读不出因果；>8f 像控件失灵 |
-| 错峰跨度 | A→B 10f、B→C 14f | 0 = 整版机械闪变；>24f 波浪抢过版面本身 |
-| 瀑布参数 | 相纸 300×372，中心间距约 (79,65)px，rot −15°+3°/片 | 旋转递增是"串"的灵魂；等角会退化成斜排网格 |
-| mosaic 大位 | 首片 3×2 单元格 | 换 slots 表可重排主次；保证有一块 ≥2×2 的锚点位 |
-| 抬起包络 | scale +3.5%、阴影 elevation 6→40 | 太大像弹窗乱飞，0 读作平面滑块 |
-| 瓦片内容 | SVG 程序照片（viewBox + slice ≈ cover，八式暖调胶片风） | 换真实照片时保留 overflow:hidden 圆角容器 + object-fit: cover |
+## Motion Core
+- Define all three layouts in `1920x1080` coordinates inside bounds `x: 96-1824, y: 212-984`. A uses a `4x3` grid (`24px` gap). B uses a `6x4` mosaic (hero `3x2`, `16px` gap). C fans `300x372` photo prints from `(850,214)` to `(1724,930)` rotating `rot = -15 deg + i*3 deg`.
+- Interpolate each tile's center `(x, y)`, size `(w, h)`, and `rot` separately rather than using `transform: scale`, keeping rounded corners and shadows exact. Position arrives first, `w/h` follow `2f` later, and rotation ends `4f` later (adding slight `B->C` overshoot `bezier(0.45,0,0.3,1.22)`).
+- Drive transitions via `bezier(0.75,0,0.15,1)` (`26f` `A->B`, `30f` `B->C`), lifting tiles `+3.5%` in scale with deeper soft shadows mid-flight before settling flat.
+- Causal trigger: top-right segmented pill (`Grid / Mosaic / Cascade`) slides first (`12f` `EASE.snappy` with stretch), and tiles start rearranging `4f` later.
+- Staggering: `A->B` runs fast-to-slow across `10f`. `B->C` deals out evenly across `14f` while flipping stacking order so later tiles overlap earlier ones (invisible because `B` tiles never overlap).
+- Distinct tonal layers: State B adds serif captions (`"Featured shot"`, `"Golden Hour"`, `"Shot 01 · Crash zoom · 4.5 s"`). State C adds `14px` white photo borders beneath `"Every shot, in sequence."` + tagline (bottom-left) in the `video-shotcraft` `12`-shot storyboard demo.
+- Open with `12` tiles rising diagonally (`16f` `EASE.snappy`) as camera advances `1->1.025` gently overall.
 
-## 已知坑
-- 中心/宽高独立插值意味着**不能**换成 `transform: scale`——宽高动画会引发子元素重排，图片要用 `object-fit: cover`
-- C 段末片有意越出画框底边，画框裁切是构图的一部分；C 的对角线要避开左上字标和右上控件，左下留给标题
-- 竖幅相纸会把横幅照片裁成中间一条：照片主体放画面水平中心附近；主图的太阳偏右，给左下图注让位
-- 叠放次序只能在"无重叠"的态切换（B→C 起跳帧），在重叠中途换 zIndex 会看到瓦片跳层
-- 段窗口 + 错峰 + 滞后叠加后末片 B→C 约 176f 才落定，再加段落需压缩前段而不是顺延
+## Parameters
+| Parameter | Typical Value | Tuning Notes |
+|---|---|---|
+| Phase / hold length | `A->B` `26f`, `B->C` `30f`, holds `A 30f`, `B 36f`, `C 34f` | Holds below `20f` merge three layouts into an unreadable blur. |
+| Control lag | `4f` delay from pill slide to tiles | `0f` hides causality. Over `8f` makes controls feel sluggish. |
+| Stagger span | `A->B` `10f`, `B->C` `14f` | `0f` looks mechanical. Over `24f` turns layout morphs into an endless wave. |
+| Cascade layout | `300x372` prints, step `approx. (79,65)px`, `rot -15 deg + 3 deg/tile` | Progressive rotation builds the arc. Equal angles flatten into a slanted grid. |
+| Mosaic hero slot | Top-left `3x2` cells | Reassign `slots` freely while keeping at least one `2x2+` hero anchor. |
+| Flight lift | `+3.5%` scale, shadow `elevation 6->40` | Excessive lift looks erratic. Zero lift feels flat and weightless. |
+| Tile imagery | Procedural SVG film stills (`viewBox` + `slice`) | When using real photos, keep `overflow: hidden` rounded boxes with `object-fit: cover`. |
 
-缩前段而不是顺延（保证 t=1 前全部落定）
+## Known Pitfalls
+- Never replace independent `w/h` animation with `transform: scale`. Use `object-fit: cover` inside animated boxes so photos crop without distortion.
+- State C intentionally crops the bottom-right tile against the edge. Route the diagonal clear of the top-left header and top-right toggle while keeping bottom-left open for text.
+- Portrait prints crop landscape photos to center vertical strips. Center subjects horizontally (shift hero sun slightly right away from lower-left captions).
+- Switch `zIndex` strictly on non-overlapping frames (`B->C` start). Mid-flight `zIndex` changes cause sudden tile pops.
+- Accumulated windows and lags push `B->C` landing to `f176`. To add more states, compress earlier phases instead of pushing past `t=1` so all tiles settle in time.
 
-## 参考实现
-demos/transition/mosaic-reframe/
-（MosaicReframe.tsx）
+## Reference Implementation
+`demos/transition/mosaic-reframe/MosaicReframe.tsx`

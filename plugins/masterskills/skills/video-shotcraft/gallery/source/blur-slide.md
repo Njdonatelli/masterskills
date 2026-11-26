@@ -1,59 +1,41 @@
 ---
 name: blur-slide
-一句话: 标题逐词入场，y 0.38em→0 + blur 18→0 + opacity 0→1 三通道走同一条 ease-out 同步收敛，词间隔约 4f；副标题在标题收完前就错峰跟进
-适用: 几乎所有标题/副标题成对出现的场合；产品页首屏文案、章节小标题；需要"专业但不抢戏"的默认文字 reveal
-时长: 约 4.0s（120f@30fps）
-能量: 低（一次性收敛，无峰值无循环）
+summary: Title words enter sequentially. One ease-out curve drives y 0.38em→0, blur 18→0, and opacity 0→1 at a 4f stagger. The subtitle starts before the title finishes.
+use: Almost any title and subtitle pair. Use for hero copy, section headings, or a neutral default text reveal that yields focus.
+duration: About 4.0s (120f@30fps)
+energy: Low (converges once, no peaks, no loop)
 ---
 
-## 意图
-这是文字 reveal 的**默认解**——没有奇观、没有机械感，只是把词一个个
-柔和地放到位。它的专业感全来自一件事：y、blur、opacity 三个通道共用
-同一个进度 `p`、同一条缓动，所以词是"从虚焦里浮出来"而不是"滑进来
-顺便淡一下"。当一支片里已经有别的重手法（乱码/滚轮），标题就该
-用这一卡，让位给主角。
+## Intent
+This card is the **default choice** for a text reveal. It avoids spectacle and mechanical stiffness. It places each word softly at its target position. One rule creates its controlled quality. The y, blur, and opacity channels share one progress value `p` and one easing curve. Each word emerges from defocus instead of a separate slide and fade. Use this card for titles when heavy techniques like glitch or wheels need hero focus.
 
-## 动效核心
-- 单词进度 `p = ramp(frame, start, dur, EASE.out)`（quint-out 级），三通道全绑同一个 p：
-  `opacity = p`、`translateY = (1-p)·dy`、`blur = (1-p)·B`px（demo 里主角词的字距收紧也挂在同一个 p 上）
-- 主标题（170px 衬线两行）：第一行 3 词 10f 起、词间 4f、每词 22f；第二行先停 6f 换气，
-  "feel" 26f、主角词 "cinematic." 30f 起且入场窗 30f（最后落定）；`dy = 64`px、`B = 18`px
-- 副标题（46px 无衬线，9 词）：34f 起、词间 2.4f、每词 20f、`dy = 26`px、`B = 9`px
-  ——间隔更密、位移更小，**层级差是靠幅度不是靠时长**
-- 错峰而非排队：副标题在 34f 起手，标题要到 60f 才收完，两段有 26f 重叠——
-  排队会读作两拍，重叠才是一句话
-- 拆词不拆字：`text.split(' ')` 后每词一个 span，`line` 用 `gap:0.32em`
-  撑词距（不靠空格）——逐字入场太碎，词级才有"念出来"的语感
-- demo 版式：paper look（暖白纸 + 墨 + 朱红），杂志刊头（video-shotcraft 字标）/刊脚发丝线框成一页，朱红全大写眉题 →
-  170px 衬线主标题（主角词斜体朱红）→ 46px 无衬线副标题，左对齐 168px 网格；后景一枚 5% 墨色的
-  760px 刊号数字反向慢漂做视差；文字层全程极缓推近 1→1.03（smooth），刊脚发丝线 72f 起画给 hold 段收尾
+## Motion Core
+- Word progress uses `p = ramp(frame, start, dur, EASE.out)` at quint-out strength. Bind all three channels to `p`: `opacity = p`, `translateY = (1-p)·dy`, and `blur = (1-p)·B`px. In the demo, hero-word letter spacing also tightens on `p`.
+- Main title (170px serif, two lines): Line 1 has 3 words. It starts at 10f with a 4f stagger and runs 22f per word. Line 2 pauses 6f for breath. The word `"feel"` starts at 26f. Hero word `"cinematic."` starts at 30f with a 30f window and settles last. Set `dy = 64`px and `B = 18`px.
+- Subtitle (46px sans-serif, 9 words): Start at 34f with a 2.4f stagger, 20f per word, `dy = 26`px, and `B = 9`px. Use tighter spacing and smaller offsets. **Magnitude creates hierarchy, not duration.**
+- Stagger instead of queuing: The subtitle starts at 34f, and the main title finishes at 60f. Both sections overlap by 26f. Sequential queuing feels like two beats. Overlap forms one sentence.
+- Split by word, not character: Call `text.split(' ')` to assign one span per word. Use `gap:0.32em` on `line` for spacing instead of space characters. Character-level entry fragments the line. Word-level entry gives a spoken cadence.
+- Demo layout: Use the paper look (warm white paper, ink, and vermilion). A magazine masthead (`video-shotcraft` wordmark) and footer hairline frame the page. Left-align on a 168px grid: uppercase vermilion eyebrow, 170px serif title, and 46px sans-serif subtitle. A 760px issue number at 5% ink drifts slowly in reverse for parallax. The text layer zooms slowly `1→1.03` (`smooth`). The footer hairline draws from 72f to close the hold segment.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 词间 stagger | 主 4f / 副 2.4f | 3–4f 是"逐词"的甜点；<2f 整行齐入没有 stagger，>8f 观众开始一个个数词 |
-| 单词入场窗 | 主 22f（主角词 30f）/ 副 20f，`EASE.out` | <10f 读作硬弹；>30f 每个词都在慢慢浮，整句拖沓 |
-| y 位移 | 主 64px（≈0.38em）/ 副 26px | 主副不等幅是层级来源；<0.15em 位移无感，>0.6em 词从画外飞进来变成滑入 |
-| blur 通道 | 主 `(1-p)·18`px / 副 `(1-p)·9`px | 这一通道就是"专业感"，删了退化成普通淡入上移；超过字号的 ~12% 中间帧糊成色块 |
-| 主副错峰 | 主 10f–60f / 副 34f–80f | 重叠 ~26f 是"一句话"；副标题起点推到主标题收完之后就读成两拍 |
-| 字号字重 | 170px 衬线 400 对 46px 无衬线 400 | 差 2 倍以上才有主副关系；字重相同时靠字体家族区分，副标题上 600+ 字重会和主标打架 |
-| 收尾 hold | 副标题 80f 收完，尾部约 40f（只剩极缓推近与刊脚收尾） | 静置 <8f 观众还没读完就切了 |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| Word stagger | Main 4f / Subtitle 2.4f | 3–4f gives a clear word-by-word pace. Below 2f enters together without stagger. Above 8f makes viewers count words. |
+| Word entrance window | Main 22f (hero word 30f) / Subtitle 20f, `EASE.out` | Below 10f feels abrupt. Above 30f drifts slowly and delays the sentence. |
+| y offset | Main 64px (≈0.38em) / Subtitle 26px | Unequal offsets establish hierarchy. Below 0.15em disappears. Above 0.6em slides from outside the frame. |
+| blur channel | Main `(1-p)·18`px / Subtitle `(1-p)·9`px | Creates the controlled feel. Removing blur degrades to a plain fade and rise. Above 12% of font size blurs into blobs. |
+| Title-subtitle overlap | Main 10f–60f / Subtitle 34f–80f | A ~26f overlap unifies both lines into one sentence. Starting after the title finishes splits them into two beats. |
+| Font size and weight | 170px serif 400 vs. 46px sans-serif 400 | Keep at least a 2x size ratio for hierarchy. With equal weights, separate by font family. Weight 600+ competes with the main title. |
+| Closing hold | Subtitle finishes at 80f, ~40f tail (only slow zoom and footer line finish) | If static hold stays below 8f, the shot cuts before viewers finish reading. |
 
-## 已知坑
-- demo 在占位文案上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- **占位文案是主 5 词（两行）/ 副 9 词，换项目文案时词数要贴近**：stagger 总长
-  = `gap × 词数`，词数翻倍末词起点就往后挪一倍，末词的入场会被挤到收尾 hold
-  ——超过 8 词就该同步把 gap 压到 2–2.5f
-- 三通道必须共用同一个 `p`：分开写三条缓动（哪怕曲线相同）就会出现
-  "位移到了但还糊着"的错位，柔和感立刻散掉
-- 词级拆分对中文文案要手动切：`split(' ')` 在中文上得到一整块，
-  须自己按语义分段成 3–5 个 span，别退化成逐字
-- 每行是绝对定位的 `flex` 行（左对齐 168px 网格），词距靠 `gap` 而非空格；
-  换文案时注意第一行不要超过 ~1450px 宽（170px 衬线约 17 个字符），否则撞右侧刊号后景
-- 这是**低能量默认卡**：与本类里的乱码/滚轮属于不同职能，同片可以
-  也应该共存（主角用重手法，其余标题全用本卡）
+## Known Pitfalls
+- The demo uses placeholder text. These parameters are initial values, not final production settings. Verify them with real assets before first production use.
+- **Match word count closely when replacing text.** Demo uses 5 main words on 2 lines and 9 subtitle words. Total stagger equals `gap × word count`. Doubling word count pushes the last word into the closing hold. Above 8 words, reduce `gap` to 2–2.5f.
+- All three channels must share one `p` value. Separate easing expressions desynchronize, leaving words stopped while still blurred.
+- Split Chinese text manually into semantic segments. `split(' ')` returns one block on Chinese text. Divide into 3–5 spans instead of single characters.
+- Each line uses an absolutely positioned `flex` row on a 168px left grid, with `gap` instead of spaces. Keep line 1 under ~1450px wide (~17 chars in 170px serif), or it collides with the issue number.
+- This is a **low-energy default card** with a different role from glitch or wheel cards. It should coexist with them in one video. Use heavy techniques for hero moments and this card for all other titles.
 
-## 参考实现
+## Reference Source
 demos/typography/blur-slide/
-（BlurSlide.tsx）
+(BlurSlide.tsx)

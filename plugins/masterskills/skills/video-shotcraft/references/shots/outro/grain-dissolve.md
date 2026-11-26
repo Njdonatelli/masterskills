@@ -1,38 +1,37 @@
 ---
 name: grain-dissolve
-一句话: 整行字爆裂成沸腾颗粒噪点并浮现斜纹选区框，噪点云急速凝聚成更大号发光短字标，位移衰减归零定格
-适用: 收尾"XX. Now Live"式上线宣告；长句信息压缩成品牌短标的能量聚合拍
-时长: 约 2.0s（60f@30fps；砂化 0.26–0.56s · 凝聚 1.2–1.42s · 凝固回落收尾）
-能量: 中高（短促、一次性的能量脉冲，天然的 outro 卡点）
+summary: A line of text erupts into boiling grain noise inside a hatched frame. It then condenses into a glowing short wordmark.
+use: Launch-announcement outro ("XX. Now Live"). Compresses a full phrase into a short brand mark on one energy pulse.
+duration: Approx. 2.0s (60f at 30fps: dissolve 0.26-0.56s, condense 1.2-1.42s, settle to end)
+energy: Medium-high (short single energy pulse suited for an outro downbeat)
 ---
 
-## 意图
-把"一句话浓缩成一个词"拍成物理事件：句子先失稳沸腾成颗粒（信息解体），选区框暗示"正在选中提取"，然后所有颗粒能量向中心坍缩成更大更亮的短字标——观众读到的是"这一切归结为它"。
+## Intent
+Turn message compression into a physical event. A sentence destabilizes into boiling grain particles while a selection frame signals extraction. Particles then collapse inward into a larger, brighter brand wordmark, showing that everything distills to this name.
 
-## 动效核心
-- 滤镜链是唯一引擎：`feTurbulence`（fractalNoise，baseFrequency 0.9→1.3）+ `feDisplacementMap`（scale 0→52）+ `feGaussianBlur`（0→1.1px），三者由同一条 `burst` 曲线（t=0.13–0.28，outCubic）驱动
-- 噪点"沸腾"靠 `seed = floor(t*46)` 逐帧换种子——每帧一幅新噪声图，颗粒永不静止
-- t=0.60–0.71 交叉淡化：整行字（26px）淡出、短字标（44px 粗体）淡入，两者共用同一滤镜——切换发生在最沸腾时，观众看不到换字
-- t=0.68–0.90 `lock` 曲线把 displacement scale 和 blur 拉回 0，颗粒"凝固"成清晰字形
-- 白辉光三段式：砂化期 0.3 弱光 → 凝聚冲高 0.7 → t=0.88 后回落 0.45，滤镜链内"紧光 + 宽光"两层冷白 bloom（feGaussianBlur → feColorMatrix → feMerge，半径约 4–33px）同步呼吸；SVG 按原生 1920×1080 栅格化，颗粒才细
-- 斜纹选区框（45° 线阵 + 四角像素棋盘手柄）随 burst 浮现、t=0.55–0.64 撤掉——在凝聚前退场，不抢主体
+## Motion Core
+- One SVG filter drives the shot: `feTurbulence` (`fractalNoise`, `baseFrequency` `0.9->1.3`), `feDisplacementMap` (`scale 0->52`), and `feGaussianBlur` (`0->1.1px`). One `burst` curve (`t=0.13-0.28`, `outCubic`) drives all three filters.
+- Update noise seeds per frame via `seed = floor(t*46)` so grain particles boil continuously without freezing.
+- Cross-fade over `t=0.60-0.71`: the `26px` line drops opacity `1->0` while the `44px` wordmark rises `0->1` inside one shared filter. Swapping at peak turbulence hides the switch.
+- Over `t=0.68-0.90`, a `lock` curve returns displacement scale and blur to `0` so particles lock into sharp letterforms.
+- Three-stage white glow: `0.3` weak glow on dissolve, `0.7` surge on condensation, and `0.45` decay after `t=0.88`. Render tight and wide cool-white bloom layers (`4-33px`) inside the filter at `1920x1080` native resolution for fine grain.
+- A hatched selection box (`45 deg` lines + four checkerboard handles) appears with `burst`. It hides over `t=0.55-0.64` before condensation ends.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| displacement scale | 峰值 52 | <30 只是"轻微毛边"；>80 颗粒散到认不出轮廓，"隐约可辨"是砂化质感的底线 |
-| baseFrequency | 0.9 → +0.4 | 越高颗粒越细；低于 0.5 变成大块扭曲不是"砂" |
-| seed 换帧率 | floor(t*46)，2s 内 46 次 | 降低会看出噪声图重复；保持 ≥20 次/秒的换图率 |
-| 砂化窗口 | 0.13–0.28（outCubic） | 前 0.13 的干净字停留是"失稳前的常态"，砍掉则没有对比 |
-| 凝聚交叉 | 0.60–0.71（inOutCubic） | 必须落在最沸腾段内完成换字；提前会穿帮看到两行字叠影 |
-| 辉光包络 | burst·0.3 + cond·0.7 − settle·0.45 | 凝聚冲高是卡点位，压 BGM 重音；回落别到 0，留柔光"余温" |
+## Parameters
+| Parameter | Typical Value | Tuning Notes |
+|---|---|---|
+| Displacement scale | Peak `52` | Below `30` gives rough edges only. Above `80` breaks legibility. Keep silhouettes faintly readable. |
+| `baseFrequency` | `0.9` adding `+0.4` | Higher values yield finer grain. Below `0.5` creates large warps instead of sand grain. |
+| Seed rate | `floor(t*46)` (`46` steps in `2s`) | Lower rates reveal repeating patterns. Keep at least `20` seed updates per second. |
+| Dissolve window | `0.13-0.28` (`outCubic`) | Keep the initial `0.13` static hold so distortion contrasts against clear text. |
+| Swap window | `0.60-0.71` (`inOutCubic`) | Swap text inside peak turbulence. Early swaps reveal overlapping text ghosts. |
+| Glow envelope | `burst*0.3 + cond*0.7 - settle*0.45` | Align the condensation surge with a BGM accent. Keep resting glow above `0` for warm aftermath. |
 
-## 已知坑
-- demo 的文案是 `{ video-shotcraft. Now Live }` → 凝聚成 `video-shotcraft` 字标（全小写）；换项目短标时两行 `<text>` 都要改：整行句式 `{ XX. Now Live }` 与短标 XX 必须指同一对象，否则叙事断裂
-- 短标变长（>6 字符）需同步缩字号或加宽选区框 bw，否则凝聚后超出框位视觉重心偏移——demo 的 15 字符品牌名把整行字从 33px 缩到 26px、短标从 54px 缩到 44px，游离砂粒的落点范围同步放宽到字标字面
-- `feDisplacementMap` 在 Safari 上性能较差，这张卡是 2s 短拍可接受；拉长时长需实测帧率
-- 选区框撤场（0.55–0.64）必须早于凝聚完成（0.71）——框留到凝固后会读作"还没选完"，语义反了
+## Known Pitfalls
+- Demo dissolves `"{ video-shotcraft. Now Live }"` into lowercase `video-shotcraft`. When replacing copy, update both `<text>` lines so sentence and wordmark name the same brand.
+- Longer brand marks (`>6` chars) require smaller text or wider selection boxes (`bw`). For the `15`-char demo name, text scaled `33px->26px`, wordmark scaled `54px->44px`, and scatter bounds widened.
+- `feDisplacementMap` runs slowly in Safari. A `2s` burst stays acceptable, so benchmark frame rate before lengthening duration.
+- Hide the selection frame (`0.55-0.64`) before condensation ends (`0.71`). Leaving the box visible after lock implies an unfinished selection.
 
-## 参考实现
-demos/outro/grain-dissolve/
-（GrainDissolve.tsx）
+## Reference Implementation
+`demos/outro/grain-dissolve/GrainDissolve.tsx`

@@ -1,56 +1,38 @@
 ---
 name: sakuga-timing-shift
-一句话: 一拍三转一拍一——元素先以每 3 帧一步的手翻书顿挫移动，高潮瞬间切成逐帧丝滑冲刺，帧率量化的突变本身就是看点
-适用: 单元素的强调性位移（卡片入场、指标冲线）；需要"手工感→高潮爆发"反差的段落
-时长: 150f（5s）
-能量: 中高
-标签: ui-entrance
+summary: An element steps in 3-frame flipbook intervals (10fps feel), then switches at peak frame to 1-frame motion.
+use: Emphatic single-element entrance or KPI sprint contrasting tactile hand-animated steps with rapid continuous acceleration.
+duration: 150f (5s)
+energy: Medium-high
+tags: ui-entrance
 ---
 
-## 意图
-库内时间轴操纵已有 speed-ramp-freeze 的定格解冻与 hit-counter 的局部顿帧。
-本卡是另一种——**改的不是速度是帧率本身**：
-顿挫段驱动帧 q=floor(f/3)*3，元素每 3 帧才动一步（10fps 手翻书），
-切换帧起改用原始 f 逐帧驱动，丝滑冲刺。一拍三的钝与一拍一的滑
-同屏对切，日式作画的拍数演出（shooting on 3s / on 1s）。顿挫段
-不是低级感是手工感，切换点即高潮标记。
+## Intent
+Whereas `speed-ramp-freeze` alters speed and `hit-counter` pauses frames locally, this card changes effective frame rate directly. Drive position via `q = floor(f/3)*3` so the card steps every `3` frames (`10fps` feel). Then switch to raw `f` at the climax frame for `30fps` speed. Contrasting shooting on `3s` against `1s` creates the visual hook.
 
-## 动效核心
-- 顿挫段：q = Math.floor(f/3)*3 当驱动帧，位置线性 X 140→1180，
-  16 张原画、每步 ≈69px；姿势随 q 冻结：sin(q) rotate ±5° + 挤压/拉伸交替
-  （0.97/1.035）+ 一高一低小跳（−18/−2px），一步一个样
-- f48 切换：两帧「冲击帧」（画面反相成墨底 + 以卡片为焦点的集中线）当高潮标记，
-  之后改原始 f 连续驱动，Easing.out(poly(4)) 高初速冲刺折返中央 + 过冲 40px
-  + 6f 回弹，落地 scaleX 0.92 / scaleY 1.07 挤压
-- 冲刺段运动拉伸由位置差分速度驱动（scaleX 峰值 ≈1.3 / scaleY 0.9），
-  身后 9 条横向锥形墨色速度线、长度 ∝ 速度，**条件挂载**——速度低即摘除
-- 换拍标注三处同步：角标 "ON 3s / 3コマ打ち"→"ON 1s / 1コマ打ち"（pop 1.25×，
-  手绘下划线每 4 帧重描一次沸腾、f=108 后冻结）；底部「摄影表」一拍三只在每 3 格写原画号、
-  中间格画竖线（= 沿用上一张），一拍一格格有号——观众直接看见每秒画几张
-- 画面：paper look 作画纸（定位孔、淡蓝铅笔安全框/十字），主体是 5px 墨线 + 硬边
-  赛璐珞投影的 video-shotcraft 产品卡（30fps · every frame, crafted）；f74 后 hold 段 2% 极缓推进
+## Motion Core
+- Stepped phase (`0-47f`): drive `X 140->1180` across `16` drawings (`approx. 69px/step`) via `q = Math.floor(f/3)*3`. Lock per-step poses on `q`: `sin(q)` tilt `+/-5 deg`, squash/stretch (`0.97/1.035`), and hop (`-18/-2px`).
+- Climax switch (`f48`): flash `2f` `impact` frames (inverted ink stage, focused speed lines). Then switch to `f` (`Easing.out(poly(4))`) to dash left, overshoot `40px`, rebound `6f`, and squash (`0.92/1.07`).
+- Drive horizontal velocity stretch (`scaleX approx. 1.3`, `scaleY 0.9`) from positional frame delta during the dash. Render `9` tapered ink speed lines behind the card scaled by velocity, unmounting immediately once speed drops.
+- Sync three readouts on switch. Corner badge flips `"ON 3s"` to `"ON 1s"` (`3-koma-uchi` to `1-koma-uchi` in `SakugaTimingShift.tsx`). It adds a `1.25x` pop and boiling underline (`4f` steps until `f108`). Bottom exposure sheet switches from every `3` cells numbered to every cell numbered.
+- Visuals: animation paper (`peg holes`, light-blue `field guide`) holding a `video-shotcraft` cel card (`5px` stroke, hard cel shadow, `"30fps · every frame, crafted"`). Advance `2%` gently across the `f74+` hold.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 拍数 | 顿挫段 floor(f/3)（一拍三） | /2 顿感不足、/4 以上读作播放器卡死 |
-| 每步位移 | ≈69px（总程 1040 ÷ 15 步倒推） | <30px 读作卡顿掉帧不是顿挫——命门 |
-| 步间姿势 | sin(q) rotate ±5° + 挤压/拉伸交替 + 一高一低小跳 | 无姿势变化的纯位移顿挫像 bug 不像手翻书 |
-| 切换帧 | f48（顿挫:冲刺 ≈ 3:2） | 切换必须一帧完成，任何补间都毁掉"换拍"感 |
-| 冲刺缓动 | Easing.out(poly(4)) + 过冲 40px + 6f 回弹 | 初速要猛，与顿挫段拉满反差 |
-| 收尾 | 落位后 hold 70f（只留 2% 极缓推进），角标沸腾 f108 冻结 | 沸腾残留毁真静止（feTurbulence 摘罩判例同族） |
+## Parameters
+| Parameter | Typical Value | Tuning Notes |
+|---|---|---|
+| Frame step | `floor(f/3)` (shooting on `3s`) | `/2` feels barely stepped. `/4` or higher looks like playback stutter. |
+| Step distance | `approx. 69px` (`1040` total / `15` steps) | Steps under `30px` read as render frame drops instead of `3s` animation. |
+| Pose variation | `sin(q)` `+/-5 deg` + alternating squash/stretch + hop | Pure translation steps without pose changes look like broken frame rate instead of cel animation. |
+| Switch frame | `f48` (`3:2` stepped-to-dash ratio) | Switch on one exact frame. Blending ruins the timing shift. |
+| Dash curve | `Easing.out(poly(4))` + `40px` overshoot + `6f` rebound | Maximize initial dash velocity to contrast against stepped motion. |
+| Ending | Hold `70f` after settle (`2%` subtle push only), freeze underline boil at `f108` | Active line boil ruins the static closing hold (same rule as removing `feTurbulence` masks). |
 
-## 已知坑
-- demo 用手搓作画纸 + 赛璐珞卡调校——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 冲击帧是全画面级冲击（R4 计数），一个镜头只给切换点这一次，且只给 2f
-- 同一镜头单一时间操纵者判例：与 speed-ramp-freeze / hit-counter 顿帧
-  互斥，一个镜头只能有一个人动时间轴
-- 顿挫段每步位移 ≥30px 才读得出"顿"——微步顿挫读作渲染掉帧，
-  这是本卡命门；步幅不够就缩短总时长换大步幅
-- 切换点必须有标注（角标 "ON 3s"→"ON 1s"、摄影表格子或一声打点，
-  sound-design §4.5）——无标注观众只觉得"变快了"，读不出"换拍"
+## Known Pitfalls
+- Demo tuning used custom animation-paper and cel-card assets. Verify parameters with real assets on first production use.
+- The two `impact` frames count toward fullscreen impact budget (Rule R4). Limit strictly to `2f` at the switch frame.
+- Never stack with `speed-ramp-freeze` or `hit-counter` in one shot. Only one timing rule may govern a shot.
+- Keep step spacing at least `30px` per step, or stepped motion looks like accidental lag. Shorten duration if needed to preserve big steps.
+- Show visual or audio switch cues (`ON 3s -> ON 1s` badge, exposure sheet, or beat hit per `sound-design.md` §4.5). Without cues, viewers miss the timing shift.
 
-## 参考实现
-demos/rhythm/sakuga-timing-shift/
-（SakugaTimingShift.tsx）
+## Reference Implementation
+`demos/rhythm/sakuga-timing-shift/SakugaTimingShift.tsx`

@@ -1,51 +1,37 @@
 ---
 name: neon-frame-orbit-drop
-一句话: 霓虹框先行描框后，镜头绕页面左→右弧线旋转，页面全部组件/文字**同帧**从空中往下贴合（同形软影同步收敛）——整体登场式的框内安放
-适用: 单页 UI 的一次性隆重登场（与巡礼/逐区亮相相对）；暗场霓虹调性段落的主视觉揭幕；neon-frame-forerun 的姊妹镜
-时长: 描框 ~0.5s + 旋转&同时贴落 ~2.5s + 落定 ~1s；全段 ~4.7s（140f，旋转到 128f 收住后留落定）
-能量: 中高（一次性的大动作，落定即静）
-标签: effects、camera
+summary: After a neon frame draws around the canvas, the camera orbits left to right. Every UI component and text block drops onto the page together on one frame with converging shadows.
+use: Unified full-page UI debut (contrasting with staggered section tours), dark neon hero reveals, or sister shot to `neon-frame-forerun`.
+duration: About 0.5s trace + 2.5s orbit & drop + 1s hold, total ~4.7s (140f, orbit stops at 128f)
+energy: Medium-High (single bold unified move ending in stillness)
+tags: effects, camera
 ---
 
-## 意图
-neon-frame-forerun 的孪生变体：同样框先行、内容后落，但镜头
-不是固定的——从页面左侧视角连续弧线旋转到右侧视角，旋转进行
-的同时全部组件从空中贴落。命门是**同时贴合**：所有组件和文字
-同帧起落、同帧贴合、软影同步消失——这是"整体登场"的语法
-（判例：错峰版被裁"应该是所有组件和文字同时从空中往下贴合"）。
-错峰贴落属于巡礼镜（graze-face-tour），一页一次性亮相
-必须齐落，节奏语义不能混用。
+## Intent
+Twin variant of `neon-frame-forerun`: the frame leads content again. However, the camera orbits from left view to right view while all components land from mid-air **together**. Simultaneous landing is the strict rule. Every component and label launches, drops, and seals shadows on one shared frame. This expresses unified page arrival. (Reviews rejected staggered drops as belonging to tour shots.) Never mix staggered tour pacing into a unified page reveal.
 
-## 动效核心
-- 霓虹描框：渐变霓虹框 ~14f 奔画成型（同 neon-frame-forerun）
-- 视角弧线：rotateY +38° → -26° 连续弧线（透视原点 30%→64% 随动
-  近似相机环绕），贯穿全片
-- 同时贴落：全部元素统一 LAND 时刻（归一化 ~0.52）——同帧离地
-  悬空、同帧空中下降、同帧贴合；FloatWrap 同形软影（blur/offset/
-  opacity 随高度）全体同步收敛
-- 背景霓虹管框群衬场，主面板落定后让位
+## Motion Core
+- Neon trace: dual-head gradient neon frame traces in ~`14f` (same method as `neon-frame-forerun`).
+- Orbit arc: rotate continuously across `rotateY +38° → -26°` while shifting `perspective-origin` `30%→64%` across the shot to simulate camera orbit.
+- Simultaneous drop: lock all components to one shared `LAND` cue (~`0.52` normalized time). Elements hover together, drop together, and shrink `FloatWrap` silhouette shadows (blur, offset, opacity by height) to zero together.
+- Background neon frames anchor depth and yield once the main panel lands.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 贴落同时性 | 全元素同帧起落（零错峰） | **命门**；任何错峰都会读成巡礼语法（判例裁决原话见上） |
-| 视角弧线 | rotateY +38°→-26°、透视原点随动 | 弧度小读作抖动；只转不落=空转 |
-| 旋转×贴落耦合 | 贴落窗口居中于旋转行程 | 旋转完才落=两段戏；落完还在转=收不了尾 |
-| 悬浮高度/软影 | 同 graze-face-tour（100–180px、影随高度） | 影不可感=没做（累计判例） |
-| 描框 | ~14f 奔画 | 同 neon-frame-forerun |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| Simultaneous drop | Zero stagger across all elements | **Mandatory rule:** any stagger turns unified arrival into tour rhythm (explicit review verdict). |
+| Orbit arc | `rotateY +38°→-26°`, tracking perspective origin | Shallow angles resemble camera wobble. Orbiting without dropping looks empty. |
+| Orbit-drop lock | Center drop window inside orbit span | Dropping after orbit ends splits into two acts. Still spinning after landing breaks closure. |
+| Height & shadow | Same as `graze-face-tour` (`100–180px`, height-mapped shadow) | Invisible shadows negate the 3D effect (cumulative review rule). |
+| Frame trace | ~`14f` beam trace | Same as `neon-frame-forerun`. |
 
-## 已知坑
-- 参数经占位素材两轮调校通过，非实战定稿，首次实战须以真实素材回验
-- **贴落节奏语义判例**（本卡与 graze-face-tour 互为反例）：
-  巡礼镜=错开起点+重叠并行下落；整体登场镜=全体同帧。选错语法
-  两边都会被裁
-- 与 neon-frame-forerun 分工：那张镜头固定、错峰贴落+页面点亮
-  三层咬合；本卡镜头旋转+同帧齐落。同段落二选一，别连用（同框
-  语言重复）
-- 弧线旋转是透视原点近似而非真实 3D 相机环绕，极端角度下框辉光
-  形变略平——实战若需大角度环绕考虑真 3D 场景
+## Known Pitfalls
+- Parameters passed two placeholder review rounds. Verify them with real assets before first production use.
+- **Drop-rhythm rule** (inverse of `graze-face-tour`): tour shots stagger starts with overlapping drops. Unified debut shots drop all elements on one frame. Mixing patterns fails review on both sides.
+- Separate role from `neon-frame-forerun`. That card locks camera, staggers drops, and syncs page lighting. This card orbits camera with simultaneous drops. Choose one per section to avoid repeating glowing frame motifs.
+- `perspective-origin` orbit estimates true 3D camera orbit, causing slight glow flatness at extreme angles. Build a true 3D camera scene in production if you need wide orbit angles.
 
-## 参考实现
+## Reference Source
 demos/ui-entrance/neon-frame-orbit-drop/
-（NeonFrameForerunOrbit.tsx）
-原片出处：无对应原段
+(NeonFrameForerunOrbit.tsx)
+Source clip: None

@@ -1,40 +1,39 @@
 ---
 name: fracture
-一句话: 5×5 瓦片从 3D 碎片态按中心波纹逐圈聚合成整面海报，停一拍亮字，随后全部碎片背离中心加速旋转飞出画面
-适用: 开场第一镜"从混沌到成形"的品牌/海报揭示；倒放或只取后半可作硬转场
-时长: 约 5.2s（156f@30fps；聚合 0–2.6s · hold 1s · 飞散 1.5s）
-能量: 高（两头高能、中段静止，适合压 BGM 重音起收）
+summary: Twenty-five 3D tiles fly from scattered space into a poster on a center-out ripple, hold for copy, then spin off-screen.
+use: Opening brand or poster reveal moving from chaos to order. Use reversed or exit segments as a hard transition.
+duration: Approx. 5.2s (156f at 30fps: assemble 0-2.6s, hold 1s, scatter 1.5s)
+energy: High (high energy at both ends with a static center hold matching BGM accents)
 ---
 
-## 意图
-把"产品成形"拍成物理事件：碎片从三维空间各自带着旋转飞回原位，观众看着一面完整画面从无序中长出来；hold 读字后再整体炸出画面，把注意力干净地交给下一镜。进出对称，一支素材可正反两用。
+## Intent
+Turn product formation into a physical event. Twenty-five `3D` fragments spin from scattered space into exact alignment to build one complete poster. Hold briefly so viewers read the headline. Then eject all fragments outward off-screen to clear the stage for the next shot. Symmetric entry and exit support both forward and reverse playback.
 
-## 动效核心
-- 25 块瓦片各自持有确定性伪随机的初始姿态：位移 ±450/±300/±490px（x/y/z）+ 三轴 ±180° 旋转，由 `rand(seed)` 生成，渲染可复现
-- 入场按曼哈顿距离波纹 stagger：`delay = (|r-2|+|c-2|) * 0.045`，中心先就位、四角最后，每块 0.34 时长走 `bezier(0.42,0,0.3,1)`（落位前长减速）；落位后 ~10f 一次 ≤2.5° 的 rotateX 阻尼小摆 = 入槽"咔哒"
-- 25 块切的是**同一张海报**（每块按格位偏移取自己那一格），拼齐才看见完整画面；瓦片按朝向做明暗（越侧对镜头越暗）
-- opacity 以 `tin * 2.5` 快速升到 1——碎片远处即近乎实体，避免"淡入感"稀释物理感
-- 海报上印眉题 INTRODUCING + video-shotcraft 字标（标志 + 小写字标），随瓦片切片，t=0.42–0.52 亮起占住 hold 段视线；退场不单独淡出，字和标志跟着碎片一起被撕走；hold 段整面极缓推近 3%
-- 退场不淡出：每块沿背离画面中心的方向（`atan2` 计算 + ±0.8 抖动）飞出 620–880px 并加旋 ±150°，`inCubic` 加速，实体出画
+## Motion Core
+- All `25` tiles start with deterministic offsets from `rand(seed)`: `+/-450px` X, `+/-300px` Y, `-210` to `+490px` Z, and `+/-180 deg` rotation.
+- Entry uses a Manhattan-distance ripple: `delay = (|r-2| + |c-2|) * 0.045`. Center tiles land first and corners last. Each moves over `0.34` normalized time via `bezier(0.42,0,0.3,1)`, then oscillates under `2.5 deg` on `rotateX` over `~10f` to simulate seating.
+- All `25` tiles slice one shared poster using local cell offsets. Surface shading darkens tiles as they turn away from the camera.
+- Opacity rises via `tin * 2.5` to `1` early so distant pieces look solid instead of ghosting in.
+- The poster prints `INTRODUCING` kicker and `video-shotcraft` wordmark (`mark` + lowercase name) across tile slices. Copy lights across `t=0.42-0.52` for the hold and tears apart with tiles on exit. During hold, the poster moves forward `3%`.
+- Exit uses physical ejection rather than opacity drops. Each tile accelerates off-screen via `inCubic` along `atan2` radial angle (`+/-0.8` jitter) for `620-880px` while spinning `+/-150 deg`.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 网格 | 5×5，380×230px，perspective 900px | 瓦片更多波纹更细腻但单块存在感下降；persp <700 透视夸张易穿帮 |
-| 初始散布 | dx±450 / dy±300 / dz −210~+490 | 放大散布开场更混沌，但聚合路径变长需同步加 delay 窗口 |
-| 波纹间隔 | 0.045/环（曼哈顿距离） | >0.07 波纹感变"逐圈点名"；<0.03 全体近同时到位失去波纹 |
-| 入场时长 | 每块 0.34（inOutCubic） | 缩短更"啪"地成形；配合波纹间隔保证末块 ≤0.6 就位 |
-| 退场窗口 | 0.70 + delay×0.5 起飞，0.18 时长（inCubic） | **窗口必须收在 t≈0.97 前**：曾因 0.72+delay×0.7/0.26 导致角瓦片出画不完、卡在画框边一秒（判例 2026-08-05） |
-| 退场距离 | 620–880px（背离中心 + 随机抖动） | 距离不足会残留在画框边；中心瓦片方向随机（无"背离"可言） |
-| 海报配色 | `ACCENT_HUE=218` 派生整张海报（冷色深场 + 左上柔光 + 底部发光地平线弧） | 改一个色相常量整面换色；拼缝 0.5 设计 px，再宽会把字切缺笔 |
+## Parameters
+| Parameter | Typical Value | Tuning Notes |
+|---|---|---|
+| Grid | `5x5` tiles, `380x230px` each, `perspective 900px` | More tiles create finer ripples with smaller individual pieces. Perspective below `700` distorts sharply. |
+| Initial scatter | `dx +/-450`, `dy +/-300`, `dz -210~+490` | Wider scatter feels more chaotic at start, requiring a longer delay window. |
+| Ripple step | `0.045` per ring (Manhattan distance) | Above `0.07` reads like roll call. Below `0.03` loses the ripple wave. |
+| Entry duration | `0.34` per tile (`inOutCubic`) | Shorter durations lock sharper. Pair with ripple step so the last tile lands by `t <= 0.6`. |
+| Exit window | Launch at `0.70 + delay*0.5`, duration `0.18` (`inCubic`) | All tiles must clear frame before `t approx. 0.97`. Prior `0.72+delay*0.7` / `0.26` trapped corner tiles on edge (review 2026-08-05). |
+| Exit distance | `620-880px` radial outward + random jitter | Insufficient travel leaves fragments visible along edges. Assign a random direction to the center tile. |
+| Poster palette | `ACCENT_HUE=218` derives dark stage, top-left soft light, and glowing horizon arc | Change one hue constant to re-theme. Keep seam width at `0.5` design px so strokes never split. |
 
-## 已知坑
-- 退场用位移出画而非 opacity 淡出——淡出会读作"消失"而非"飞走"，物理感尽失；改参数时保持 `opacity = min(1, tin*2.5)` 不挂退场项
-- 所有随机量必须走确定性 `rand(seed)`（等价 Remotion `random()`），真随机会渲染间抖动
-- hold 段（t≈0.6–0.7）是唯一读字窗口，加长文案要同步拉开 label 淡出与首块起飞的间隔，否则字还没读完瓦片已散
-- 标志别跨拼缝：拼缝会把标志切出一条细缝/残边，读作坏图。demo 把字标中心对准第 3 行瓦片中心、字号定 22 让标志整个落在第 2 列瓦片里，碎片飞散时标志随一块瓦片完整飞走；换标志尺寸或网格时同步重算
-- 用作转场时建议只取 t=0.7–1 的飞散段倒放/正放各半，两侧素材分别贴在瓦片面上需另做纹理映射
+## Known Pitfalls
+- Always eject tiles off-screen instead of reducing opacity to zero. Fading opacity destroys physical weight. Keep `opacity = min(1, tin*2.5)` uncoupled from exit timing.
+- Compute every random offset with deterministic `rand(seed)` (or Remotion `random()`). True randomness flickers across renders.
+- The hold (`t approx. 0.6-0.7`) is the sole window for reading copy. When lengthening copy, widen the gap between text reveal and tile launch.
+- Never place the logo mark across a tile seam, or a crack cuts through the mark. The demo centers the wordmark on row `3` at size `22` inside column `2`. It flies intact on one tile. Re-check coordinates when resizing logo or grid.
+- To build a transition, combine reverse and forward `t=0.7-1` scatter segments with distinct A/B textures mapped per tile.
 
-## 参考实现
-demos/opening/fracture/
-（Fracture.tsx）
+## Reference Implementation
+`demos/opening/fracture/Fracture.tsx`

@@ -1,67 +1,43 @@
 ---
 name: bezier-source-converge-merge
-一句话: 左侧四个来源节点各有一条细贝塞尔曲线连向右侧同一汇聚点，曲线先错峰由左向右 draw-on，节点沿自己的曲线滑向汇聚点并三段式加速缩小到消失，强调色数据包全程沿路径滑行，吞并完成后曲线从左端反向擦除只留品牌标志（demo：白瓷圆片托 video-shotcraft 镜刻标志）
-适用: "多源整合/统一接入/数据汇聚"的核心机制镜头；集成、聚合、单一入口类产品的说明段落
-时长: 约 5.6s（168f@30fps）
-能量: 中（长镜慢速推进，靠数据包滑行维持活性；吞并瞬间是唯一小高点）
+summary: Four source nodes follow Bezier curves to one hub. Curves draw left to right, and nodes shrink to 0 along the path. Accent packets glide continuously, and curves retract to leave one logo disc.
+use: Multi-source integration, unified ingest, or single-entry product mechanism shots.
+duration: About 5.6s (168f@30fps)
+energy: Medium (slow progression carried by gliding packets with one merge pulse)
 ---
 
-## 意图
-"我们把四个来源统一了"是一句抽象话。这个动效把它变成可看的物理过程：先建立四条独立
-的通路（draw-on 是"连上了"），再让四个来源真的顺着通路走进同一个点并被吸进去（缩小
-到 0 是"被吞并"），最后擦掉通路只留品牌标志（"现在只有一个"）。三段叙事各自有明确的
-起止，观众不需要旁白就能读出因果。
+## Intent
+Claiming "we unify four sources" stays abstract in prose. This card makes it physical. Four paths draw left to right to connect. Four sources travel along those paths into one hub and shrink to `0` to merge. Paths then retract to leave only the brand mark. Clear starts and stops across three acts explain cause and effect without narration.
 
-## 动效核心
-- 路径几何：每条 `d = "M -22,y L 74,y C 186,y 214,120 332,120"`——起点在画框外 -22，
-  74 处是来源节点的驻留位，之后一段三次贝塞尔弯向汇聚点 (332,120)。四条只差起始 y
-  （36/92/148/204），所以它们的曲率天然不同，汇入角度也不同
-- draw-on 用 `stroke-dasharray = len` + `dashoffset = len*(1-draw)`，`seg(t, 0.04+i*0.045,
-  +0.17, E.outQuad)`——0.045 的错峰让四条线像被依次接通而不是一起亮
-- 节点定位用 `getPointAtLength`：x=74 恰是直线段终点，直接标定路径比例
-  `f0 = 96/len`（原 40 步扫描精度不足，四节点会排不成一列），运行时 `frac = f0 + (1-f0)*conv`，`conv = seg(t, 0.34, 0.74, E.inOutCubic)`——
-  节点是**沿真实曲线**走的，不是两点间插值
-- 三段式缩小：`conv < 0.75` 时 44→15px（缓慢瘦身），`conv ≥ 0.75` 时 15→0px（最后
-  1/4 行程掉光）——后段的尺寸变化率是前段的 4 倍多，这就是"被吸进去"的加速感；
-  字号跟着 `size*0.26` 同步缩，标签不会脱离节点
-- 数据包：`pkCycle = (seg(t, 0.1, 0.74, E.linear)*2) % 1` 走两个整数周期，各路加
-  `i*0.13` 相位偏移；透明度用 `1 - |cycle-0.5|*0.6` 让包在路径中段最亮、两端淡——
-  避免看到包在起点凭空出现
-- 擦除：`erase = seg(t, 0.78, 0.9, E.outQuad)` 把 dashoffset 推成负值（`-erase*len`），
-  于是虚线从**起点**方向退走，方向与 draw-on 相反，读作"通路收回"
-- 徽标：`seg(t, 0.16, 0.26)` 淡入并从 0.7 放到 1，吞并时刻（0.7→0.78 outBack 加 12%，
-  0.78→0.86 outQuad 减回）做一次接收脉冲；末尾 `endCap` 字幕在 0.84 后淡入
+## Motion Core
+- Path geometry: `d = "M -22,y L 74,y C 186,y 214,120 332,120"`. Paths enter from `-22`, pass node rest at `74`, and curve to `(332,120)`. Four start `y` values (`36/92/148/204`) create distinct curves and entry angles.
+- Draw paths with `stroke-dasharray = len`, `dashoffset = len*(1-draw)`, and `seg(t, 0.04+i*0.045, +0.17, E.outQuad)`. The `0.045` stagger connects lines one by one.
+- Place nodes along curves using `getPointAtLength`. Because `x=74` ends the straight lead line, compute rest ratio directly as `f0 = 96/len`. (A prior 40-step scan misaligned the column.) At runtime, compute `frac = f0 + (1-f0)*conv` with `conv = seg(t, 0.34, 0.74, E.inOutCubic)`.
+- Three-stage shrink: shrink `44→15px` while `conv < 0.75`, then shrink `15→0px` across `conv ≥ 0.75`. Over 4x faster shrink in the final quarter simulates suction. Scale font size via `size*0.26` so labels stay attached.
+- Data packets: drive `pkCycle = (seg(t, 0.1, 0.74, E.linear)*2) % 1` for two integer cycles, offset by `i*0.13`. Shape opacity via `1 - |cycle-0.5|*0.6` so packets brighten mid-path instead of popping at edges.
+- Retract paths: `erase = seg(t, 0.78, 0.9, E.outQuad)` sets `dashoffset` negative (`-erase*len`). Lines wipe from start to hub to clear the stage.
+- Hub logo: appear across `seg(t, 0.16, 0.26)` while scaling `0.7→1`. Pulse `+12%` at merge (`0.7→0.78 outBack`, `0.78→0.86 outQuad`). Show `endCap` caption after `0.84`.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 来源数 | 4 条（y=36/92/148/204，间距 56） | 4 条是曲率差异明显又不打结的甜点；>6 条中间几条的贝塞尔几乎重合，汇入角读不出区别 |
-| draw-on | 起点 `0.04+i*0.045`，窗 0.17，outQuad | 0.045 的错峰约 7f；归零会读作四条线一起刷出，失去"逐路接通"的语义 |
-| 汇聚窗 | 0.34→0.74（inOutCubic） | 占全片 40%，是主段落；inOut 的缓起是"启动"、缓收是"到位"，换 linear 立刻变成匀速传送带 |
-| 三段缩小 | 44→15px（前 75%）→ 0（后 25%） | 拐点 0.75 越靠后吸入越突然；把它挪到 0.5 会变成"一路缩小"，吞并的那一下就没了 |
-| 数据包周期 | 2 个整数周期（0.1→0.74 线性） | 必须是整数周期，否则末帧包停在半路；周期加密到 4 会读作数据流很急，也更容易和节点重叠 |
-| 包相位偏移 | `i*0.13` | 错开四路的包，避免它们排成一行同时汇入；0 会看到四个包整齐并进，像一次发车 |
-| 擦除 | 0.78→0.9，dashoffset 取负 | 12f 完成；擦除必须在节点全部消失（conv=0.74 结束、节点 0.92 前淡完）之后，否则线先没了节点悬在空中 |
-| 徽标脉冲 | outBack +12%（0.7→0.78）→ 回落（0.78→0.86） | 12% 是"接收到了"的量级；>25% 会抢过汇聚本身的注意力 |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| Source count | 4 lanes (`y=36/92/148/204`, `56` gap) | 4 lanes show distinct curves without crowding. Above 6 merges middle curves and blurs entry angles. |
+| Path draw | Start `0.04+i*0.045`, window `0.17`, `outQuad` | `0.045` yields ~7f stagger. Zero stagger draws all four together and loses sequential link feel. |
+| Merge window | `0.34→0.74` (`inOutCubic`) | Main beat spans 40% of shot. `inOut` adds launch and arrival weight. `linear` resembles a conveyor belt. |
+| Three-stage shrink | `44→15px` (first 75%) → `0` (last 25%) | Later `0.75` threshold sharpens suction. Moving to `0.5` loses the final merge snap. |
+| Packet cycles | 2 integer cycles (`0.1→0.74 linear`) | Integer count keeps packets from stopping mid-path. Raising to 4 crowds packets onto nodes. |
+| Packet offset | `i*0.13` | Staggers four lanes so packets never march in a vertical wall. |
+| Path retract | `0.78→0.9`, negative `dashoffset` | Finishes in 12f. Start after nodes vanish (`conv=0.74` finish before `0.92`), or nodes float in air. |
+| Logo pulse | `outBack +12%` (`0.7→0.78`) → return (`0.78→0.86`) | `12%` confirms intake clearly. Above `25%` steals focus from the merge. |
 
-## 已知坑
-- `getTotalLength` / `getPointAtLength` 必须在 SVG 已挂到文档且完成布局之后才有效，
-  代码用 `ready` 标志在首帧 `prime()` 里做——移植到 Remotion 时首帧渲染可能拿不到
-  长度（fallback 写了 `|| 380`）。稳妥做法是在 `useEffect`/layout 后再算，或预先算好
-  常量表，否则首帧会出现一次错位跳变
-- `f0` 直接按直线段长 96 标定（`96/len`）。旧版用 40 步线性扫描，精度只有 1/40，节点驻留位
-  会偏离 74、四个节点排不成一列——改路径（尤其直线段长度）后要同步改这个标定
-- 节点 opacity 在 `conv > 0.92` 后才开始淡出，而 conv 在 t=0.74 就到 1，所以节点是在
-  尺寸缩到 0 时消失而不是淡出消失。这是有意的（被吸进去不该淡出），但如果把三段式
-  拐点改晚，会看到节点在有尺寸时突然消失
-- 节点是灰阶线性图标（demo：页面截图/镜头卡/代码/声音四种素材）的白瓷占位圆（灰度分层仅用于区分四路），落地可换成真实来源
-  logo；强调色只留给数据包与涟漪，不要给节点上色，否则汇聚点的视觉主体被夺走。汇聚点的标志要托在一枚不透明的
-  圆片上——曲线终点与数据包都落在汇聚点中心，开口形标志（如镜刻取景框）直接放上去会从缺口里露出线头
-- 汇聚点 (332,120) 与 SVG 视口 440×240、`overflow:visible` 是绑定的一组坐标。改画布
-  比例要整套重标，路径起点 -22 依赖 `overflow:visible` 才能露出画框外的一截
-- 字幕 "From screenshot to showreel"（video-shotcraft 宣传语），出现在 0.84 之后——如果要配旁白，这句的
-  出现点应对齐旁白落词而非动画节点
+## Known Pitfalls
+- `getTotalLength` and `getPointAtLength` require laid-out SVG nodes. Demo initializes lengths via `ready` flag on frame 1 `prime()` (fallback `|| 380`). Compute after `useEffect` or store constant lengths to prevent a frame-1 jump in Remotion.
+- `f0` calibrates from straight segment length `96` (`96/len`). Re-calibrate `f0` when editing paths so nodes align at `x=74`.
+- Node opacity stays full until `conv > 0.92`, so nodes vanish by shrinking to `0px` at `t=0.74`. Ensure shrink hits `0` before opacity cuts, or large discs vanish abruptly.
+- Demo nodes use monochrome line icons (capture, shot card, code, audio) on white discs. Reserve accent color strictly for packets and ripples. Mount the hub logo on an opaque disc so converging line ends never show through open strokes.
+- Hub `(332,120)`, `440×240` viewBox, and `overflow:visible` lock together (`x=-22` needs `overflow:visible` to start off-frame). Scale all coordinates together when resizing the canvas.
+- Caption `"From screenshot to showreel"` enters after `0.84`. Align its cue to narration landing frames when using voiceover.
 
-## 参考实现
+## Reference Source
 demos/ui-entrance/bezier-source-converge-merge/
-（BezierSourceConvergeMerge.tsx）
+(BezierSourceConvergeMerge.tsx)

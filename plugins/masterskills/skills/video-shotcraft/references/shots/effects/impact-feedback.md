@@ -1,50 +1,41 @@
 ---
 name: impact-feedback
-一句话: 命中反馈两式——hit-counter 连招计数（顿帧+伤害数字+combo 跳字）、anime-impact 动漫打击帧（负片+集中线+色散）
-适用: 元素落位/撞击的"命中一瞬"——给砸入、撞停加游戏级手感；按强度阶梯选式
-时长: n/a（元素级技法，寄生在落位动作上；各式占用帧数见参数表）
-能量: 高（瞬时冲击）
+summary: Two hit-feedback shots: hit-counter freezes 2 frames per slam with floating numbers and combo ticks, and anime-impact flashes 3 negative frames with speed lines
+use: Landing hit effects layered onto heavy element slams or crash-zoom stops, picked by desired strength
+duration: n/a (modifier layered onto landing moves, exact frame counts sit in the Parameter Table)
+energy: High (instant shock)
 ---
 
-## 意图
-元素砸到位却没有"砸到了"的一瞬，落位读作 PPT 飞入。游戏 juice
-（Vlambeer screenshake 理论）与动漫演出 impact frames 给了同一答案：
-命中的那几帧把时间咬住，冲量才传到观众手上。两式是一条强度阶梯：
-B 用局部顿帧叠伤害数字和 combo 跳字，把功能清单剪成一套连招，
-叙事感最强；C 是最重的一拳——撞停 3 帧翻负片炸集中线，强调级最高、
-最风格化。
+## Intent
+Elements that slam into place without a hit response feel like flat slides.
+Following Vlambeer game-juice timing and anime impact frames, pausing time on contact transfers physical weight to viewers.
+Style B stacks `2f` hit-stops, floating saved-time digits, and rising combo text across a card sequence.
+Style C hits hardest at a climax: `3f` of inverted negative contrast, radial speed lines, and red-cyan shift.
 
-## 两式选型表
-| 式 | 做法 | 适用 |
+## Two-Style Table
+| Style | Method | Use |
 |----|------|------|
-| B hit-counter 连招计数 | 三卡接连砸入，每命中 = 顿帧 2f + 伤害数字上浮 + ×N 计数跳字逐次加码；demo 把"伤害"写成 video-shotcraft 每项功能省下的制作时间，飘走后落进卡片页脚 | 功能点连打段——"功能很多"用连招讲；游戏化语言浓 |
-| C anime-impact 打击帧 | crash-zoom 撞停的 3f 整幅负片反色 + 放射集中线 + 红青色散，第 4f 全撤 | 全片唯一高潮的那一拳；强调级封顶 |
+| B `hit-counter` | Slam three cards with a `2f` global freeze, floating value digits moving to card footers, and escalating `×N` combo jumps. | Game-style multi-feature chains highlighting rapid value |
+| C `anime-impact` | Flash `3f` full-screen negative invert, radial speed lines, and red-cyan shift at a `crash-zoom` stop, clearing all on `f4`. | Single peak climax punch for top strength |
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
+## Parameter Table
+| Parameter | Typical Value | Tuning Notes |
 |------|--------|----------|
-| B 节奏 | 三卡各隔 28f（动画时间 30/58/86），命中前 10f ease-in(quad) 砸落；每命中全局冻结 2f（背景斜纹滚动也一起冻） | 间隔均匀才有"连招"节拍感 |
-| B 伤害数字 | 打在卡面中下部，scale 1.45→1 + 上浮 150px 出卡沿，4f 后 12f 渐隐；字号逐击 88/104/124px，黄色斜体 + 硬投影 | 渐隐 >16f 拖泥带水，遮住下一击；从卡顶上方起跳会撞上角落计数器 |
-| B 计数器 | 脉冲峰值 1.3/1.45/1.6、rotate −2/−4/−6°、字号 140/166/196px，`exp(−t/2.4)` 回落；三格热度条逐格点亮 | 逐次加码是命门——三次一样大读不出"越打越狠" |
-| C 急推撞停 | 先 6f 预备回拉到 0.985，再 crash-zoom 6f ease-in(cubic) 推到 2.25x（卡高 454×2.25≈画高 95%，描边不被画框切半），卡心收敛到画面正中；飞行帧做时间采样运动模糊 + 中心锐利副本 | 急推参数走 crash-zoom-punch 卡 |
-| C 冲击帧 | 撞停起 3f：`invert(1) grayscale(1) contrast(1.45)` + 34 粗楔 + 22 细针集中线（每帧换形态，内端被径向渐隐吃掉留出焦点）+ 红/青负片副本 screen 叠加 ±8px 错位；第 4f 全撤，卡外页面压暗一拍 | 3f 是甜点——4f 起观众开始"看清"负片，魔术就穿帮 |
-| C 恢复震屏 | 第 4f 起 6px 指数衰减（τ≈2.2f），~12f 收干 | 幅度须过肉眼阈值（可感性判例） |
+| B Timing | Cards spaced `28f` apart (`30/58/86` anim), `10f ease-in(quad)` drop, `2f` global freeze | Even spacing builds clear combo rhythm. Freeze background motion too. |
+| B Float numbers | Spawn mid-lower card (`scale 1.45→1`), float `150px` past top, fade `12f` after `4f`, `88/104/124px` | Fades past `16f` overlap the next hit. Starting above top edge hits the corner counter. |
+| B Combo text | Scale `1.3/1.45/1.6`, `rotate -2/-4/-6°`, `140/166/196px`, `exp(-t/2.4)` settle, three heat bars | Rising scale and font size sell each stronger hit. |
+| C Crash zoom | `6f` dip to `0.985`, `6f ease-in(cubic)` to `2.25x`, centered with sampled blur + sharp core | Follow `crash-zoom-punch` tuning rules. |
+| C Impact frames | `3f` `invert(1) grayscale(1) contrast(1.45)`, `34` wedges + `22` needles, `±8px` red/cyan `screen`, clear `f4` | Three frames hit the sweet spot. By `f4` viewers examine the negative art and break the effect. |
+| C Shake decay | Start `6px` shake at `f4` (`τ≈2.2f`), settle by `~12f` | Keep initial shake past the visible threshold. |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- B 式顿帧**必须全局**——背景滚动也要一起冻，否则读不出"时间被
-  咬住"，只像那张卡掉帧。demo 用统一 remap 帧 df 驱动所有层是命门；
-  唯闪白等"冻结期间也要发生"的效果用真实帧 f 驱动
-- 帧 remap 与 speed-ramp-freeze 同技术根，同一镜头别叠用两卡——
-  两套 remap 互相打架，节奏读作故障
-- C 式负片帧在纸墨审美的片子里非常抢戏——限高潮一次，且必须与
-  impact 音效同帧落地（拟音走 sound-design），无声的负片帧读作闪坏
-- B 式游戏化语言浓（伤害数字/combo 是明晃晃的游戏梗），产品调性
-  偏严肃时慎用
-- B 式多次顿帧后真实帧比动画时间多出累计冻结帧，排镜头预算时
-  按 `真实命中帧 = 动画命中帧 + 已冻结帧数` 折算（demo HITS_REAL）
+## Known Pitfalls
+- Parameters come from grayscale placeholder tuning and are not final. Verify them with real assets on first live use.
+- Freeze the **entire world** during Style B hit-stops (via shared remapped frame `df`) including background scroll. Drive flash overlays from real frame `f`.
+- Never pair Style B or Style C frame remapping with `speed-ramp-freeze` in one shot because competing remaps collide.
+- Limit Style C negative frames to one climax on light paper themes. Sync an impact sound to the exact first negative frame (`sound-design`).
+- Avoid Style B game-combo framing (damage numbers, `×N` counters) on strictly formal enterprise products.
+- Add accumulated freeze frames to Style B schedules (`realHit = animHit + priorFreezeFrames`, `HITS_REAL` in demo).
 
-## 参考实现
+## Reference Code
 demos/effects/impact-feedback/
-（AnimeImpact.tsx / HitCounter.tsx）
+(AnimeImpact.tsx / HitCounter.tsx)

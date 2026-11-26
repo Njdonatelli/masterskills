@@ -1,57 +1,38 @@
 ---
 name: card-flip-reveal
-一句话: 功能卡 3D 翻面揭示——卡片沿 Y 轴翻 180°，正面 UI 翻到侧棱最薄处掠过一道随角度移动的受光，背面揭出大号结论数字，逐张错峰扫过整排
-适用: "功能→成果"的成对叙事：一排功能卡逐张翻出各自的指标/结论；元素级转场卡
-时长: 全程 150f（~5s，含 hold）；单卡 4f 预备 + 16f 翻 + ~10f 弹簧落定，三卡错峰 12f
-能量: 中高
-标签: data
+summary: Feature cards rotate 180 degrees on Y, catch an angle-driven highlight on the side edge, and reveal bold back metrics.
+use: Paired "feature to outcome" narrative across a row of cards revealing individual KPI results.
+duration: 150f total (approx. 5s including hold: 4f anticipation + 16f flip + ~10f spring settle per card, staggered 12f)
+energy: Medium-high
+tags: data
 ---
 
-## 意图
-库内"翻"字辈已有 wipe-transitions 百叶窗（叶片逐条翻面，讲换页）。
-本卡是**语义翻面**：一张卡的正反两面是一对因果——正面是功能界面，
-背面是它带来的数字结论。翻面动作本身
-就是"所以呢？"的回答，Apple bento 段落的标准语法。逐张错峰 10f 扫过
-一排，三张卡三个数字节奏读作"成果连报"。
+## Intent
+Unlike `wipe-transitions` (`blinds-slice` page transitions), this card flips individual semantic pairs. Each card binds one feature UI on its dark front to the corresponding outcome metric on its bright back. Rotating becomes a visual answer to "so what?", and staggering three cards builds a sequence of results.
 
-## 动效核心
-- perspective 1600px + transformStyle preserve-3d；双面各自
-  backfaceVisibility hidden，背面预转 rotateY(180°)
-- 翻转三段：4f 预备（反向后仰 −10°，ease-out）→ 16f
-  bezier(0.55,0,0.3,1) 加速翻到 194°（14° 过冲）→ 物理弹簧
-  （damping 15）回落 180°；翻转中 translateZ 抬起 60px（sin 包络）
-- **受光**：面按偏离正面的角度着色（`(1−|cos θ|)` 压暗，暗面 0.55 /
-  亮面 0.4）；侧棱 56°→124° 区间一道窄受光带随角度从卡左扫到右，
-  强度三角包络在 90°（最薄瞬间）达峰——高光与角度联动才读作"光扫过
-  转动的面"，它是物理光照，不是额外的 glint 特效
-- **正反反相**：demo 正面是暗色功能卡（graphite 暗场），背面是瓷白
-  结论卡——翻面 = 从暗到亮，三张翻完画面从一排暗卡变成一排白色数字
-  海报；背面 158px 数字落定时 1.08→1 收拢，结论标签晚 4f 升起，上方
-  「之前 / 用上之后」对照条在落定后收短
-- 空间：卡片立在暗色镜面地板上，每张卡有一份同步翻转的竖直镜像倒影
-  （遮罩渐隐 26%、opacity 0.22），接地影宽度跟投影宽度 |cos θ| 收放
-- 错峰 delay 12f/卡；全部翻完真静止 ≥40f（demo 72f 后 hold 78f），
-  相机全程 1→1.03 极缓推近
+## Motion Core
+- Set `perspective 1600px` with `transformStyle preserve-3d` and `backfaceVisibility hidden` on both faces, pre-rotating the back face `rotateY(180 deg)`.
+- Three-stage flip: `4f` anticipation (`-10 deg` backward rock, `ease-out`), then `16f` rotation (`bezier(0.55,0,0.3,1)`) to `194 deg` (`14 deg` overshoot). Physical `spring` (`damping 15`) settles to `180 deg`. Lift `translateZ` up to `60px` on a sine curve mid-turn.
+- Angle-driven lighting: darken faces away from front via `(1 - |cos(theta)|)` (`0.55` dark front, `0.4` bright back). Sweep a narrow highlight across `56 deg -> 124 deg` peaking at `90 deg` (edge-on) as physical reflection rather than a decorative glint.
+- Polarity shift: dark `graphite` front UI cards flip into bright porcelain result posters. At landing, `158px` metrics contract `1.08->1`, labels rise `4f` later, and `"Before / With ..."` comparison bars shorten.
+- Floor reflection: stand cards on a dark specular floor with synced `scaleY(-1)` vertical reflections (`26%` mask fade, `0.22` opacity) and contact shadows scaled by `|cos(theta)|`.
+- Stagger `12f` per card, hold static `>=40f` after the final card lands (`78f` after `72f` in demo), and advance `1->1.03` gently overall.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 翻转时长 | 4f 预备 + 16f 翻 + ~10f 弹簧 | <14f 看不到侧棱瞬间；>28f 读作慢慢转；砍掉预备读作被弹开而不是"翻" |
-| 过冲 | 194°→180°（14°），spring damping 15 | 无过冲落定读作生硬停表；damping <12 回弹两次读作果冻 |
-| 受光 | 面压暗 ≤0.55 + 侧棱窄带峰值 @90° | 峰值错开 90° 读作贴图错误；只有扫光没有面压暗读作贴了一道白条 |
-| 错峰 | 12f/卡，≤4 卡 | 同时翻读作整墙翻面，"成果连报"的逐张节奏就没了 |
-| 背面内容 | 大号数字（150–170px 级）+ 一行标签 + 至多一组对照条 | 背面塞完整 UI 读不完——翻面后只有一拍注意力；数字超 160px 时 "−41%" 这类宽字会顶出卡边 |
-| 收尾 | 末卡落定真静止 ≥40f | R1 |
+## Parameters
+| Parameter | Typical Value | Tuning Notes |
+|---|---|---|
+| Flip duration | `4f` anticipation + `16f` flip + `~10f` spring | Under `14f` hides edge reflection. Over `28f` feels sluggish. Removing anticipation feels snapped instead of flipped. |
+| Overshoot | `194 deg -> 180 deg` (`14 deg`), `spring` `damping 15` | Zero overshoot feels rigid. `damping` below `12` bounces visibly twice and looks rubbery. |
+| Lighting | Face shade `<=0.55` + edge highlight peaking at `90 deg` | Misaligned peaks look like texture glitches. Omitting face shading makes highlights look pasted on. |
+| Stagger | `12f` per card, max `4` cards | Simultaneous flips flatten multi-card cadence into one single wall turn. |
+| Back layout | Large number (`150-170px`) + 1-line label + max 1 bar pair | Avoid dense UI on backs because focus lasts one beat. Strings like `"-41%"` clip past edges over `160px`. |
+| Ending | Static hold at least `40f` after last card lands | Follow Rule R1. |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 正反两面必须语义成对（界面→它的成果）；翻出无关内容，翻面就
-  只是花哨的换图
-- 真实素材正面用截图时注意 backface 渲染开销，三卡以上分 Sequence
-- 声音候选位：每卡翻停帧一声轻"啪"（sound-design §4.5），三连啪
-  节奏感翻倍
+## Known Pitfalls
+- Demo tuning used grayscale placeholder assets. Verify parameters with real assets on first production use.
+- Pair fronts and backs causally (interface -> metric outcome). Unrelated backs turn flipping into empty decoration.
+- Rendering live captures on both faces adds render weight. Split into separate `Sequence` blocks when flipping four or more screenshot cards.
+- Sound cue candidate: place one sharp physical snap (`sound-design.md` §4.5) on each card settle beat.
 
-## 参考实现
-demos/transition/card-flip-reveal/
-（CardFlipReveal.tsx）
+## Reference Implementation
+`demos/transition/card-flip-reveal/CardFlipReveal.tsx`

@@ -1,59 +1,42 @@
 ---
 name: avatar-bracket-carousel
-一句话: "Your ___ agent" 填空排版，四角对焦框钉在句中不动，头像队列在框内垂直 spring 轮换三次，入框放大清晰、出框按距离缩小淡化模糊，角色标签同步更换，切换瞬间对焦框呼吸 7%
-适用: "一个位置，多种角色"的能力枚举；团队/身份/预设/人格类产品的核心一句话镜头
-时长: 约 5.2s（156f@30fps）
-能量: 中（三次等距切换构成稳定节拍器，对焦框脉冲是唯一装饰性动作）
+summary: "In a \"Your ___ agent\" layout, a fixed bracket holds center while avatars scroll by three springs. Center avatars grow sharp, outer avatars shrink and blur, role chips swap, and brackets pulse 7%."
+use: "\"One slot, multiple roles\" feature lists, or hero taglines for team, persona, or preset tools."
+duration: About 5.2s (156f@30fps)
+energy: Medium (three even switches set a steady beat, and bracket pulse adds the sole accent)
 ---
 
-## 意图
-"我们的 agent 能当导演、剪辑、动画师、音效师"列成四行就是一张清单。塞进一句话的一个槽位里，
-它变成一个承诺加四次证明：句子不动，只有槽里的人在换。四角对焦框是这个手法的关键
-——它不参与轮换，但它把观众的眼睛钉死在那 92×92 的方框里，所以四次更换才读作
-"同一个位置"而不是"四张头像飘过"。
+## Intent
+Listing four roles across four lines creates a plain table. Packing those roles into one sentence slot turns the line into one claim backed by four examples. Keep the sentence still while only the slot changes. The fixed four-corner bracket locks viewer eyes onto the `92×92` frame. Four swaps then appear as **one active slot** instead of four passing avatars.
 
-## 动效核心
-- 位置量 `pos` 是三段 spring 的累加：`[0.24, 0.46, 0.68].forEach(s0 => pos +=
-  seg(t, s0, s0+0.14, k => E.spring(k, 0.25)))`——不是索引跳变，而是连续量，所以任意
-  时刻都能算出每个头像离槽位有多远
-- 距离驱动一切：`d = |k - pos|`，然后 `scale = max(0.5, 1-d*0.38)`、
-  `opacity = max(0, 1-d*0.62)`、`blur = min(3, d*2.4)`、`translateY = (k-pos)*76`——
-  四个属性同源于一个距离量，所以入框/出框的变化天然同步，不需要单独排时间
-- 队列是绝对定位在 `slot` 的 0×0 锚点上叠放的（`left:-29px, top:-29px` 自居中），
-  垂直位移全靠 `(k-pos)*STEP`；框外的头像照样在渲染，只是被 opacity 和 blur 藏掉
-- 入场是叠在轮换之上的另一层：`el.style.opacity = op * seg(t, 0.02+k*0.03, 0.12+k*0.03)`
-  ——四张按 0.03 错峰在开场 0.15 内建立队列，之后这一项恒为 1，轮换全权接管
-- 角色标签独立一套但共享 `pos`：`opacity = max(0, 1-|k-pos|*2.2)`，衰减斜率 2.2 比
-  头像的 0.62 陡得多——标签在 0.45 格距离外就完全消失，永远不会出现两个标签同屏
-- 对焦框呼吸：`breath = Σ sin(seg(t, s0, s0+0.1) * π)`，取 `min(1, breath)` 后乘 0.07
-  加到 scale 上；正弦包络让脉冲在切换动作的正中达峰，走完归零
+## Motion Core
+- Accumulate continuous position `pos` across three springs: `[0.24, 0.46, 0.68].forEach(s0 => pos += seg(t, s0, s0+0.14, k => E.spring(k, 0.25)))`. Continuous `pos` computes exact slot distance per frame instead of integer jumps.
+- Derive four channels from `d = |k - pos|`: `scale = max(0.5, 1-d*0.38)`, `opacity = max(0, 1-d*0.62)`, `blur = min(3, d*2.4)`, and `translateY = (k-pos)*76`. One distance value synchronizes entry and exit without extra timelines.
+- Stack all queue nodes on the `0×0` anchor inside `slot` (`left:-29px, top:-29px`). Shift vertically with `(k-pos)*STEP`. Off-slot avatars continue to render behind opacity and blur.
+- Layer initial queue entry over rotation: `el.style.opacity = op * seg(t, 0.02+k*0.03, 0.12+k*0.03)`. Four avatars stagger by `0.03` within `0.15` to form the queue. This term then stays at `1` while rotation runs.
+- Drive role chips from `pos` on a steeper slope: `opacity = max(0, 1-|k-pos|*2.2)`. Slope `2.2` vs. avatar `0.62` clears chips past `0.45` steps. Two text labels never overlap on screen.
+- Bracket pulse: compute `breath = Σ sin(seg(t, s0, s0+0.1) * π)`. Clamp via `min(1, breath)` and add `0.07` to `scale` so pulses peak mid-switch and return to `0`.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 切换点 | 0.24 / 0.46 / 0.68，间隔 0.22（≈34f / 1.14s） | 间隔就是"读得完一个角色"的时长；<0.12 观众来不及看标签，>0.3 节拍器感散掉 |
-| 切换行程 | 窗 0.14（≈22f），`E.spring(k, 0.25)` | 行程占间隔的 64% → 静置时间约 12f；阻尼 0.25 是明确一次回弹，调小会抖两下与相邻切换互相干扰 |
-| 步距 | STEP=76px（框 92px、头像 58px） | 步距必须大于头像直径否则相邻两张会咬边；76/92 意味着出框的头像仍露出一角，队列的存在被暗示 |
-| 缩放衰减 | `1 - d*0.38`，下限 0.5 | 一格距离缩到 0.62；斜率调大出框更决绝，但下限 0.5 会更早触顶，队列变成"两档尺寸" |
-| 透明度衰减 | `1 - d*0.62` | 1.6 格距离外完全消失 → 画面里始终有约 3 张可见；斜率降到 0.3 会看到整列四张都在，取景框的"锁定"语义被削弱 |
-| 模糊衰减 | `d*2.4`，上限 3px | 模糊是景深暗示，2.4 的斜率让邻位约 2.4px；>4px 邻位糊成色块，队列读不出是头像 |
-| 标签衰减 | `1 - d*2.2` | 斜率必须显著大于头像的 0.62——标签是文字，两句同时半透明叠着最难读 |
-| 框脉冲 | 窗 0.1，`sin(·π)` × 0.07 | 7% 是"咬合了一下"的量；>15% 框自己变成主角，抢过头像更换 |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| Switch points | `0.24 / 0.46 / 0.68`, step `0.22` (≈34f / 1.14s) | Sets read time per role. Below `0.12` prevents label reading. Above `0.3` breaks metronome rhythm. |
+| Switch travel | Window `0.14` (≈22f), `E.spring(k, 0.25)` | Uses 64% of step and leaves ~12f static hold. Damping `0.25` rebounds once. Lower damping shakes into the next beat. |
+| Step pitch | `STEP=76px` (`92px` box, `58px` avatar) | Must exceed avatar width so circles never touch. `76/92` keeps neighbors visible at box edges to mark a queue. |
+| Scale falloff | `1 - d*0.38`, floor `0.5` | Shrinks to `0.62` at one step. Steeper slopes clamp early at `0.5` and form two flat sizes. |
+| Opacity falloff | `1 - d*0.62` | Drops to `0` past `1.6` steps so ~3 avatars show. Lowering slope to `0.3` reveals all four and weakens bracket focus. |
+| Blur falloff | `d*2.4`, cap `3px` | Adds depth cues (~`2.4px` at adjacent slots). Above `4px` blurs neighbors into flat blobs. |
+| Label falloff | `1 - d*2.2` | Must drop faster than avatar `0.62`. Otherwise two text labels overlap in half-opacity. |
+| Bracket pulse | Window `0.1`, `sin(·π)` × `0.07` | `7%` feels like a mechanical lock. Above `15%` steals focus from avatars. |
 
-## 已知坑
-- 四张头像对三次切换：`pos` 最终停在 3，正好是末位。加第五张必须加第四次切换（且
-  末次切换要在 0.86 之前结束才有静置时间），否则队列末尾永远进不了框
-- 切换点是硬编码数组，出现两处（`pos` 累加与 `breath` 累加）。改节拍必须同时改两处，
-  漏改一处会出现"框脉冲和头像换位错开"
-- 入场 stagger 与首次切换的间隔只有 0.09（入场末 0.15 → 切换 0.24）。加头像数会推后
-  入场结束点（`0.12+k*0.03`），5 张以上就要把首次切换往后挪
-- 头像是白色线性图标 + 中性灰阶受光渐变圆（灰度分层仅用于区分队列项），强调色只用在对焦框的
-  四个 SVG 角标上（及标签 chip 的一粒圆点）——落地换成真实头像后仍应保持这个分工，头像本身别抢色
-- 对焦框 SVG 的四条 path 与 92×92 viewBox 是写死的坐标（`M4,26 L4,4 L26,4` 等）。改
-  框尺寸要整套重标，只改容器宽高会让角标缩放失真
-- 句子 "Your ___ agent"（demo：video-shotcraft 的 agent 摄制组 Director / Editor / Animator / Sound）用 flex + gap:22px 居中，槽宽固定 92px 所以句干不会因
-  头像更换而重排——但换成中文句子时要确认槽两侧的字宽变化不会让槽偏离画面中心
+## Known Pitfalls
+- Four avatars match three switches so `pos` lands at `3` (last item). If adding a fifth avatar, add a fourth switch before `0.86` for hold time. Otherwise the last avatar never enters the box.
+- Switch points sit in two hardcoded arrays (`pos` sum and `breath` sum). Update both arrays together when editing timing. Otherwise bracket pulses desync from avatar moves.
+- Only `0.09` separates entry stagger end (`0.15`) from switch 1 (`0.24`). With 5+ avatars, `0.12+k*0.03` ends later. Delay the first switch to match.
+- Avatars use white line icons over gray gradient discs. Reserve accent color for the 4 SVG corners and one chip dot. Keep that color rule when adding real avatars so portraits never steal accent focus.
+- Four SVG bracket paths assume a fixed `92×92` viewBox (`M4,26 L4,4 L26,4`, etc.). Re-export path coordinates when resizing the box to prevent stroke distortion.
+- `"Your ___ agent"` (demo: `video-shotcraft` roles `Director / Editor / Animator / Sound`) centers via `flex + gap:22px` around a `92px` slot so text never reflows. Check left and right text widths in Chinese so the slot stays centered.
 
-## 参考实现
+## Reference Source
 demos/ui-entrance/avatar-bracket-carousel/
-（AvatarBracketCarousel.tsx）
+(AvatarBracketCarousel.tsx)

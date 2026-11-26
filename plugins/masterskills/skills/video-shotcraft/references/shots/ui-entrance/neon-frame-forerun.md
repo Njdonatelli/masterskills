@@ -1,55 +1,39 @@
 ---
 name: neon-frame-forerun
-一句话: 强透视直角霓虹框自左缘两头奔画先行成型，页面在框内由暗转亮，同时框内组件/文字从 3D 上空带同形软影错峰贴落、随页面点亮同步完成贴合，背景霓虹群（demo 为同形框纵深回声隧道）终段熄灭让位
-适用: 暗场品牌片里给 UI 面板做"登场仪式"（框先到、内容后落）；功能区首次亮相；霓虹/赛博调性的段落开场
-时长: 框奔画 ~0.7s + 点亮&贴落 ~2.7s + 背景熄灭收束 ~1s；全段 4–4.7s（demo 140f）
-能量: 中高（三层动作叠进，但都服务同一次登场）
-标签: effects
+summary: A steep-perspective neon frame traces from left midpoint around both edges first. It lights the inner page from black as components drop with shadows, then background echoes extinguish.
+use: Dark-theme UI reveal rituals where frame leads content, feature debuts, or neon section openers.
+duration: ~0.7s frame trace + ~2.7s page light & drop + ~1s background exit, total 4–4.7s (demo 140f)
+energy: Medium-High (three layered actions serving one unified reveal)
+tags: effects
 ---
 
-## 意图
-先立框后填肉：霓虹线框像跑道灯一样两头奔画圈出位置，宣告
-"这里要出现东西"；页面在框内由暗转亮的同时，组件从空中带影
-贴落——观众看见界面被"安放"进框里。三层动作（框奔画/页面点亮/
-组件贴落）必须**同步咬合**：贴落进程与点亮进程同步推进、稍滞后
-收尾，框光最终并入面板辉光。背景霓虹管群终段熄灭，把亮度让给
-主角完成收束。
+## Intent
+Establish the container before filling content. Twin neon beams race around the frame like runway lights to declare space first. Components then drop onto the brightening page with cast shadows so viewers watch the interface settle inside its frame. Lock all three layers (**frame trace, page light, and component drop**) tightly in time. Finish landings slightly after page lighting so frame glow merges into panel rim light while background tubes switch off.
 
-## 动效核心
-- 霓虹框：强透视直角框，自左缘中点两颗白热亮头上下分头奔画（20f，swift 起步快、
-  在右缘中点制动相撞并闪一下）；灯管用四层描边叠辉光（宽软晕 / 中晕 / 色芯 / 白热芯），
-  不用模糊滤镜，便宜且锐；成型后芯线退成发丝、框光并入面板 rim 辉光
-- 页面点亮：框合拢后页面才从黑里浮出（16–30f），再由暗转亮（24–84f smooth），
-  同时一层冷紫暗罩自左缘向右退去，读作"霓虹把页面点亮"
-- 组件贴落：**真 3D 悬空**——面板与组件都在 preserve-3d 里，组件 translateZ 120–170px，
-  面板上落同形剪影软影（越高越大越虚越淡、偏向右下）；亮度用叶子节点 brightness，
-  不在 3D 父级上加 filter/opacity（会把 3D 压平）。每件 24f 加速下落 + 软着陆，
-  落点 54→104f 按"侧栏自上而下 → 主区自上而下"错峰（先密后疏），比点亮晚 ~20f 收尾
-- 背景：同一个框在纵深里的 5 层回声（translateZ 递退、逐层放大）组成霓虹隧道，
-  框合拢后由近到远逐层"打火"（荧光管启辉的确定性闪烁）；终段中段先熄、两端后熄（94–118f）
-- 机位：rotateY −30° → −12°（0–96f EASE.out 长减速），hold 段再极缓转 1.5°
+## Motion Core
+- Neon frame: trace a steep-perspective frame from left midpoint using two hot-white heads (`20f`, `swift`). Flash briefly on collision at right midpoint. Stack 4 strokes (wide halo, medium halo, color core, white core) without blur filters for speed and sharpness. Thin the core into a hairline rim after closure.
+- Page lighting: reveal page from black (`16–30f`) after closure and brighten (`24–84f` `smooth`). Retract a cold-violet veil left to right as if neon lights the panel.
+- Component landing: **true 3D height** inside `preserve-3d`. Suspend components at `translateZ 120–170px` with matching silhouette soft shadows below (higher equals larger, softer, dimmer, and down-right). Apply `brightness` on leaf nodes only, never `filter` or `opacity` on 3D wrappers (which flattens 3D). Drop items over `24f` accelerating descent, staggered `54→104f` top to bottom across sidebar then main region, finishing ~`20f` after lighting.
+- Background: 5 depth-echo frames (`translateZ` stepping back and growing) form a neon tunnel. Ignite front to back after closure with deterministic starter flicker. Next, extinguish middle first and ends last (`94–118f`).
+- Camera: decelerate `rotateY −30° → −12°` (`0–96f`, `EASE.out`), then drift `1.5°` slowly during hold.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 框奔画 | 20f 两头对奔（swift） | 单头描画读作画图；>30f 观众等不及内容 |
-| 悬浮高度 | translateZ 120–170px、影随高度收敛 | 判例：高度过小+启动过早=影子不可感（v3 第 1 轮返工加大 1.7x 并延后） |
-| 贴落窗口 | 每件 24f；落点 54→104f，比点亮晚 ~20f 收尾 | 贴落先于点亮完＝黑屋子里落家具；滞后太多读作两段戏 |
-| 错峰 | 错开起点、下落重叠并行（EASE.out 分布，先密后疏） | 串行等待被裁（掉落节奏通用判例） |
-| 背景熄灭 | 中亮尾熄，每层 6f 闪烁熄灭、层间隔 7f | 不熄灭主角不突出；同帧全熄读作断电 |
-| 贴落粒度 | 卡/行级（品牌、4 项导航、问候、3 张数字卡、4 行任务） | 粒度越细越贵；元素越少每件越大越好读 |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| Frame trace | `20f` opposing dual heads (`swift`) | Single-head trace resembles manual drawing. Above `30f` delays content too long. |
+| Drop height | `translateZ 120–170px`, converging shadows | Ruling: low height and early drops hid shadows completely (v3 round 1 boosted height `1.7x` and delayed start). |
+| Drop window | `24f`/item, lands `54→104f`, ~`20f` after lighting | Finishing drops before lighting places UI in darkness. Lagging too far splits into two scenes. |
+| Stagger order | Overlapping staggered starts (`EASE.out`, tight then loose) | One-by-one waits failed review (universal drop-timing ruling). |
+| Background exit | Middle clears first, `6f` flicker per layer, `7f` gap | Leaving background bright steals hero focus. Turning off together resembles power failure. |
+| Drop granularity | Card and row level (brand, 4 nav rows, greeting, 3 cards, 4 tasks) | Finer pieces cost more. Larger chunks read faster. |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 悬空贴落=clickup 语言核心签名（已验证的口味信号），本卡
-  与 graze-face-tour 共用 FloatWrap 模式——影子不可感等于没做
-- 与 brand-frame-snap 分工：那张是品牌框咔哒定位的
-  节拍戏；本卡是框先行+内容贴落的登场仪式，框只是序幕
-- 衍生方向备忘：视角旋转变体（镜头左→右弧线旋转+同时贴落）
-  曾被裁"改改再看"（要求所有组件同时贴落），已收敛进 neon-frame-orbit-drop 卡
+## Known Pitfalls
+- The demo uses grayscale and placeholder assets. These parameters are initial values, not final production settings. Verify them with real assets before first production use.
+- Height-mapped shadow drops define the `clickup` style alongside `graze-face-tour` via shared `FloatWrap` pattern. Invisible shadows ruin the effect.
+- Separate role from `brand-frame-snap`. That card snaps a brand frame rhythmically on beat cuts, while this card builds a frame-first lighting ritual.
+- An early orbit variant (left-to-right arc camera with simultaneous drop) moved into its own card, `neon-frame-orbit-drop`.
 
-## 参考实现
+## Reference Source
 demos/ui-entrance/neon-frame-forerun/
-（NeonFrameForerun.tsx）
-原片出处：clickup-30.mp4
+(NeonFrameForerun.tsx)
+Source clip: clickup-30.mp4

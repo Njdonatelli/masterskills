@@ -1,58 +1,37 @@
 ---
 name: circle-match-iris
-一句话: 圆心匹配光圈切——光圈从页面上圆形元素的圆心炸开，圈内新页的圆形图表接在同一个圆上；匹配剪辑给光圈一个语义锚点
-适用: 前景有圆形元素（头像/图标/圆钮）、后景有圆形主体（donut 图/圆环进度）的接缝；转场技法卡
-时长: 5.5s / 165f（入场+定睛 40f + 蓄力 7f + 接圆开圈 37f + sweep 58f + 静止 47f）
-能量: 中高
+summary: An iris mask expands from the exact center of a foreground circle while the next scene's circular chart locks onto that point.
+use: Scene cuts pairing a foreground circle (avatar, icon, round button) with a circular chart or ring in the next shot.
+duration: 5.5s / 165f (40f focus + 7f wind-up + 37f ring-match iris + 58f sweep + 47f hold)
+energy: Medium-high
 ---
 
-## 意图
-普通 iris 光圈（词汇表原条目）从任意点开圈，观众只读到"换页了"。
-本卡把它和 match-cut 焊死：光圈必须从前景一个**真实圆形元素**的圆心
-炸开，圈内长出的新页里有个圆形图表恰好接在同一个圆上——观众看到的
-是"头像的圆变成了图表的圆"，圆形本身完成叙事（这个人→这个人的数据）。
-这是 match-cut 在 UI 语境里的落地形态：不靠构图巧合，靠语义圆对圆。
-与穿越三式同属"后景在前景里预先在场"，但锚点是抽象形状而非容器。
+## Intent
+Generic iris wipes open from arbitrary points and express only a page change. Anchor the iris to one real foreground circle that morphs into a matching incoming circle. For example, turn a user avatar into that user's donut chart. Geometric match-cutting binds both scenes through shared form rather than container framing.
 
-## 动效核心
-- **两景的圆严格同心是命门**：锚点圆心写死为一组常量（demo：CX=540,
-  CY=540，= 榜单行左缘 + 内边距 + 名次列 + 头像半径），头像、涟漪、
-  clip-path circle、新景圆环、刻度盘全部引用同一组常量——坐标各算各的必然错心
-- 定睛引导：其余行压到 ~32% 亮度、锚点所在行抬亮；头像两次放大脉冲 +
-  两道扩散光环（18f / 30f）；相机以锚点为 transform-origin 缓推 3%
-  （锚点在屏幕上不动），40–47f 头像收到 0.9 做预备
-- **接圆 = 实心圆镂空成圆环**：开圈瞬间新景圆环的描边宽 = 直径（看上去
-  就是那颗实心头像），28f 内半径 36→300、描边收到 44px（expo-out），
-  颜色由荧光实心退成暗轨；光圈半径 = 圆环外沿 + 一段 ease-in 加速外扩
-  （54–84f 加 2400px），所以是"圆环把光圈撑开"——接圆必然发生在吃满屏之前
-- 旧页同时以锚点为心放大 1.03→1.22 并压暗（ease-in），光圈外沿一圈落影 +
-  一道只在开圈初段出现的荧光受光环——新景"压"在旧页之上
-- 圆环 sweep：strokeDasharray = sweep×周长，rotate(-90) 从顶部起笔，
-  60–118f 慢起长尾到 87%，中央 200px 数字随 sweep 同步计数，弧头柔光跟笔尖
+## Motion Core
+- Concentric lock is mandatory: define one constant center (`CX=540, CY=540` in demo, matching avatar center). Share it across avatar, ripples, `clip-path` circle, incoming ring, and dial ticks. Computing centers separately causes drift.
+- Attention lock: dim other rows to `approx. 32%` brightness and brighten the anchor row. Pulse avatar twice with two rings (`18f / 30f`). Advance camera `3%` around anchor origin, and shrink avatar to `0.9` (`40-47f`).
+- Ring handoff (solid disc hollowing into ring): at iris open, match incoming stroke width to avatar diameter so it looks like the solid disc. Over `28f` (`expo-out`), expand radius `36->300`, thin stroke to `44px`, and shift solid neon green into a dark track. Drive iris radius as ring outer edge plus accelerating growth (`+2400px`, `54-84f` `ease-in`). The ring visibly opens the mask.
+- Outgoing scene advances `1.03->1.22` around anchor center and dims (`ease-in`). Add a drop shadow and early neon rim light along the iris edge so incoming UI layers above outgoing UI.
+- Ring sweep (`60-118f`): animate `strokeDasharray = sweep * circumference` from top (`rotate(-90)`) to `87%` with slow start and long tail. Sync the `200px` center counter and leading glow orb in lockstep.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 锚点脉冲 | 2 次 scale 1→1.16 + 光环扩两道（18f / 30f 起，各 22f） | 没有定睛引导，开圈瞬间观众找不到圆心 |
-| 接圆 | 实心盘→圆环：r 36→300、描边 72→44px / 28f expo-out | 圆环与光圈各长各的，"头像变成图表"就读不出来 |
-| 光圈扩张 | 圆环外沿 + 0→2400px / 30f bezier(.62,0,.32,1) | 快于 20f 接圆读不到；圆心偏移 >10px 一眼穿帮 |
-| 旧页推远 | scale 1.03→1.22 + 亮度 1→0.45 / 34f ease-in | 旧页不动，新景像贴在上面的圆形贴纸 |
-| sweep | 60–118f 到 87%，bezier(.4,0,.12,1)，数字同步计数 | 数字与 sweep 异步读作两个动画；太快（<40f）数字读不出在爬 |
-| 收尾 | sweep 完成后静止 47f（只留刻度盘 0.06°/f 慢转 + 弧光呼吸） | R1 |
+## Parameters
+| Parameter | Typical Value | Tuning Notes |
+|---|---|---|
+| Anchor pulse | `2` pulses `1->1.16` + `2` rings (`18f / 30f`, `22f` each) | Without pre-iris pulses, viewers miss which circle anchors the cut. |
+| Ring handoff | Solid disc -> ring: `r 36->300`, stroke `72->44px` (`28f` `expo-out`) | Decoupling ring growth from iris expansion breaks the morph illusion. |
+| Iris expand | Ring outer edge + `0->2400px` (`30f`, `bezier(.62,0,.32,1)`) | Under `20f` hides handoff. Center offset over `10px` breaks match immediately. |
+| Outgoing recede | `scale 1.03->1.22` + luminance `1->0.45` (`34f` `ease-in`) | Static outgoing layers make the iris look like a pasted sticker. |
+| Chart sweep | `60-118f` to `87%`, `bezier(.4,0,.12,1)` + synced counter | Async counters feel disconnected. Under `40f` rushes number reading. |
+| Ending | Hold `47f` after sweep ends (`0.06 deg/f` dial drift + arc pulse only) | Follow Rule R1. |
 
-## 已知坑
-- demo 是手搓的 video-shotcraft 出片周榜（暗场荧光绿；景 A 创作者排行 → 景 B 本周出片目标圆环）——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 真实素材上锚点坐标从截图量测（devtools/标尺），量到的是元素盒不是
-  视觉圆心——带内边距的头像取内容圆心；量完渲一帧对不齐就调常量，
-  别信第一次量的数（同 transition-travel A 字腔穿越的腔心判例）
-- 前景锚点必须是**真圆**：圆角方块（border-radius < 50%）当锚点，
-  开圈瞬间方圆错型一眼假；真实截图里锚点是圆角方块时，先用同色补丁盖住再叠真圆
-- 语义要成对：头像→个人数据、产品图标→产品指标——圆对圆只是形，
-  "这个圆的内容变成它的展开"才是匹配剪辑成立的因
-- 一缝一式规矩同 shot-transitions；本卡自带图表生长段，圈内新景
-  别再叠入场动效
+## Known Pitfalls
+- Demo uses custom dark neon `video-shotcraft` leaderboard UI (`Scene A` creator rank -> `Scene B` weekly render goal). Verify with real assets on first production use.
+- Measure visual circle centers from real captures (excluding padding or margins). Refine constants after inspecting rendered transition frames.
+- Foreground anchors must be true circles (`border-radius: 50%`). Squircles or rounded squares expose shape jumps at iris open. Cover non-circular anchors with a matching circular patch first if needed.
+- Ensure strong semantic pairing (avatar -> personal stats, app icon -> app metrics). Matching shapes without causal meaning feels gimmicky.
+- Follow the one-effect-per-seam rule from `shot-transitions`. Omit extra entrance animations on the incoming scene because this shot animates the chart entry directly.
 
-## 参考实现
-demos/transition/circle-match-iris/
-（CircleMatchIris.tsx）
+## Reference Implementation
+`demos/transition/circle-match-iris/CircleMatchIris.tsx`

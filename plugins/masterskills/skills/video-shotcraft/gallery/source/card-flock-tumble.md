@@ -1,63 +1,40 @@
 ---
 name: card-flock-tumble
-一句话: 三张 UI 页卡从侧棱薄边 3D 翻飞成阶梯站定（全程清晰、样条连续丝滑），站定后保持慢转不停，快速收束吸入中心，炸出单个湍流烟雾环扩散，巨字横贯收场
-适用: 能量高潮段（功能页群→品牌口号的爆点转场）；霓虹/极光暗场调性；"多页面能力"收束成一句话的段落
-时长: 翻飞 ~1.5s + 慢转展示 ~0.3s + 收束 0.3s + 烟环+巨字 ~2s；全段 4.5s
-能量: 极高（全片能量顶点用）
+summary: Three UI cards tumble in 3D along a spline, spin slowly, collapse inward into one smoke ring, and launch a giant headline.
+use: High-energy climax merging multi-page product features into one bold brand statement on dark neon or aurora stages.
+duration: ~1.5s tumble + ~0.3s slow spin + 0.3s collapse + ~2s smoke ring and headline (4.5s total)
+energy: Very high (reserved for film climax)
 ---
 
-## 意图
-三张页卡像被甩出的扑克在 3D 空间翻飞列队，站定亮相后被瞬间
-吸入中心，炸出一圈烟雾环，品牌巨字穿环而出——"能力展示→能量
-坍缩→口号爆发"一气呵成。命门有三：**丝滑**（侧棱→翻飞→站定
-一条 Catmull-Rom 样条导数连续，分段插值的顿挫会被读出来）、
-**不许停**（站定后保持低角速度慢转到收束，静止段被裁"不要停住，
-保持旋转"——高潮段没有静帧）、**全程清晰**（motion blur/景深糊
-全删，被裁"不要加模糊效果"）。
+## Intent
+Three UI cards tumble like tossed playing cards, pose in formation without stopping, collapse inward into one smoke ring, and launch the brand headline. Enforce three review rules. Keep motion continuous on one Catmull-Rom spline. Keep cards spinning slowly instead of freezing, and omit all blur.
 
-## 动效核心
-- 翻飞：三卡各自 k0（近 90° 侧棱薄边）→k1（翻飞中段）→k2（阶梯
-  站定）Catmull-Rom 样条，Easing.out(cubic) 驱动，~44f
-- 站定慢转：idle 漂移 ry +0.34°/f、rx -0.1°/f、rz +0.05°/f（14f
-  平方缓入避免与样条衔接顿挫），到收束时刻不停
-- 收束：10f Easing.in(quad) 从慢转姿态直接加速吸入中心缩小，
-  透明度前 60% 满格（"吸入"运动要清晰可读）
-- 闪核：吸入到点同一帧（70f）中心一团白热核 + 全屏 12% 微曝，6f
-  指数衰减，环从闪核里长出——补上收束与巨字之间的能量断档；只用
-  径向光，不画几何描边环、不加粒子（两者都在判例里被裁过）
-- 烟雾环：**单个**（多圈被裁），feTurbulence 三组位移（絮边/亮斑/
-  暗斑）+ 顶部奶桃 → 粉 → 紫渐变（aurora 色带），screen 叠加——破碎絮边、
-  明暗斑块、减速外扩缓慢长大、衰减极慢驻留，中心无水面光；粒子零残留
-- 巨字：收束后 4f（74f）就"砸"进来——14f snappy 从 1.22 缩到 1、字距
-  由 +0.06em 收到 −0.025em，之后极缓长大不停；实心白热芯→淡紫竖向
-  渐变填充 + 粉紫双层泛光（落地瞬间更亮再回落），282px 斜体横贯约 80%
-  画宽；环心内上方眉题（demo：video-shotcraft 标志描出 + 小写字标）、
-  下方 44px 标语（品牌短句）错峰升起，尾帧是发布海报
-- 背景：两行 300px 单色淡紫描边字墙反向缓移 + 卡后一团极光主光托起
-  卡片群；收束时字墙随吸入向心收缩淡出。卡片群与收束点、环心、巨字
-  共用一个中心（画面中心下移 30px）
+## Motion Core
+- Tumble (`approx. 44f`, `Easing.out(cubic)`): each card follows one `k0` (near-`90 deg` edge-on) -> `k1` (mid-flight) -> `k2` (stepped formation) Catmull-Rom spline keeping continuous derivatives.
+- Continuous slow spin: blend evenly over `14f` (quadratic ramp) into idle spin (`ry +0.34 deg/f`, `rx -0.1 deg/f`, `rz +0.05 deg/f`) until collapse starts.
+- Collapse (`10f`, `Easing.in(quad)`): accelerate all three cards inward while shrinking, keeping full opacity across the first `60%` so inward pull stays visible.
+- Flash core (`70f`): at collapse peak, flash a central white radial flare with `12%` fullscreen exposure decaying exponentially over `6f`. Render radial light only. Omit geometric rings and particles rejected in prior reviews.
+- Single smoke ring: render one turbulent ring (multi-ring failed review) via three `feTurbulence` offsets and an `aurora` peach-pink-violet `screen` gradient. Expand slowly with long decay, zero leftover particles, and zero center glow.
+- Hero wordmark (`74f`, `4f` post-collapse): hit `scale 1.22->1` (`14f` `EASE.snappy`) while tracking tightens `+0.06em -> -0.025em`, then expand gently without stopping. Fill `282px` italic type (`80%` width) with white-to-lavender gradient and dual pink-violet bloom. Raise centered `video-shotcraft` kicker above and `44px` tagline below to close on a launch poster.
+- Backdrop: counter-scroll two `300px` rows of faint violet outline text behind an `aurora` glow that pulls inward with the cards. Share one center point (`30px` below screen center) across cards, ring, and headline.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 三卡间距/大小 | 大幅重叠成一叠阶梯、scale 1.6–1.74 | 两轮加码判例："再靠近一些，再大些"——阶梯要读作一组不是三张 |
-| 站定慢转 | ry ~0.34°/f 连续 | **不许静止**（判例）；>1°/f 读作还没站定 |
-| 收束时长 | 10f ease-in | 22f 版被裁"要快"；透明度早退=吸入不可读（返工判例） |
-| 烟雾环 | 单圈、湍流絮边、衰减极慢 | 多圈被裁；平滑霓虹圈/粒子版被裁——对照原片密帧做湍流质感 |
-| 模糊 | 全程零 blur | 翻飞/收束加 blur 均被裁 |
-| 样条 | 一条 Catmull-Rom 贯穿 | 分段 lerp 有速度台阶，"丝滑流畅"是裁决原话 |
-| 巨字入场 | 收束到点后 4f、14f snappy 1.22→1 + 字距收拢 | 原版等 14f 才出字，中间一段只有小环的黑场，高潮断气；慢放大（0.7→1 / 34f）读作淡入而不是砸 |
-| 闪核 | 径向白热核 + 全屏 12% 微曝，6f 衰减 | 去掉后环像凭空冒出；加描边亮环立刻廉价（判例同烟雾环） |
+## Parameters
+| Parameter | Typical Value | Tuning Notes |
+|---|---|---|
+| Card scale & overlap | Deeply overlapping stepped stack, `scale 1.6-1.74` | Prior reviews demanded tighter overlap and larger scale so three cards read as one cohesive group. |
+| Idle spin | Continuous `ry approx. 0.34 deg/f` | Never freeze rotation during presentation (explicit review rule). Above `1 deg/f` looks unsettled. |
+| Collapse window | `10f` `ease-in` | `22f` failed review as too slow. Early opacity drops hide inward suction. |
+| Smoke ring | Single ring, turbulent wisps, slow decay | Multiple rings, uniform neon rings, and particle bursts all failed comparison against dense reference frames. |
+| Blur | Zero blur everywhere | Prior review rejected motion blur on both tumble and collapse phases. |
+| Spline curve | Single Catmull-Rom curve across keyframes | Piecewise `lerp` creates visible velocity steps breaking continuous motion. |
+| Headline entry | `4f` post-collapse, `14f` `EASE.snappy` `1.22->1` + tracking tighten | `14f` delay left an empty gap around a small ring. `0.7->1` over `34f` feels like a soft fade. |
+| Flash core | Radial white core + `12%` fullscreen flash, `6f` decay | Removing flash makes the ring look unmotivated. Stroke rings look cheap. |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 烟雾环质感判例：干净图形环（描边圆/同心波）三轮被裁，最终版
-  feTurbulence 湍流絮边对照原片密帧逐格校——"要一样"；残余差距
-  是噪声场静态（整体旋转+长大），无逐帧湍流滚动，极近看流动感弱
-- 烟雾环是能量坍缩的余波，不是庆祝打击点——禁加粒子礼花
+## Known Pitfalls
+- Demo tuning used grayscale placeholder assets. Verify parameters with real assets on first production use.
+- Three earlier graphic rings failed review before matching `feTurbulence` wisps frame by frame against reference footage. Note that the noise field rotates and scales as one unit instead of boiling internally.
+- Keep the smoke ring purely as collapse aftermath rather than a celebratory burst. Never add confetti or sparkle particles.
 
-## 参考实现
-demos/transition/card-flock-tumble/
-（CardFlockTumble.tsx）
-原片出处：clickup-30.mp4
+## Reference Implementation
+`demos/transition/card-flock-tumble/CardFlockTumble.tsx`
+Source reference: `clickup-30.mp4`

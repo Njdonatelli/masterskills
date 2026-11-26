@@ -1,6 +1,6 @@
 ---
 name: second-brain
-description: Read and write Nick's shared second brain, the Obsidian vault at C:\Users\nicol\Documents\Second Brain that every AI agent on this machine shares. Use when a task needs facts about Nick, his business, projects, goals or past decisions, when you need to know what other agents did, or when asked to remember, log or hand off something.
+description: "Read and write Nick's shared Obsidian vault (C:\\Users\\nicol\\Documents\\Second Brain). Use for Nick's facts, projects, goals, agent handoffs, or logging."
 ---
 
 # Second Brain

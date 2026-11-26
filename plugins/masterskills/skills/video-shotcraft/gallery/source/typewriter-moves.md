@@ -1,42 +1,35 @@
 ---
 name: typewriter-moves
-一句话: 打字机 error-retype——误删重打的"改口"三幕剧：打出平庸词 → 犹豫 → 退格删掉 → 更快打出卖点词
-适用: slogan/卖点字卡、否定式文案；文字自带时间性的入场
-时长: ~5.3s（160f）
-能量: 中低
-标签: opening
+summary: "Typewriter `error-retype` plays three acts. It types a generic phrase, pauses, backspaces it away, and types the value phrase faster."
+use: Slogan or value-card corrections, contrast copy, or time-driven text entries.
+duration: ~5.3s (160f)
+energy: Medium-Low
+tags: opening
 ---
 
-## 意图
-打字是唯一自带时间性的文字入场——字符一个个到来本身就是节奏，
-不需要额外动效。A 式把打字当**独白**：逐字打出平庸词
-（demo 眉题 Introducing video-shotcraft 下的 "just a slideshow"）→ 停顿犹豫
-→ 退格删掉 → 更快打出卖点词（"your cinematic crew"），犹豫-否定-宣言的
-三幕剧，戏全在三档速度差里。
+## Intent
+Typing is the only text entry with built-in pacing because glyphs arrive one by one without extra motion. Variant A treats typing as a **monologue**. Type a weak phrase (`"just a slideshow"` under `"Introducing video-shotcraft"`), pause in doubt, backspace it out, and retype the promise (`"your cinematic crew"`) faster. All tension comes from speed contrast across those three acts.
 
-## 式
-| 式 | 做法 | 适用 |
-|----|------|------|
-| A error-retype | 打 2f/字符 → 停顿 16f 光标闪两下 → 退 1.5f/字符 → 重打 1.5f/字符无犹豫；光标打删常亮、停顿才闪 | slogan 字卡的"改口"戏；否定式文案 |
+## Variant
+| Variant | Method | Use Case |
+|---------|--------|----------|
+| A `error-retype` | Type `2f/char`, pause `16f` while caret blinks twice, delete `1.5f/char`, and retype `1.5f/char` with zero pause. Caret stays solid while active and blinks only during doubt. | Self-correcting slogans and contrast statements. |
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 字符节奏 | substring(0, floor((f-起点)/步长))，帧确定无插值 | 任何缓动打字都读作加载动画 |
-| 三档速度 | 打 2f/字符、删 1.5f、重打 1.5f 且零犹豫 | 三档差必须可感——等速改口读作 bug 不是戏，命门 |
-| 光标三态 | 打删常亮＝果断；停顿 4f 半周期闪两下＝犹豫；完稿闪两下后条件摘除 | 光标就是演员的脸，全程等速闪就没有"犹豫" |
-| 排版 | 逐字符固定宽 span（60px 等宽槽），左缘锚定 | 变宽字体/整串测宽会逐帧重排抖动 |
-| 收尾 | 静止 ≥50f | 光标残留 0.05 opacity 都毁真静止 |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| Character step | `substring(0, floor((f-start)/step))`, frame-locked without easing | Any easing on typing speed resembles a progress loader. |
+| Three speeds | Type `2f/char`, delete `1.5f`, retype `1.5f` with zero pause | Speed differences must stay obvious. Equal speeds resemble a bug instead of a choice. |
+| Three caret states | Solid during type/delete (decisive), blinks twice at `4f` half-period during pause (doubt), blinks twice on finish then unmounts | Caret conveys intent. Constant blinking erases hesitation contrast. |
+| Layout | Fixed-width per-glyph spans (`60px` monospace slots), left-anchored | Proportional fonts or whole-string width checks cause line reflow jitter on every frame. |
+| Closing hold | `≥50f` static | Even `0.05` leftover caret opacity ruins full stillness. |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 声音强依赖：键击声逐字符对齐、退格音调更低（sound-design
-  §4.5）——无声打字机只剩字幕机
-- 全片 ≤1 次——改口是一次性的戏剧转折，改两次口是口吃
-- 等宽字体或逐字符 span 二选一必须占一个，否则字符到来时
-  整行重排，打字变成抽搐
+## Known Pitfalls
+- The demo uses grayscale and placeholder assets. These parameters are initial values, not final production settings. Verify them with real assets before first production use.
+- Strictly audio-dependent: sync keystrokes per glyph with lower-pitched delete clicks (`sound-design.md §4.5`). Silent typing loses pacing.
+- Use at most once per video. One correction feels deliberate. Two corrections feel indecisive.
+- Use either a monospace font or fixed per-glyph spans. Otherwise incoming glyphs shift the line sideways and jitter.
 
-## 参考实现
+## Reference Source
 demos/typography/typewriter-moves/
-（TypewriterErrorRetype.tsx）
+(TypewriterErrorRetype.tsx)

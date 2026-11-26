@@ -1,48 +1,44 @@
 ---
 name: before-after-slider-scrub
-一句话: 前后对比拉杆——"处理前/后"两版叠放，分割杆先猛甩后慢扫，杆过处新版"显影"揭出
-适用: AI 增强/优化/重构类功能的效果对比段落（"用前 vs 用后"一镜讲清）
-时长: 4–5s
-能量: 中（快甩是打击点，慢扫是阅读期）
-标签: interaction
+summary: Before-and-after divider scrub: a split handle whips fast from left to right with overshoot and sweeps slowly back to reveal the updated view
+use: Clear single-shot comparisons for AI upgrades, code cleanup, or visual edits
+duration: 4–5s
+energy: Medium (fast whip provides impact, slow return provides reading time)
+tags: interaction
 ---
 
-## 意图
-AI 图像产品发布片的标准对比语法：同一画面"处理前"（低对比灰蒙）
-与"处理后"（清晰版）叠放，带圆手柄的竖分割杆先从左端猛甩到 70%
-（overshoot 回弹）、停一拍，再以约 1/5 的速度慢扫回来让观众看清
-差异——**快甩慢扫的速度对比就是节奏**：快甩宣告"变了"，
-慢扫证明"变在哪"。
+## Intent
+This shot defines the standard product compare pattern.
+Two aligned views ("before" in muted contrast and "after" in sharp detail) occupy the exact same frame.
+A vertical divider with a circular handle whips fast to `70%` with overshoot, pauses, and sweeps back slowly.
+**Speed contrast tells the story**: the fast whip announces the change, and the slow return lets viewers inspect details.
 
-## 动作阶段
-| 阶段 | 帧段参考 | 内容 |
+## Motion Phases
+| Phase | Frame Range | Content |
 |------|------|------|
-| 1 静置 | f0–14 | 杆停 8%，画面几乎全是"处理前"；f10–14 先向左预备回拉到 6.5% |
-| 2 快甩 | 12f | 8%→76%（out cubic）过冲 |
-| 3 回弹 | 12f | 76%→70% |
-| 4 停顿 | ~18f | 让观众看清 after |
-| 5 慢扫 | ~48f | 70%→40% 二次展示差异 |
-| 6 定格 | 末 ≥40f | 真静止 |
+| 1 Rest | `f0–14` | Divider rests at `8%`. Over `f10–14`, it pulls left to `6.5%` in recoil. |
+| 2 Fast whip | `12f` | Divider whips `8%→76%` (`out cubic`) past target. |
+| 3 Rebound | `12f` | Divider settles `76%→70%`. |
+| 4 Pause | `~18f` | Hold so viewers inspect the `after` view. |
+| 5 Slow sweep | `~48f` | Divider sweeps slowly `70%→40%` for a second look. |
+| 6 Freeze | Final `>=40f` | Complete stop on the split frame. |
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
+## Parameter Table
+| Parameter | Typical Value | Tuning Notes |
 |------|--------|----------|
-| 速度比 | 快甩 12f vs 慢扫 48f，约 5:1 | 比例 <3:1 节奏对比不可感 |
-| 揭示 | after 层 clip-path inset 右边界跟随杆 x | 杆和揭示边界错位即穿帮 |
-| 手柄 | 圆形手柄 + 速度差分驱动 scaleX 微拉伸（峰值 1.18），静止自动归 1 | 拉伸给手柄"被甩"的重量感 |
-| before 处理 | 低对比灰蒙版 | before 太难看是自黑，"差"要可信（真实旧版/未优化态） |
-| 角标 | BEFORE/AFTER 角标放内容区 | demo 判例：初版压住侧栏/头像穿帮 |
+| Speed ratio | `12f` whip vs `48f` sweep (`~5:1`) | Ratios below `3:1` lose contrast between punch and review. |
+| Reveal clip | Bind `after` layer `clip-path inset` right edge to handle `x` | Any lag between handle bar and clip breaks the effect. |
+| Handle stretch | Circle grip + speed `scaleX` stretch (`1.18` peak), `1` at rest | Horizontal stretch gives the whipped handle physical weight. |
+| Before grade | Low-contrast muted version | Keep `before` believable (real older state) instead of cartoonishly broken. |
+| Corner tags | Place `BEFORE/AFTER` tags inside the main content zone | Earlier tests clipped tags over sidebars and avatars. |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 两版必须同布局同机位——布局不同读作两个页面，对比失效
-  （theme-switch-moves 同款约束）
-- 实战 before/after 都用真实截图（Q1）：before 是注入旧数据/关闭
-  功能的真实态，不手搓"故意丑"的假 before
-- 慢扫终点停 40% 而非 0%——留一段 after 在画面上定格（结论可见）
-- 声音：快甩一声 whoosh + 回弹轻 tick，慢扫无声或极轻摩擦音（S4）
+## Known Pitfalls
+- Parameters come from grayscale placeholder tuning and are not final. Verify them with real assets on first live use.
+- Keep `before` and `after` layouts and camera angles identical (`theme-switch-moves` rule). Drift makes them look like two pages.
+- Capture real screenshots for both states (Q1). Disable the feature or load old data instead of faking an ugly `before`.
+- End the slow sweep at `40%` instead of `0%` so a clear slice of `after` stays visible at the end.
+- Sound (S4): pair the fast whip with a whoosh and light tick. Keep the slow sweep silent or very quiet.
 
-## 参考实现
+## Reference Code
 demos/data/before-after-slider-scrub/
-（BeforeAfterSliderScrub.tsx）
+(BeforeAfterSliderScrub.tsx)

@@ -1,51 +1,42 @@
 ---
 name: type-rhythm-sync
-一句话: 文字随声同步两式——font-weight-pump 字重脉冲（笔画随鼓点变粗弹回）与 karaoke-fill-sync 卡拉OK填色（词随旁白逐个点亮）
-适用: 标题/标语与音轨强绑定的段落；A 绑节拍（鼓点），B 绑语音（旁白逐词）
-时长: A FontWeightPump 165f / B KaraokeFillSync 150f；A 128 BPM 每拍 14f、衰减窗 9–13f，B 每词按语速 18–33f
-能量: A 高（蹦迪感）/ B 中（跟读引导）
-标签: rhythm
+summary: "Two audio-synced text modes: font-weight-pump thickens strokes on drum hits and rebounds. karaoke-fill-sync colors words sequentially in sync with narration."
+use: Titles or taglines locked tightly to audio. Use Variant A for music beats (drums) and Variant B for spoken narration (word by word).
+duration: A `FontWeightPump` 165f / B `KaraokeFillSync` 150f, A `14f`/beat at 128 BPM (9–13f decay), B `18–33f`/word
+energy: A High (club pulse) / B Medium (reading guide)
+tags: rhythm
 ---
 
-## 意图
-文字动效库内此前全是"入场怎么进"，没有词管"在场的字怎么跟着声音活"。
-这两式补上：A 让标题变成节奏器官——笔画随低音鼓抽动变粗又弹回，
-文字在蹦迪，适合高能段落的视觉低音炮；B 让标语变成跟读字幕——
-旁白读到哪个词哪个词从左到右填色点亮，视线被牵着走，适合口播/
-标语强调段。共同点是**字不动、属性动**：无位移、无入退场，
-纯粹是字重/颜色在声音的拍点上呼吸。
+## Intent
+Earlier typography cards control entry motion rather than keeping on-screen text alive with audio. Variant A turns a headline into a bass instrument whose strokes thicken and rebound on kick drums. Variant B turns taglines into guided captions where each word fills with color left to right as narration speaks it. Both share one rule: **lock glyph positions and animate weight or color only**, with zero offset, entry, or exit.
 
-## 两式选型
-| 式 | 做法 | 适用 |
-|----|------|------|
-| A font-weight-pump 字重脉冲 | 命中帧细体字瞬间撑成黑体（可变字重连续插值），9–13f 衰减弹回；重音拍额外撑宽 6%；第 2 小节长出上下描边回声行跟拍，drop 拍落定成粗体渐变海报 | 音乐驱动的高能段；标题当低音炮 |
-| B karaoke-fill-sync 填色随读 | 浅底两行标语（demo「FRAME MOTION / CRAFT SHOTS」），每词从左到右柔边填亮，进度跟语速，正在读的词填强调色、读完退成主墨色并保持；活跃词下带读指下划线 | 旁白/口播强调段；多词标语的视线引导 |
+## Two Variants
+| Variant | Method | Use Case |
+|---------|--------|----------|
+| A `font-weight-pump` | Thin text thickens to black weight on drum hits (`fontWeight` curve) and decays over `9–13f`. Accent beats widen `6%`. Bar 2 adds top and bottom outline echo rows, and drop locks into a bold gradient poster. | Music-driven high-energy sections where titles act like a subwoofer. |
+| B `karaoke-fill-sync` | On a light ground, two tagline lines (`"FRAME MOTION / CRAFT SHOTS"`) fill left to right at speech pace. Active words turn accent color and settle to ink above a tracking underline. | Narration callouts and guided multi-word taglines. |
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| A 脉冲包络 | `env=(1−t/D)^0.8`（t=命中后帧数；demo 逐字中心 9f→边缘 13f 错开回弹，≥D 精确归 0）；fontWeight `250+650·env` 连续插值（SF Pro 可变字重）；每个字钉在 **900 字重**排好的槽位里——静止时细体字间留缝、命中时笔画撑满槽位"合拢"，整行不重排；无可变字体时退回 env>0.15 窗口 300↔900 跳变 + `-webkit-text-stroke` 连续衰减补过渡 | 槽位按最粗字重排是关键：按常规字重排，峰值时字会互相挤压重叠 |
-| A 节拍 | 128 BPM 每 14f 一拍（16/30/…/114）+ 第 9 拍 drop（128f）；每小节第 1 拍重音 `scaleX = 1+0.06·env` 并染粉；drop 冲到 900 后不回细，~16f 回落定格在 780 字重 + 紫→粉逐字渐变 + 一道横向光带 | 拍距必须 > 最长衰减窗（14>13），两拍重叠读作抽搐 |
-| A 回声行 | 第 2 小节起上下各一行 2px 描边同字，晚 2f 跟拍脉冲、每拍被推开 26px（drop 推开 60px 后归位） | 递进靠"加层"而不是加大幅度；第 1 小节就上回声，后面没牌可打 |
-| A 节拍参照物 | 画面下方 8+1 格步进音序器（两小节 + DROP 格），命中哪拍哪格亮起放大 12%，已过的格保留暗亮 | 静音环境（预览/静帧）没有这排格子就读不出"在跟拍"；只让格子和字动，不做整画面逐拍泵 |
-| B 词级时间表 | 逐词 [start,end] 帧区间，词内 linear 填充；词间留 4–10f 停顿（换气） | 时间戳实战来自旁白打点表；均匀分配读作机器朗读 |
-| B 词级时间表（demo） | FRAME 20–38、MOTION 42–75（长词慢读）、CRAFT 85–103、SHOTS 107–130；0–19f 预备、130–149f 真静止 | 长词给更长的读窗，读作真人语速 |
-| B 填色实现 | 每词双层同文本叠放：底层浅灰（13% 透明墨色）+ 上层按进度揭开：`mask-image: linear-gradient(90deg, #000 e−4%, transparent e+4%)`，e=p·108−4（±4% 柔边前沿；硬切可用 `clipPath: inset(0 (1−p)·100% 0 0)`）；正在读的词填强调色，读完 10f 退成主墨色 | 逐词独立叠层免量测词宽占比；整行单层 clip 需精确像素表、易漂 |
-| B 读指 | 活跃词下 8px 圆角下划线（demo 用强调色），宽度 = p·100%；读完 6f 从左往右收掉 | 4px 浅灰在 1080p 缩略下不可见（本批实渲踩坑）；读完的词不留线 |
-| B 旁白参照物 | 标语下方 48 根竖条旁白波形：读词处起伏、换气处回落，已播部分染强调色 | 静音预览/静帧没有这条波形就读不出"在跟读" |
-| 收尾 | A 末拍衰减归零后 / B 末词填完后真静止 ≥20f | R1 呼吸判例 |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| A pulse envelope | `env=(1−t/D)^0.8` (`t` = frames since hit, `9f` center to `13f` outer, `0` when `t≥D`). Interpolate `fontWeight` `250+650·env` (SF Pro variable). Lock glyphs in **weight-900 slots** so thin strokes show gaps without reflow. Fallback: snap `300↔900` at `env>0.15` + `-webkit-text-stroke`. | Pre-allocating weight-900 slots prevents glyphs from colliding at peak stroke. |
+| A beat map | `128 BPM` at `14f`/beat (`16/30/…/114`) + bar 9 drop (`128f`). Beat 1 of each bar adds `scaleX = 1+0.06·env` and pink tint. Drop hits `900` and settles at `780` with purple-to-pink gradient and light band. | Beat spacing must exceed max decay (`14>13`). Overlapping beats resemble stuttering. |
+| A echo rows | From bar 2, add `2px` outline rows above and below lagging `2f`. Push `26px` per beat (`60px` on drop before return). | Escalate by adding layers rather than wider swings. Echoes in bar 1 leave zero room to build. |
+| A beat meter | Bottom `8+1` step sequencer (two bars + `DROP` pad), active pad brightens and scales `12%`, passed pads stay dimly lit | Without this grid, muted previews and stills hide beat lock. Animate pads and text only, not full-screen camera pumping. |
+| B word cues | `[start,end]` frame ranges per word, linear fill inside word, `4–10f` breath pauses between words | Drive timestamps from narration markers. Equal spacing sounds mechanical. |
+| B demo timing | `FRAME` 20–38, `MOTION` 42–75 (slow long word), `CRAFT` 85–103, `SHOTS` 107–130, `0–19f` prep, `130–149f` hold | Longer windows for long words mimic human speech pace. |
+| B fill method | Two stacked layers per word: `13%` ink base + top `mask-image: linear-gradient(90deg, #000 e−4%, transparent e+4%)` (`e=p·108−4`, or `clipPath: inset(0 (1−p)·100% 0 0)`). Active word turns accent and dims to ink over `10f`. | Per-word stacks avoid pixel-width tables that drift across full lines. |
+| B underline guide | `8px` rounded bar under active word (accent), width `p·100%`, retracts left to right in `6f` when done | `4px` light gray vanishes in 1080p thumbnails (caught in batch renders). Clear line after reading. |
+| B voice wave | `48` vertical bars beneath tagline reacting to speech, dropping at breaths, tinting read segment accent | Without this waveform, muted previews hide speech alignment. |
+| Closing hold | `≥20f` static after final beat returns to `0` (A) or final word fills (B) | R1 breathing verdict. |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 两式都是**声音强依赖**手法：A 命中帧必须与鼓点同帧、B 填色区间必须
-  跟旁白词边界（钉帧走 sound-design §4.5 相对起点）——无声上片则 A 读作
-  抽风、B 读作莫名变色，别在无音轨段落用
-- A 式依赖系统可变字体（macOS SF Pro）做 wght 连续插值；换字体或在无可变字体的渲染机上
-  会退成几档跳变，先确认字体加载与渲染器支持，不行就走 stroke+跳变兜底
-- A 式全片 ≤1 段（P4）——标题蹦迪是抢戏大户，两段同片互相拆台
-- B 式词数 ≤6/屏：更多词时填色进度读不过来，拆行或拆镜
+## Known Pitfalls
+- The demo uses grayscale and placeholder assets. These parameters are initial values, not final production settings. Verify them with real assets before first production use.
+- Both variants depend strictly on audio. Lock Variant A hits to drum frames and Variant B spans to spoken word bounds (`sound-design.md §4.5`). Without audio, A looks erratic and B looks arbitrary.
+- Variant A relies on variable fonts (macOS SF Pro) to interpolate `wght` smoothly. Missing variable support snaps across coarse weights. Verify renderer font support or enable the stroke fallback.
+- Use Variant A at most once per video (P4), because pumping headlines steal focus aggressively.
+- Limit Variant B to `≤6` words per screen. Longer taglines make fill speed unreadable. Split lines or shots instead.
 
-## 参考实现
+## Reference Source
 demos/typography/type-rhythm-sync/
-（FontWeightPump.tsx / KaraokeFillSync.tsx）
+(FontWeightPump.tsx / KaraokeFillSync.tsx)

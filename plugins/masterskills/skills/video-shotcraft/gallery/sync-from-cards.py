@@ -29,7 +29,7 @@ def parse_card(path):
             if ':' in line:
                 k, v = line.split(':', 1)
                 fm[k.strip()] = v.strip()
-    im = re.search(r'^## 意图\n(.*?)(?=\n## )', text, re.S | re.M)
+    im = re.search(r'^## (?:意图|Intent)\r?\n(.*?)(?=\r?\n## )', text, re.S | re.M)
     intention = re.sub(r'\s*\n\s*', ' ', im.group(1).strip()) if im else None
     return fm, intention
 
@@ -80,20 +80,24 @@ def main():
             missing.append(card['name'])
             continue
         fm, intention = parse_card(p)
-        if fm.get('一句话'):
-            card['summary'] = fm['一句话']
-        if fm.get('适用'):
-            card['use'] = fm['适用']
-        if fm.get('时长'):
-            card['duration'] = fm['时长']
-        if fm.get('能量'):
-            card['energy'] = fm['能量']
+        summary = fm.get('一句话') or fm.get('summary')
+        use = fm.get('适用') or fm.get('use')
+        duration = fm.get('时长') or fm.get('duration')
+        energy = fm.get('能量') or fm.get('energy')
+        tags_raw = fm.get('标签') or fm.get('tags', '')
+        if summary:
+            card['summary'] = summary
+        if use:
+            card['use'] = use
+        if duration:
+            card['duration'] = duration
+        if energy:
+            card['energy'] = energy
         if intention:
             card['intention'] = intention
         card['category'] = card_category[card['name']]
-        # 多类别标签：frontmatter 的「标签:」列出这张卡也成立的其他类别；
-        # 目录名永远是主类别（分组归属），标签只扩大筛选命中面
-        extra = [t.strip() for t in re.split(r'[,，、\s]+', fm.get('标签', '')) if t.strip()]
+        # Support both Chinese and localized English frontmatter tag keys.
+        extra = [t.strip() for t in re.split(r'[,，、\s]+', tags_raw) if t.strip()]
         bad = [t for t in extra if t not in CATEGORIES]
         if bad:
             raise SystemExit(f"{card['name']}: unknown 标签 {bad} (must be CATEGORIES keys)")

@@ -1,38 +1,37 @@
 ---
 name: logo-shrink-wordmark-lockup
-一句话: 霓虹切口大环快速收束成中央实心小白 O、过冲刹车时换成 video-shotcraft 标志，图标左移让位，字标字母逐个滑入完成 lockup，强调色标语收尾
-适用: 片尾品牌定妆：从满屏图形能量收束到"图标+字标+标语"的标准 lockup
-时长: 约 4.4s（132f@30fps；收束 0.1–1.2s · 让位 1.5–2.1s · 字母 2–2.7s · 标语 3.2–3.7s）
-能量: 中（收束段有冲击力，整体是沉稳的落定节奏）
+summary: A neon ring shrinks into a white O with overshoot, swaps to the logo mark, reveals the wordmark, and adds a motto.
+use: Brand sign-off outro collapsing fullscreen graphic energy into a standard icon, wordmark, and tagline lockup.
+duration: Approx. 4.4s (132f at 30fps: shrink 0.1-1.2s, shift 1.5-2.1s, letters 2-2.7s, motto 3.2-3.7s)
+energy: Medium (energetic contraction followed by measured lockup settling)
 ---
 
-## 意图
-片尾的"盖章"动作：满屏的霓虹大环携能量坍缩成一枚小图标，愈合缺口、转为纯白（从演出态到标准态），然后按品牌 lockup 的规范一步步落位——图标让位、字标进场、标语押尾。观众看到的是品牌从动态里"站定"。
+## Intent
+Deliver a closing stamp. A fullscreen neon ring collapses into one compact icon and heals its slit into solid white to exit performance mode. The mark then shifts left so wordmark and motto settle into exact brand alignment.
 
-## 动效核心
-- 收束主曲线：scale 5.4→1（t=0.02–0.28，inOutCubic），t=0.26–0.37 叠 `sin(π)*0.06` 的过冲刹车——到位瞬间胀 6% 再回落，"急停带惯性"
-- 缺口愈合与变色和收束同轨（t=0.10–0.28）：霓虹辉光层淡出、描边从 #dfe9ff 过半切 #fff、实心白 O 淡入——三层交叉在缩小过程中完成，落位时已是干净白标
-- t=0.24–0.32 白 O 交叉换成 video-shotcraft「镜刻」标志（反白版，与刹车、冲击波同拍；换标时已缩到最终尺寸）；环在内层旋转，标志所在的外层只缩放不旋转——斜切角度始终不变
-- t=0.34–0.47 图标整体左移让位（inOutCubic，−90.5px = 整组 lockup 宽的一半减半个图标），为字标腾出中轴右侧
-- 字标 `video-shotcraft`（15 字符，22px / 700，全小写）按 `0.46 + i*(0.24/15)` stagger 滑入：opacity 0→1 + translateX 8px→0，各 0.10 时长 outCubic
-- 标语是品牌短句 `FRAME MOTION. CRAFT THE SHOT.`（强调色 `ACCENT`，12.5px 宽字距）t=0.72–0.84 整行淡入，不逐字——层级低于字标一档
+## Motion Core
+- Contraction curve: `scale` drops `5.4->1` (`t=0.02-0.28`, `inOutCubic`). Add a `sin(pi)*0.06` overshoot brake across `t=0.26-0.37` (`+6%` expansion then settle) for inertial stopping weight.
+- Gap healing (`t=0.10-0.28`): neon glow drops to zero opacity as stroke shifts `#dfe9ff->#fff` and solid white `O` enters. All three layers cross-fade mid-flight to land as solid white.
+- Entity swap (`t=0.24-0.32`): swap white `O` to the reversed `video-shotcraft` Frame Chisel mark on the brake beat at final size. Rotate the neon ring only, keeping the mark layer unrotated so chisel angles stay constant.
+- Shift left (`t=0.34-0.47`): shift mark `-90.5px` (`inOutCubic`). Compute offset as half lockup width minus half icon width to fit the wordmark.
+- Wordmark (`video-shotcraft`, `15` chars, `22px / 700`, lowercase) staggers at `0.46 + i*(0.24/15)`. Each letter shifts `translateX 8px->0` and rises `0->1` opacity over `0.10` (`outCubic`).
+- Motto (`FRAME MOTION. CRAFT THE SHOT.` in `ACCENT`, `12.5px` tracking) enters as one line (`t=0.72-0.84`) without stagger.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 收束幅度 | scale 5.4→1 | 起始倍率决定"从多满收到多小"；<3 冲击力不足，>7 初始态糊出画 |
-| 刹车过冲 | +6%，sin 包络 0.26–0.37 | 砍掉读作硬冻结；>10% 变果冻 |
-| 愈合窗口 | 0.10–0.28（与收束同步） | 愈合必须在落位前完成——落位后还在变色读作"没准备好" |
-| 左移让位 | −90.5px（由 `WORD_W`/`GAP`/`ICON` 推出），0.34–0.47 | 与字母首入（0.46）几乎无缝衔接，拉开间隔会有"空等"感 |
-| 字母 stagger | `(0.7-0.46)/n`（15 字符 = 0.016/字），各 0.10 时长 | 5 字母的短词可放宽到 0.035/字；字多时按 `(0.7-0.46)/n` 反算间隔保证 0.7 前全部起跑 |
-| 标语入场 | 0.72–0.84 整行淡入 | 有意不逐字：标语是注脚不是主角；`ACCENT` 常量换项目色 |
+## Parameters
+| Parameter | Typical Value | Tuning Notes |
+|---|---|---|
+| Shrink range | `scale 5.4->1` | Below `3` weakens impact. Above `7` blurs edges at start. |
+| Brake overshoot | `+6%`, sine envelope `0.26-0.37` | Zero overshoot looks rigid. Above `10%` looks rubbery. |
+| Heal window | `0.10-0.28` (synced to shrink) | Finish healing before landing. Post-landing color shifts look unfinished. |
+| Left shift | `-90.5px` (derived from `WORD_W`, `GAP`, `ICON`), `0.34-0.47` | Match end time near letter start (`0.46`) to avoid dead wait time. |
+| Letter stagger | `(0.7-0.46)/n` (`0.016` for `15` chars), `0.10` dur each | Widen to `0.035` for `5`-letter names. Keep formula scaled to `n` so all start by `0.7`. |
+| Motto entry | `0.72-0.84` whole-line fade | Keep the motto as one quiet line below wordmark. Swap `ACCENT` for project color. |
 
-## 已知坑
-- `WORDMARK` = `BRAND.name`，标语 = `PITCH.en.motto`；换品牌词时字母 stagger 节奏依赖字数（已按字数自动反算），标语字符数变化时同步调字距，否则宽字距排版会溢出或过疏
-- 图标是"演出态→标准态"两层结构：SVG 双弧切口环（辉光/彩色）愈合成白 O，刹车时再交叉换成 video-shotcraft 标志（纯净态，不加辉光）；换别的 logo 时同样别让 logo 跟着环一起旋转
-- 左移量与字标宽度耦合：`WORD_W` 是字标行实测宽（换字体/字号要重新量），`SHIFT` 与字母行左缘 `ROW_LEFT` 都由它推出，让 lockup 整体在画面居中
-- 收尾后无循环回位设计，作 outro 最后一镜使用；需要循环时在 t=1 后接 1s 静帧
+## Known Pitfalls
+- `WORDMARK` maps to `BRAND.name` and motto maps to `PITCH.en.motto`. Stagger adapts to `n`, while motto tracking needs manual checks when text length changes.
+- Separate performance state from brand state. The double-arc ring heals into a white `O`, then swaps into the unlit `video-shotcraft` mark at brake time. Never rotate the final mark.
+- Left shift depends on measured `WORD_W`. Re-measure `WORD_W` whenever changing font or size so `SHIFT` and `ROW_LEFT` center the finished lockup.
+- Append a `1s` static hold after `t=1` when looping, because this shot has no loop-return animation.
 
-## 参考实现
-demos/outro/logo-shrink-wordmark-lockup/
-（LogoShrinkWordmarkLockup.tsx）
+## Reference Implementation
+`demos/outro/logo-shrink-wordmark-lockup/LogoShrinkWordmarkLockup.tsx`

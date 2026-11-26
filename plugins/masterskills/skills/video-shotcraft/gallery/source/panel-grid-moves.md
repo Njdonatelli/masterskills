@@ -1,43 +1,34 @@
 ---
 name: panel-grid-moves
-一句话: 分格节奏——comic-panel-split 漫画斜格劈出同一主体的三个机位，咔咔咔三格定格后末格斜边吃屏成海报
-适用: 把"格子"当节奏器：同主体多机位定格并列，逐格踩拍劈出；吃拍点
-时长: 156f ≈5.2s（全屏侧拍 20f + 三刀分格定格 + 吃屏 + 海报 hold）
-能量: 中高
-标签: ui-entrance
+summary: Three 12-degree comic cuts split one subject across progressive framings on the beat before the last panel fills the screen.
+use: Rhythmic comic-style showcase cutting one hero object into multiple simultaneous angles on musical beats.
+duration: 156f (approx. 5.2s: 20f full 3/4 view + three split cuts + poster wipe + hold)
+energy: Medium-high
+tags: ui-entrance
 ---
 
-## 意图
-与 wall-reveal-moves 的区别是本卡的定位锚：那是"整墙怎么入场"
-（一次性揭示），这是"格子怎么当节奏器"——分格发生在节拍上，格变即鼓点。
-A 是并：画面被三刀斜缝咔咔劈开，同一产品三种机位同时定格，
-停一拍后末格斜边扫过吃掉全屏——Scott Pilgrim 的分屏语言。
-适合单品多视角（demo：一支刻着 video-shotcraft 的定焦镜头，三格旁白框按
-「Shot 01 / 02 / 03」编号，吃屏后落成「Craft the shot.」海报）。
+## Intent
+Unlike `wall-reveal-moves` (revealing one full grid), this card uses panel splits as rhythmic beats. Three diagonal seams slice the frame into three simultaneous camera angles of one subject. Then the final panel widens to fill the screen in *Scott Pilgrim* style. Demo splits one `video-shotcraft` prime lens into `"Shot 01 / 02 / 03"` comic callouts before landing on `"Craft the shot."`.
 
-## 选型
-| 式 | 做法 | 适用 |
-|----|------|------|
-| A comic-panel-split | 全屏 3/4 侧拍 20f → 三刀 12° 斜缝每 4f 一刀从上往下劈出，对应格硬切弹入（5f scale 1.07→1 + 白闪）；三格 = 同一主体的全身 / 局部特写 / 微距；定格 29f 靠主体自身动作保活；末格 2f 反向回拉 + 14f 扫屏吃掉全屏成海报 | 同一主体多视角并列；漫画感段落 |
+## Style Selection
+| Style | Method | Use |
+|---|---|---|
+| A. `comic-panel-split` | Hold 3/4 view `20f`. Cut three `12 deg` seams every `4f` (`5f` `1.07->1` + flash). Keep subjects active `29f`, retract `2f`, wipe fullscreen (`14f`). | Multi-angle showcase of one physical or UI hero product. |
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| A 斜缝 | SVG 双线：墨边 + 奶油纸芯（总宽 18px），12° 斜角，每刀 3f 从上往下画出 | 斜缝纸芯是漫画感命门；直缝读作分屏工具 |
-| A 保活 | 定格期主体自己在动：对焦环转 26°、光圈叶片收拢、全身格极缓推近 | 三格全静读作截图拼贴；"镜头在工作"比缓推更有内容 |
-| A 旁白框 | 奶油底 + 4px 墨描边 + 7px 硬投影，-2° 歪斜盖章弹入，活在格子里随格被盖掉 | 漫画语言的第二个锚点；浮在格子上方会穿帮 |
-| 收尾 | 最后一行字揭示完后 ~50f 海报 hold（只留 1.5% 极缓推近） | R1；摘罩帧与吞屏终值逐像素对齐防跳变 |
+## Parameters
+| Parameter | Typical Value | Tuning Notes |
+|---|---|---|
+| A. Diagonal seams | Double SVG lines: ink border + cream core (`18px` total), `12 deg` tilt, drawn `3f` top-to-bottom | Cream core lines create the comic style. Vertical seams look like plain split screens. |
+| A. Internal life | Rotate focus ring `26 deg`, close aperture blades, push wide panel gently during `29f` hold | Static panels look like pasted screenshots. Subject motion shows active capability. |
+| A. Callout boxes | Cream fill, `4px` ink border, `7px` hard shadow, `-2 deg` stamp inside each clipped panel | Keep callouts clipped inside their own panel so they exit naturally on final wipe. |
+| Ending | Hold final poster `approx. 50f` after last copy (`1.5%` subtle push only) | Follow Rule R1. Match pixels exactly when unmounting the wipe mask. |
 
-## 已知坑
-- demo 在虚构内容（矢量镜头）上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 三格必须是**同一主体的不同机位**——三格塞不同内容读作 bento
-  排版不是漫画分格，语义就散了
-- 吃拍点、声音强依赖：逐格咔咔三声（sound-design §4.5）；不踩拍的分格只是布局动画
-- 主体用 SVG 矢量画（或高分辨率素材）：三格机位最高放大 2.45x，
-  位图截图放大会糊（Q2）
-- 同片分格系 ≤1 段——格子语言辨识度太强，两段就撞
+## Known Pitfalls
+- Demo tuning used custom vector lens assets. Verify parameters with real assets on first production use.
+- All three panels must frame the same subject from distinct angles. Showing unrelated features turns comic pacing into a generic bento layout.
+- Audio alignment is required: trigger three distinct percussive hits on the seam cuts (`sound-design.md` §4.5).
+- Build hero subjects from SVG vectors or ultra-high-resolution captures because the macro panel enlarges to `2.45x` (Rule Q2).
+- Limit comic panel splits to max 1 sequence per film because the visual style is highly recognizable.
 
-## 参考实现
-demos/rhythm/panel-grid-moves/
-（ComicPanelSplit.tsx）
+## Reference Implementation
+`demos/rhythm/panel-grid-moves/ComicPanelSplit.tsx`

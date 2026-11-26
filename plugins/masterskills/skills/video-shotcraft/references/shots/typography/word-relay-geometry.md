@@ -1,75 +1,47 @@
 ---
 name: word-relay-geometry
-一句话: 三个利益词各带一套专属几何接力——虚线大圆减速自转 + 彗星弧飞跑 → 三实线圆 trim 依次生长后收拢咬紧 → 镀铬金属 sheen 扫过后一拍收成纯白；旧词缩到 0.86 淡出，新词描边→填充揭示
-适用: 三点式利益陈述（更快/更好/更强）；品牌价值观段落；需要"一词一世界"的中段推进
-时长: 约 6.0s（180f@30fps：三段各 ≈60f，段间重叠 6f）
-能量: 中高（三拍推进 + 全程几何运动 + 背景粒子，无静止帧）
+summary: "Three benefit words relay with custom geometry: dashed wheel with comet, three interlocking rings, and metallic sheen. Outgoing words shrink and vanish as incoming outlines fill."
+use: Three-point benefit claims ("Faster / Tighter / Stronger"), brand value beats, or mid-video momentum segments.
+duration: About 6.0s (180f@30fps, three ~60f beats overlapping by 6f)
+energy: Medium-High (three advancing beats, continuous geometry motion, background particles, zero static frames)
 ---
 
-## 意图
-三点式利益陈述最容易做成三张字卡硬切。接力的做法是给每个词配一套
-**只属于它的几何**：虚线圆是"在转"（快）、三圆相扣并收拢是"互相咬合"（紧 / 好）、
-金属扫光是"材质硬"（强）——几何本身就在替形容词做论证。第三个词
-留了升格待遇（sheen 扫光 + 收白），因为它是结论。背景微尘、共用舞台光与底部
-三段进度条把三拍缝成一个连续空间，不然还是三张卡。
+## Intent
+Three-point benefit claims often fail as three hard-cut title cards. This relay pairs each word with **custom geometry**. A spinning dashed wheel proves speed (`Faster`), three rings pull tighter (`Tighter`), and a metallic sheen locks into white (`Stronger`). Only word 3 gets sheen and white lock to mark the conclusion. Micro-dust, shared stage lighting, and a three-part bottom bar unify all three beats inside one space.
 
-## 动效核心
-（demo 版本：石墨暗场电影字卡，词表 Faster / Tighter / Stronger，1920×1080 原生坐标）
-- 三段按帧排：Faster 2→62、Tighter 56→122、Stronger 116→180；每段入场 14f（snappy，
-  `scale 1.06→1` + 10px 去虚）、出场 10f（exit 强 ease-in，`scale 1→0.86` + 12px 退焦），
-  交接重叠 6f 是交棒而非硬切；末段无出场，收白后 hold 22f
-- 每词三层文字（230px/800，静态字库 Helvetica Neue）：`outline` 层 `-webkit-text-stroke:2px`
-  + 透明填充，`fill` 层纯白——**描边先到位，填充后揭示**；三层共用 `padding: 0.08em 0.1em 0.28em`，
-  否则 mask / background-clip 只画在盒内，会裁掉 g 的下伸部与末字右沿、露出底下的描边层
-- 前两词的填充是 ±7% 柔边 `mask-image` 横向擦入（入场后 10f 起、18f，swift），描边层透明度
-  同步降到 0.2 留一点重影
-- Faster 的几何：虚线大圆（r=400、`dash 10 16`）+ 外圈 120 格刻度环（r=452，反向慢转），
-  入场 22f 从 0.4 snappy 长到 1，同时多转 160° 减速刹住（飞轮感），之后匀速慢转永不停；一道 16 段
-  渐隐的白色彗星弧沿 r=400 以 7.5°/帧飞跑——"快"由两层相对转速 + 彗星的速度差读出
-- Tighter 的几何：三实线圆（r=218）`pathLength=1` + dashoffset trim 生长，起笔绕各自圆心
-  `rotate(-90 cx 0)`，延迟 0/6/12f、各 22f（out），笔头一粒发光点长满即熄；92f 起三圆间距
-  340→300 收拢 14f（swift），落定时圆线提亮一次、四个相交点亮起菱形铆钉光点（overshoot 弹出）
-  ——"紧"是看得见的收拢动作
-- Stronger 无几何：120f 起描边 → 竖向镀铬渐变（亮顶—暗腰—亮底）；124→148f 一道带香槟暖色的
-  窄白带（`100deg`、`background-size:300%`）从左扫到右；146→158f 收成纯白 + 一次泛光脉冲，
-  脚下横向光带从 0.2 宽 snappy 展开，舞台主光同拍提亮——结论词独享的升格待遇
-- 词下 40px 副句给产品证据（rise 逐词升起，demo 是 video-shotcraft 的三句宣传），左上 mono 计数「01 / 03」、
-  右上镜刻标志 + video-shotcraft 小写字标、底部三段进度条（label 级纹理）；
-  相机全程 1→1.025 smooth 极缓推进（不抖）
+## Motion Core
+- (Demo uses `graphite` dark filmic title card at 1920×1080 native coordinates with `"Faster / Tighter / Stronger"`.)
+- Beat schedule: `Faster 2→62f`, `Tighter 56→122f`, `Stronger 116→180f`. Enter in `14f` (`snappy`, `scale 1.06→1`, `10px→0` blur) and exit in `10f` (`ease-in`, `scale 1→0.86`, `0→12px` blur), overlapping `6f` at handoffs. Beat 3 skips exit and holds `22f` after white lock.
+- Build each word from three layers (`230px/800`, static Helvetica Neue). `outline` (`-webkit-text-stroke:2px` + transparent fill) lands before solid white `fill` wipes. Apply `padding: 0.08em 0.1em 0.28em` across all layers so `mask` and `background-clip` never clip `g` descenders or right edges.
+- First two words wipe fill horizontally via `±7%` soft `mask-image`. Start `10f` after entry over `18f` (`swift`), dropping outline opacity to `0.2`.
+- `Faster` geometry: dashed circle (`r=400`, `dash 10 16`) plus outer 120-tick ring (`r=452`, reverse spin). Scales `0.4→1` (`snappy`) over `22f` while spinning `+160°` to brake like a flywheel before steady spin. A 16-segment fading comet arc orbits `r=400` at `7.5°/frame`. Speed contrast sells pace.
+- `Tighter` geometry: three solid rings (`r=218`, `pathLength=1`, `dashoffset` trim) rotated `rotate(-90 cx 0)`. Draw in `22f` (`out`) at `0/6/12f` delays with glowing nib dots that vanish at end. At `92f`, spacing contracts `340→300` over `14f` (`swift`). Strokes brighten and four diamond rivets pop (`overshoot`) to confirm lock.
+- `Stronger` drops geometry: at `120f`, outline becomes vertical chrome gradient (bright top, dark waist, bright bottom). Across `124→148f`, a warm-champagne white band (`100deg`, `background-size:300%`) sweeps left to right. Across `146→158f`, fill locks pure white with one glow pulse. A floor light band widens (`snappy`) from `0.2` while stage light boosts.
+- Below each word, `40px` sublines rise word by word (`video-shotcraft` claims in demo). Top-left `01 / 03` counter, top-right mark, and bottom 3-step bar anchor layout. Camera zooms smoothly `1→1.025` throughout without jitter.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 三段时段 | 各 ≈60f，重叠 6f | 每词约 2s 是"读词 + 看几何"的下限；重叠 <3f 读作硬切，>12f 两词同屏打架 |
-| 入/出场窗 | 入 14f snappy / 出 10f exit | 出场比入场短是对的（退场要决绝）；出场用 out 曲线会读作"舍不得走" |
-| outline→fill | 18f swift，±7% 柔边，outline 留 0.2 | 留一点描边做重影是质感来源，降到 0 字变扁；窗 >30f 擦入慢得像加载条 |
-| 虚线圆 | r=400、`dash 10 16`、scale 0.4→1、入场多转 160° 刹住 | 刹车是"快"的第一证据；scale 起点 >0.7 就没有"长出来" |
-| 彗星弧 | 7.5°/帧、16 段渐隐 | 比环快 8 倍以上才读得出"速度差"；段数 <8 尾巴断成虚线 |
-| trim 生长 | 延迟 6f/圆、各 22f | 相位差是"依次相扣"的关键，同时生长读作三个独立圆 |
-| 收拢 | 间距 340→300（14f swift）+ 交点铆钉 | 收拢量 <20px 看不出动作；>60px 三圆挤成一坨 |
-| sheen 扫光 | `100deg`、`background-size:300%`、24f smooth | 300% 保证白带只占字宽一小段（=金属高光）；镀铬底层不能省，否则扫光前是一块灰字 |
-| 收白 | 12f + 泛光脉冲 + 脚下光带 | 这一下是全片唯一的"结论"待遇；删了三个词就是平级，第三点没有落点 |
-| 字号配色 | 词 230px/800、副句 40px、几何 `rgba(236,238,244,.42)`、graphite 暗场 | 几何比字暗一档是层级，几何比字亮就抢主角 |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| Beat slots | ~`60f` each, `6f` overlap | ~`2s` per word gives minimum time to read text and geometry. Overlap `<3f` resembles a hard cut. `>12f` clashes two words. |
+| Entry / exit | Enter `14f` `snappy` / Exit `10f` `exit` | Short exits keep departures decisive. `out` curves on exit look reluctant. |
+| `outline→fill` | `18f` `swift`, `±7%` edge, `0.2` leftover outline | Faint outline echo adds depth instead of flat `0`. Over `30f` resembles a progress bar. |
+| Dashed circle | `r=400`, `dash 10 16`, `scale 0.4→1`, `+160°` braking spin | Braking spin proves speed. Scale above `0.7` hides growth. |
+| Comet arc | `7.5°/frame`, `16` fading segments | Must orbit `8x+` faster than the ring to convey speed contrast. Below `8` breaks tail into dashes. |
+| Trim draw | `6f` stagger per ring, `22f` draw each | Phase lag creates sequential interlocking. Simultaneous draw resembles three unrelated rings. |
+| Interlock squeeze | Spacing `340→300` (`14f` `swift`) + intersection rivets | Offset below `20px` disappears. Above `60px` crowds all three rings together. |
+| Metallic sheen | `100deg`, `background-size:300%`, `24f` `smooth` | `300%` confines white band to a narrow highlight. Keep chrome gradient underneath so text avoids flat gray before sweep. |
+| White lock | `12f` + glow pulse + floor light band | Sole concluding reward in the shot. Removing it makes all three words equal without payoff. |
+| Type & colors | Words `230px/800`, sublines `40px`, geometry `rgba(236,238,244,.42)`, `graphite` dark ground | Keep geometry dimmer than text so geometry stays subordinate. |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- **三个词必须是同一句法的三点（demo 都是比较级单词，6–8 字母）**：
-  时段是等长的，词长差大时几何（圆半径、间距）都是写死的坐标，
-  长词会顶出虚线圆或压到相扣圆上——换词表要同步调 r 与收拢间距
-- `-webkit-text-stroke` 是前缀属性：Chromium/WebKit 才有，Firefox 下描边层
-  直接是透明（词消失）。Remotion 渲染走 Chromium 无碍，但预览环境要注意
-- SVG trim 用的 `pathLength=1` 归一化在部分老版本浏览器上对 `<circle>`
-  支持不全，退化表现是圆一次性全画出（丢生长感）——移植时先在目标
-  渲染器上验一帧
-- 出场 trim 是"入场 trim 减出场 seg"直接相减：两段窗若靠得太近
-  （段长 <40f）会出现还没长完就开始收，圆只画出一小段
-- sheen 层与 fill 层是叠着的两个 DOM：切换靠透明度交叉，若把 `white` 窗
-  与 `sh` 窗调成重叠不足，会有 1–2 帧两层都半透（字发灰）
-- 第三个词的升格待遇只能给一次：全片三个词都上 sheen 就没有结论感
-  （P4 手法去重精神）；声音上三次入场是三个节奏点，第三个词的收白值得
-  单独一记重音，配法纪律见 sound-design.md
+## Known Pitfalls
+- The demo uses grayscale and placeholder assets. These parameters are initial values, not final production settings. Verify them with real assets before first production use.
+- **Keep all three words short and grammatically parallel.** Demo uses `6–8` letter comparatives. Ring radii and spacing use fixed coordinates. Long words pierce the dashed circle or overlap rings unless you update `r` and spacing.
+- `-webkit-text-stroke` requires Chromium or WebKit. Firefox renders outlines invisible until fill wipes. Verify preview browsers even though Remotion uses Chromium.
+- Normalized `pathLength=1` fails on `<circle>` in some older browsers and draws the full ring at once. Check one test frame in your target renderer first.
+- Exit trim subtracts exit progress directly from entry trim. Slots shorter than `40f` erase rings before drawing finishes.
+- Sheen and white fill stack as separate DOM nodes swapped by opacity. Insufficient window overlap flashes `1–2` semi-transparent gray frames.
+- Grant the metallic lock upgrade strictly once on word 3 (P4 rule). Giving sheen to all three words kills hierarchy. Sync 3 entry hits on audio, placing one distinct accent hit on the final white lock (`sound-design.md`).
 
-## 参考实现
+## Reference Source
 demos/typography/word-relay-geometry/
-（WordRelayGeometry.tsx）
+(WordRelayGeometry.tsx)

@@ -1,52 +1,47 @@
 ---
 name: crash-zoom-punch
-一句话: 全景一拍急推到目标特写（6f），落位二选一——过冲回弹（弹性）或撞停震屏（重量）
-适用: 功能段"点名"镜头——把观众视线一拍按到目标卡/模块上；强调级用撞停
-时长: 约 0.5s 动作 + 前后 hold（动作 6–11f，前 hold ≥30f 建立全景、后 hold ≥45f 读特写）
-能量: 高（瞬时冲击，非持续高能）
-标签: effects
+summary: Six-frame rapid zoom from wide view to target close-up, ending in either elastic overshoot rebound or heavy shake impact
+use: Feature callout shot locking eyes onto one target card. Use impact shake for peak beats.
+duration: ~0.5s move + holds (6–11f move, >=30f wide hold before, >=45f close-up hold after)
+energy: High (brief shock impulse, not sustained high energy)
+tags: effects
 ---
 
-## 意图
-慢推近（spotlight-hero-card）是"请看"，急推是"看这个！"——一拍之内
-从全景砸到特写，视线没有选择余地。落位质感分两款：回弹是弹性
-（"看这个"），撞停震屏是重量（"就是它"），按强调级选。
+## Intent
+A slow push (`spotlight-hero-card`) invites the viewer, whereas a crash zoom commands focus on one beat.
+It slams from wide view to close-up in one move, leaving zero doubt about the target.
+Two finishes fit two tones: rebound adds spring bounce, and impact shake adds heavy weight.
 
-## 动效核心
-- zoom 6f ease-in 急加速（如 1→2.6），cx/cy 同步 ease-in 收敛到目标中心
-- 回弹款：zoom 过冲后 5f 回收 3–6%（2.6→2.45）
-- 撞停款：到位帧起机位高频抖 + 指数衰减（amp 14px、τ≈1.8f、6f 收干），
-  不回弹
-- 运动模糊**只包急推段**（撞停震屏段保持清晰抖动）：demo 用自写时间采样
-  （快门 ≈200°，子帧逐层 opacity 1/(i+1) 等权叠加，子帧数按本帧位移自适应、
-  上限 40），采样按"回波间距 ≤ 字高"配（轮 A 判例）；`<CameraMotionBlur>`
-  亦可，但其半透明叠层在近静止帧会让底色发灰偏黄。CrashZoomReal 的页面小字只有 ~14px，
-  回波间距压到 ≤6px（上限 44 层），高速帧再按间距给每层补 ≤4px 微模糊，把离散回波抹成连续拖影
-- 急推前 6–8f 预备回拉 ~3–4%（先退后冲），全景 hold 段给 ~2–3% 的极缓 creep
-- 回弹款 demo（CrashZoomReal）的舞台化：暖黑 ember 舞台上的浏览器窗口（后仰 11°、橙色背光 +
-  地面反光），急推前四只橙色角标从外扩 150px 收拢锁定目标卡（先在全景里点名），急推同曲线把后仰
-  拉正；到位帧一记暖色曝光闪（指数衰减 ~8f），周边压暗 86% + 目标卡轮廓光；回弹收干后相机平滑
-  左移 320px 把卡让到左侧，右栏落一组大号读数（232px 数字 + 说明），尾帧是完整海报
-- 撞停款 demo（CrashImpactReal）的舞台化：lime 暗场"战术 HUD"——真实页面裁成一块正视监视屏、舞台铺淡网格；
-  荧光取景框在全景里扫描跳格（card1 → card5 → card4，各 8f snappy）、28f 收紧锁定并亮出 LOCK 标签后才急推
-  （0.76→2.35，子帧间距 ≤8px、上限 36）；到位帧是"冲击帧"——卡外 1f 荧光 → 1f 余辉 → 近黑（全片唯一一处整画面冲击），
-  两道荧光冲击波环从卡缘外扩；卡不浮起不发光（砸实）。震屏收干后一道扫描线扫过卡面一次，左右两栏 HUD 读数
-  （TARGET / OWNER / STATE 与 250px 等宽「P0」）错峰落位，126f 尾段 hold 42f
+## Core Motion
+- Scale `zoom` fast with `6f ease-in` (`1→2.6`) while `cx/cy` converge on the target center along the same curve.
+- Rebound style: overshoot target `zoom`, then recover `3–6%` (`2.6→2.45`) over `5f`.
+- Impact style: trigger high-frequency camera shake on landing (`amp 14px`, `τ≈1.8f`, settle in `6f`) with zero rebound.
+- Apply motion blur **only during fast zoom** so impact shake stays sharp.
+  The demo uses custom time sampling (`~200°` shutter, `1/(i+1)` weights, `<=40` subframes) with echo spacing `<=` text height.
+  `<CameraMotionBlur>` works too, though its translucent layers tint near-static frames gray-yellow.
+  For `14px` small text in `CrashZoomReal`, cap echo spacing at `<=6px` (`<=44` layers) and add `<=4px` micro-blur on fast frames.
+- Add a `6–8f` `3–4%` recede before the slam, plus a `2–3%` slow creep during the wide hold.
+- Rebound demo (`CrashZoomReal`): a browser window tilts `11°` backward on a warm black `ember` stage with orange backlight.
+  Four orange brackets converge from `150px` out to mark the card while the zoom levels the `11°` tilt.
+  At landing, an `8f` warm flash fires, the surround dims `86%`, and the camera slides `320px` left to reveal `232px` metrics.
+- Impact demo (`CrashImpactReal`): a tactical HUD on dark `lime` grid frames a straight monitor screen.
+  A neon reticle scans `card1 → card5 → card4` (`8f snappy` each), holds `28f` with `LOCK`, then triggers the `0.76→2.35` crash zoom.
+  Landing fires one full-frame shock: `1f` neon surround, `1f` afterglow, near-black surround, and two rings around the flat card.
+  After shake settles, one scanline sweeps the card and two HUD columns (`TARGET / OWNER / STATE` and `250px P0`) appear before a `42f` hold.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
+## Parameter Table
+| Parameter | Typical Value | Tuning Notes |
 |------|--------|----------|
-| 急推时长 | 6f（4–8f） | >10f 读作普通推近，冲击感消失 |
-| 目标 zoom | 2.4–2.8 | 终点构图以目标卡占画面 60–75% 为准 |
-| 回弹幅度 | zoom 的 3–6% | 过大读作弹簧玩具 |
-| 震屏包络 | 14px·e^(−t/1.8) | 幅度须过肉眼阈值（可感性判例），>20px 读作故障 |
+| Zoom time | `6f` (`4–8f`) | Times past `10f` look like normal camera pushes and lose shock. |
+| Target zoom | `2.4–2.8` | Size final framing so the target card fills `60–75%` of the frame. |
+| Rebound scale | `3–6%` of zoom | Larger rebound makes the shot feel like a soft toy spring. |
+| Shake decay | `14px·e^(−t/1.8)` | Cross the visible threshold without exceeding `20px`, which looks broken. |
 
-## 已知坑
-- 终点必须是高清纹理槽位（card4-hires 级）——急推后全程特写它，
-  低倍截图糊字（Q2）；终点先按 Q2 的高分辨率栅格化技法处理
-- 两款别混用：回弹后再震屏读作穿帮；一支片急推 ≤2 次（P4 手法去重精神）
-- 参数经占位素材调校转正，非实战定稿，首次实战后回验
+## Known Pitfalls
+- Supply a high-res asset (`card4-hires`) for the final close-up. Low-res captures blur text under zoom (Q2).
+- Never mix rebound and impact shake on one landing. Limit crash zooms to two per film (P4 rule).
+- Parameters come from placeholder tuning and are not final. Verify them with real assets on first live use.
 
-## 参考实现
+## Reference Code
 demos/camera/crash-zoom-punch/
-（CrashImpactReal.tsx / CrashZoomReal.tsx）
+(CrashImpactReal.tsx / CrashZoomReal.tsx)

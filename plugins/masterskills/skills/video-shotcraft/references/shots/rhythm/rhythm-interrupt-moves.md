@@ -1,38 +1,31 @@
 ---
 name: rhythm-interrupt-moves
-一句话: 打断节奏——jump-cut-punch-in 三级跳切推近：同构图三次无补间硬跳放大，逐级逼近目标
-适用: 用"打断连续性"本身当节奏器：顿挫推近（A）；与 beat-cut-moves（切点排布）互补
-时长: A 135f ≈4.5s
-能量: A 中
+summary: Three instant zero-tween scale jumps punch inward on a fixed center point onto a target metric.
+use: Disrupting expected motion continuity for authoritative metric focus. Complements beat-cut-moves (cut spacing).
+duration: Style A 135f (approx. 4.5s)
+energy: Style A Medium
 ---
 
-## 意图
-库内节奏卡管的都是"怎么切、切多密"；本卡管**怎么断**——观众预期
-连续，你偏打断，打断方式即表达：A 是空间断——同构图三次无补间跳大
-（1x→1.6x→2.6x），戈达尔跳切的顿挫，比连续推近更有"看这里、再近点、
-就是它"的指令感。适合强制聚焦指标。
+## Intent
+Other rhythm cards manage cut density (`beat-cut-moves`) or speed curves. This card disrupts expectations directly by breaking even continuity. Style A (`jump-cut-punch-in`) locks three uninterpolated scale steps (`1x -> 1.6x -> 2.6x`) onto one center point. Godard-style jump cuts command focus onto metrics.
 
-## 选型
-| 式 | 做法 | 适用 |
-|----|------|------|
-| A jump-cut-punch-in | transform-origin 钉目标中心，三档 scale 阶梯跳变（零补间），每跳 2f 加深脉冲当 tick | 逐级逼近核心指标；纪录片式盯住 |
+## Style Selection
+| Style | Method | Use |
+|---|---|---|
+| A. `jump-cut-punch-in` | Lock `transform-origin` on target center. Jump three zero-tween scale tiers and flash a `2f` dark tick pulse per jump. | Progressive lock onto core KPIs with documentary authority. |
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| A 跳挡 | 1.0→1.6→2.6，各 hold ≥35f | 挡差 <1.5× 读作画面抖了一下 |
-| A tick | 跳变帧起 2f brightness 0.92 全画面脉冲 | 无 tick 的跳切读作丢帧 |
-| 收尾 | 末挡 ≥45f 真静止 | 打断系事后 hold 从重给 |
+## Parameters
+| Parameter | Typical Value | Tuning Notes |
+|---|---|---|
+| A. Scale steps | `1.0 -> 1.6 -> 2.6`, hold each at least `35f` | Scale multipliers below `1.5x` look like accidental framing jitter. |
+| A. Tick pulse | Full-frame `brightness 0.92` for `2f` at each jump | Jump cuts without tick pulses look like dropped video frames. |
+| Ending | Hold final tier completely static for at least `45f` | Abrupt cuts demand extra closing hold time. |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 与 speed-ramp-freeze 都动"时间轴"，同一镜头只能有一个时间
-  操纵者
-- 三挡构图必须同 origin（钉死目标中心）——每挡重新构图就是
-  三个镜头，不是跳切
-- 声音强依赖：每跳一声 tick（sound-design §4.5）
+## Known Pitfalls
+- Demo tuning used grayscale placeholder assets. Verify parameters with real assets on first production use.
+- Never combine with `speed-ramp-freeze` inside the same shot because only one mechanism may alter timeline continuity per shot.
+- Pin all three steps to the exact same `transform-origin` on target center. Reframing between steps splits one jump-cut move into three unrelated shots.
+- Audio alignment is essential: place one sharp `tick` SFX on every jump frame (`sound-design.md` §4.5).
 
-## 参考实现
-demos/rhythm/rhythm-interrupt-moves/
-（JumpCutPunchIn.tsx）
+## Reference Implementation
+`demos/rhythm/rhythm-interrupt-moves/JumpCutPunchIn.tsx`

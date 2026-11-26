@@ -1,6 +1,6 @@
 ---
 name: windhawk
-description: Manage Windhawk (Windows customization mods) through windhawk-cli. Use when the user asks to list, find, install, update, enable, disable, remove, or configure Windhawk mods, change Windhawk app settings, back up Windhawk data, or update Windhawk itself.
+description: "Manage Windhawk Windows customization mods via windhawk-cli: list, install, update, toggle, configure, or back up mods and app settings."
 ---
 
 # Windhawk via windhawk-cli

@@ -1,39 +1,41 @@
 ---
 name: depth-layer-moves
-一句话: 分层深度运镜——多层视差滑轨：3 层速度梯度横移出纵深，滑轨落定时主角浮起
-适用: 平面截图要"有厚度"的段落：卡组 / 列表 / 整页的横向巡览
-时长: 4–5.5s 持续（demo 165f）
-能量: 中（质感型）
+summary: Multiplane parallax dolly: three speed tiers slide sideways to build depth, and the hero card lifts when the rail settles
+use: Horizontal tours across cards, lists, or full pages that need physical depth beyond flat screenshots
+duration: 4–5.5s continuous (demo 165f)
+energy: Medium (texture and depth focus)
 ---
 
-## 意图
-整页平移是"看页面"，分层深度是"在页面的空间里"。视差滑轨给横移
-加纵深（迪士尼多平面摄影机原理，Linear 片同款质感）。
+## Intent
+Panning a flat page feels like viewing a screenshot, whereas layered depth places the camera inside a physical space.
+A multiplane parallax dolly adds real depth to horizontal moves, matching the Disney multiplane camera technique.
 
-## 动效核心
-- **视差滑轨（3 层 + 0x 字层）**：同一条 drive 位移乘各层系数——远景整页（0.35x + 放大一档 + blur 5px +
-  降饱和 0.7 + 上浓下淡的同色空气薄雾，退成环境）、中景真实卡组（0.7x，主阅读层，无 blur，两层软影落在
-  "桌面"上）、近景浮块（1.4x + blur 7px + 深远落影 + 按速度横向拖影，掠过镜头）。demo（MultiplaneReal）用
-  sand 暖米色：近景是 5 枚放大的赤陶 / 墨色标签胶囊（取自卡上的真实标签），画框上再钉一层不动的标题
-  （0x：video-shotcraft 标志 + 字标眉题，"Your page, in depth." 120px）——字不动、世界在动，视差反而更好读
-- 滑轨有终点：drive 总量按"中景落定时 card4 恰在屏心"反算，不对称 in-out（bezier 0.45,0,0.18,1）130f；
-  落定后主角浮起（elevation 6→26、1.035x、晚于位置收敛 ~8f）+ 赤陶描边 + 「In focus」角标，尾帧是海报；
-  近景胶囊的世界坐标按"落定时只剩两枚压在画框下沿"排布
-- 不拆真实页面排版：整页作为一体成层，独立元素用切片另起层——层间关系是"景深"，不是"页面被撕开"
+## Core Motion
+- **Parallax rails (3 moving tiers + 0x text layer)** multiply one `drive` offset by per-tier speed factors.
+  - Background full page (`0.35x`, scaled higher, `blur 5px`, `saturate 0.7`, top mist): recedes into ambient depth.
+  - Midground card deck (`0.7x`, sharp reading layer, zero blur, twin soft shadows): carries the main subject.
+  - Foreground pills (`1.4x`, `blur 7px`, deep drop shadow, speed-linked horizontal blur): sweep past the lens.
+- The demo (`MultiplaneReal`) uses warm `sand` tones with five oversized terracotta and ink foreground pills from real card tags.
+  A static `0x` title overlay (logo, wordmark eyebrow, and `120px` `"Your page, in depth."`) anchors the moving world.
+- Compute total `drive` backward so `card4` centers on screen along asymmetric `bezier(0.45,0,0.18,1)` over `130f`.
+  After lock, the hero lifts (`elevation 6→26`, `1.035x`, `8f` late) with a terracotta stroke and `In focus` badge.
+  Only two foreground pills stay visible along the bottom edge at rest.
+- Keep real page screenshots intact as one layer and place only cropped foreground badges on upper layers.
+  Layers convey depth of field without tearing a page apart.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
+## Parameter Table
+| Parameter | Typical Value | Tuning Notes |
 |------|--------|----------|
-| 视差层系数 | 0.35 / 0.7 / 1.4（+ 0x 字层） | 梯度 ≥2 倍层间才可辨；层数 ≤4 防过载 |
-| 层次锚 | 前后景 blur + 背景降饱和 + 空气薄雾 | 没有 blur/饱和锚，读作"贴片乱飞" |
-| 滑轨终点 | drive 反算到主角居中 | 没终点的匀速横移读作屏保；落定后给主角一拍浮起 |
+| Layer speeds | `0.35 / 0.7 / 1.4` (plus `0x` text) | Keep at least `2×` speed step between tiers and four tiers max to avoid clutter. |
+| Depth cues | Foreground/background blur + muted color + mist | Without blur and color falloff, layers read as floating stickers. |
+| Stop target | Compute `drive` so hero centers at rest | Constant-speed panning without an endpoint looks like a screensaver. |
 
-## 已知坑
-- 主阅读层必须高清纹理且无 blur——观众在读它
-- 整层全屏实时 `filter: blur()` 每帧变化很贵（实测可差 3 倍以上渲染时长）：模糊挂在层内的小元素上，别挂在铺满画面的层容器上
-- 视差与 PageCam rot 3D 的组合（斜拍视差）未验证，实战先渲 still 确认
-- 参数经占位素材调校转正，非实战定稿，首次实战后回验
+## Known Pitfalls
+- Keep the midground reading layer sharp at high DPI with zero blur.
+- Full-screen animated `filter: blur()` renders over `3×` slower in tests. Apply blur only to small inner items instead of full-screen wrappers.
+- Combining 3D `PageCam` tilt with multiplane parallax remains untested. Render a still frame first before building a full tilted shot.
+- Parameters come from placeholder tuning and are not final. Verify them with real assets on first live use.
 
-## 参考实现
+## Reference Code
 demos/camera/depth-layer-moves/
-（MultiplaneReal.tsx）
+(MultiplaneReal.tsx)

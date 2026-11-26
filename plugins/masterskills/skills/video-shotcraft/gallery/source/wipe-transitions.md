@@ -1,42 +1,34 @@
 ---
 name: wipe-transitions
-一句话: 几何擦除转场——blinds-slice 百叶窗切条（12 根 3D 叶片错峰翻面成波，波扫过后整页由 A 换成 B）
-适用: 新旧页都不动、一条几何边界扫过完成交接的通用转场；不依赖构图里有合适元素，哪儿都能用
-时长: 前态 ≥20f + 擦除 ~56f + 收尾 ≥40f，约 4.4s（132f）
-能量: 中
+summary: Geometric wipe transition flipping 12 vertical 3D blinds sequentially in an accelerating wave to swap Scene A for Scene B.
+use: Universal transition between two stationary pages when no shared focal element exists for a match cut or portal zoom.
+duration: >=20f intro + ~56f wipe + >=40f end hold (approx. 4.4s, 132f)
+energy: Medium
 ---
 
-## 意图
-转场库已有三族：穿越系（钻进去）、藏切系（遮住切）、体块系（页面是
-实体）。本卡是第四族**几何擦除系**——新旧页都不动，一条几何边界扫过
-完成交接，擦除的形状即语义：条扫是"百叶窗逐叶翻面换页"。与
-shot-transitions C 式穿窗（元素遮罩擦除）的区别：C 用页面内真实元素当遮罩
-（依赖构图），本卡是纯几何形——通用性即定位。适合横向推进、翻页语义。
+## Intent
+Whereas `transition-travel` dives inward, `transition-hidden-cut` misdirects, and `page-turn-transitions` splits pages apart, this card keeps both pages still behind a geometric boundary. Twelve `3D` vertical slats flip sequentially like Venetian blinds across the frame, giving neutral horizontal pacing adaptable to any layout.
 
-## 做法
-| 式 | 做法 | 适用 |
-|----|------|------|
-| A blinds-slice | 12 根 160px 真 3D 叶片（preserve-3d 双面板：正面 A 切片、背面预转 180° 的 B 切片，backface hidden），共享 1900px 透视绕自身竖轴 rotateY 0→180°，错峰成波；侧立时露出叶后暗槽 | 翻页/推进语义；横向阅读动线页面 |
+## Method
+| Style | Method | Use |
+|---|---|---|
+| A. `blinds-slice` | `12` vertical `160px` `preserve-3d` blinds (`backface-visibility: hidden`, A front, `180 deg` B back) flip `rotateY(0->180 deg)` under `1900px` perspective, exposing dark troughs. | Horizontal reading progression or neutral chapter page turns. |
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 波 | 24f 起，叶 i 起跳 = 24 + 28·(i/11)^0.78（间隔 3.4f→2.1f，越翻越快）；每叶物理弹簧 damping 13 / stiffness 75（~13f 到 180°、≈5° 过冲回落） | 同时 4–5 叶在转才读作"波"；EASE.out 错峰首间隔 9f，第一叶之后空等，波显得拖 |
-| 叶面受光 | 转离主光的面按 0.5·sin θ 变暗（沿叶宽渐变），转向主光的面 ~35° 掠过一道 screen 高光，叶缘 2px 受光细线 ∝ sin θ；侧立时露出的暗槽 #1d1712→#120d0a 就是边界线 | 真 3D 的暗槽 + 受光本身就是擦除边界的"亮线"，不必再叠 SVG 缝线 |
-| 摘罩 | 最后一叶弹簧收敛（|θ−180°|<0.3° 连续 4 帧，demo ≈80f）后卸载全部 3D 叶片，B 页直出 | opacity 0 不算摘，残留 clip-path / 3D 层毁真静止，3D 层里的字也不如平面锐利 |
-| 收尾 | 摘罩后 ≈50f 落定（≥40f；刊头细线重画一遍、相机 1.02 落回 1） | R1 |
+## Parameters
+| Parameter | Typical Value | Tuning Notes |
+|---|---|---|
+| Wave curve | Start `24f`, slat `i` starts at `24 + 28*(i/11)^0.78` (`3.4f->2.1f` gaps), `spring(damping 13, stiffness 75)` (`~13f`, `~5 deg` overshoot) | Keep `4-5` slats turning together to read as one wave. `EASE.out` staggers start `9f` apart and leave dead gaps. |
+| Slat shading | Away faces darken via `0.5*sin(theta)` gradient, entering faces catch `~35 deg` `screen` sheen + `2px` edge rim, exposing `#1d1712->#120d0a` dark troughs | Physical dark troughs plus lit bevel edges eliminate added SVG seam lines. |
+| Mask removal | After last slat settles (`|theta-180 deg| < 0.3 deg` for `4` frames, `~80f`), unmount `3D` slats and render raw Scene B | Hiding with `opacity 0` preserves `3D` layers that soften text sharpness and break stillness. |
+| Ending | Hold `~50f` post-unmount (`>=40f`, redrawing masthead line while settling `1.02->1` camera) | Follow Rule R1. |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- 擦除边界必须带亮线/高光——无亮线的 wipe 读作 PPT 转场，命门；
-  本式靠叶片侧立露出的暗槽 + 叶缘受光细线当边界
-- 几何擦除全片 ≤2 次，别同片连用（两次"边界扫过"读作模板感）
-- 摘罩必须等最后一叶弹簧收敛（≈80f）再做，早一帧卸载就是叶片跳位穿帮
-- 两页反差要大（demo：暖白纸 vs 整版朱红；两页是 video-shotcraft 刊物的连续两页，刊头为 video-shotcraft 字标，
-  巨字「Frame.」→「Craft.」），且版面网格最好与叶宽同构（12 栏 × 160px）——同色系两页翻起来只看得到暗槽
-- 暗角 / 颗粒只在最外层画一次，别画进每页（每叶切片会各带一段暗角，叶缝处露馅）
+## Known Pitfalls
+- Demo tuning used grayscale placeholder assets. Verify parameters with real assets on first production use.
+- Ensure every geometric wipe shows a lit bevel or edge highlight so it avoids looking like a default slide wipe. Dark troughs and lit edges handle that here.
+- Limit geometric wipes to max 2 per film and never place two back-to-back, which feels templated.
+- Wait until the final slat spring stabilizes (`approx. 80f`) before unmounting `3D` slats. Unmounting early causes visible angle snaps.
+- Pair high-contrast pages aligned to the `12 x 160px` column grid (`"Frame."` white vs `"Craft."` vermilion in demo). Matching colors hide rotation behind dark gaps.
+- Render grain and vignette once on the topmost layer instead of inside each page. This prevents repeating seams across `160px` slices.
 
-## 参考实现
-demos/transition/wipe-transitions/
-（BlindsSlice.tsx）
+## Reference Implementation
+`demos/transition/wipe-transitions/BlindsSlice.tsx`

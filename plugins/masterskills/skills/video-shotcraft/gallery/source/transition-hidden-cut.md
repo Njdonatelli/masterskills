@@ -1,55 +1,41 @@
 ---
 name: transition-hidden-cut
-一句话: 藏切点转场三式——前景遮挡隐形切、对撞开屏、暖色漏光，硬切藏进遮挡/撞击/光峰的 1-3 帧里，观众看不见剪刀
-适用: 两镜衔接处需要"无痕换景"或"仪式感开屏"时（技法卡，与 shot-transitions 三式同层选型）
-时长: n/a（技法卡；各式占用帧数见参数表，从相邻镜头预算里划）
-能量: n/a（技法卡，不占能量位）
+summary: Three hidden-cut styles hiding scene cuts inside 1-3 frames of foreground occlusion, opposing split impact, or peak amber light leak.
+use: Unnoticed scene changes or high-contrast versus openings across cut seams (same selection tier as shot-transitions).
+duration: n/a (technique card — allocate frame spans from adjacent shot budgets per table below)
+energy: n/a (technique card without standalone energy slot)
 ---
 
-## 意图
-与 shot-transitions A 式 flash-cut 同族：flash-cut 用一层白闪盖住硬切，
-这三式换了三种"障眼物"——扫过的前景卡片（A）、对撞的撞击帧（B）、
-爬到顶峰的漏光（C）。共同原理是魔术误导：观众的眼睛被大动作/强光
-吸走的那 1-3 帧里完成硬切，回过神来景已经换了，全程"看不见剪刀"。
-flash-cut 是最素的一款；要方向感选 A，要仪式感选 B，要温度选 C。
+## Intent
+Like `flash-cut` in `shot-transitions`, these three styles misdirect attention across `1-3` frames so hard cuts happen invisibly. Choose `invisible-cut` (A) for directional wipe flow, `versus-slam` (B) for matchups, or `light-leak-burn` (C) for warm film glow.
 
-## 三式选型
-| 式 | 做法 | 适用接缝 |
-|----|------|----------|
-| A invisible-cut 前景遮挡隐形切 | 一块贴着镜头掠过的失焦前景物（超画幅、软边 = 失焦+运动模糊）横扫，盖满全屏的遮挡帧内背景 A→B 硬切，前景扫出观众以为还是同一镜 | 想让换景完全无痕的页面→页面；伪"一条 take"的主力款 |
-| B versus-slam 对撞开屏 | 左右两半屏（两张对比海报）带斜切边从画外加速对冲撞合，撞击帧白闪+震屏+VS 盖章，切点就是撞击本身 | 对比/对阵语义的开屏或章节头（新旧方案、双产品、before/after）|
-| C light-leak-burn 暖色漏光 | 三段色温的暖色漏光沿对角线斜扫，光峰帧吞掉旧画面七成以上时硬切新画面，光退散时新画面已就位 | 想要暖调/胶片味的章节过渡；比白闪柔、有方向、有温度 |
+## Three-Style Selection
+| Style | Method | Cut Type |
+|---|---|---|
+| A. `invisible-cut` | An out-of-focus card (`2600px` core + blurred edges) crosses the lens, covering fullscreen `1-3f` while A hard-cuts to B. | Unbroken pseudo-single-take page transitions. |
+| B. `versus-slam` | Two slanted split posters slam inward, uniting at the cut frame with white flash, screen shake, and `VS` badge stamp. | Competitive or before/after openers (old vs new, A vs B). |
+| C. `light-leak-burn` | Three diagonal warm light blooms cross screen past `70%` coverage at peak to conceal the A->B cut while fading. | Warm film-toned chapter shifts softer and more directional than white flashes. |
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| A 遮挡物 | 纯渐变绘制的深棕失焦前景：实心核 2600px + 两侧 340px 软边（总宽 3280），前缘一道赤陶轮廓光；右→左 14f（32–46f），bezier(0.3,0,0.7,1)；切点 = 实心核盖满 0..1920 的那一帧（demo 里 f39，前后各一帧由软边盖住） | 软边渐变本身就是失焦+运动模糊，不必 CameraMotionBlur（12 倍采样太贵）；遮挡物上的明暗叠层要用 mask 限在实心区，否则在透明软边上画出硬边 |
-| A 近物遮光 | 遮挡物前方 640px 软投影（0→0.38→0.5）随之扫过页面 | 卖"贴着镜头掠过"的距离感 |
-| A 一条 take | 全程内容慢横移 +40→−40px（smooth）贯穿切点；切前 A 被拖左 28px（ease-in），切后 B 从右 28px 14f 回稳（ease-out）；B 页排版整体右移 40px 抵消横移终点 | 卖"同一镜被风带了一下"的错觉，是无痕感的一半功劳；横移会吃安全边，终点要预留 |
-| A 因果 | 24f 按下 Render（0.96 缩放 + 压暗 + Rendering… 转圈）→ 扫过 → B「That's a wrap.」渲染完成票根 + 印章弹簧落座、对勾描画 | 遮挡前给一个动作，切后给结果，观众读成"一晃就办好了" |
-| B 斜缝几何 | clip-path polygon 斜边约 78°（缝顶 x=1075→缝底 x=845）；两半屏从 ±1240px 以 ease-in(cubic) 10f 对冲到位（18–28f），按速度横向运动模糊（封顶 36px） | ease-in 加速才有"砸"感；垂直缝读作 PPT 分屏 |
-| B 撞击三件套 | 撞击帧（28f）同发：纸白闪 0.85→0 共 3f + 整机 shake 16px·e^(−t/1.7) 约 5f 收干 + VS 圆章弹簧压出（damping 12 / stiffness 260，scale 1.9→1，一次可见过冲）；另加冲击环 16f + 12 根放射速度线 7f | 三件必须同帧起跑，错开一帧就散；震屏幅度须过肉眼阈值（可感性判例）|
-| B 版式 | 两方做成色块海报：墨黑「The old way」vs 朱红「With video-shotcraft」，各一个 340px 大数字（14 days / 1 prompt）+ 44px 说明 + 32px 清单；撞后数字 1.05→1 回弹（晚 2f），说明左先右后错峰；54f 起底部结论条（镜刻标志 + 品牌口号）压在斜缝上 | 数字本身就是对比结论；建立段放一句设问，墨线预示斜缝（字带处留空不划字） |
-| C 光层 | 3 团沿对角线拉长（1.35:1、转 −34°）的径向渐变椭圆（#c2311a / #ff5a1f / #ffb347，长径 3000/2300/1700px，screen，不用 blur 滤镜）+ 右上缘片门溢光线性光带，沿右上→左下扫 71f | 光团偏移沿扫掠方向拖尾排布，避免完美同心的"手电筒感"；渐变本身就软，省掉 90px 大模糊 |
-| C 光强包络 | ease-in（t²）爬升 28f（24–52，蓄力）→ 峰值帧藏切 → ease-out 收敛 43f（余温）；峰值叠 40% 全屏暖罩 + 近白热核（opacity=intensity³）+ 切点 2f 轻抬 | 爬升慢收敛快会读作故障闪光；热核只在临近峰值烧起来 |
-| C 冲淡 | 峰值时页面 filter：brightness 抬 85%、contrast 降 50%、saturate 降 25%；旧画面标题随光强淡到 ~25% | 这是"烧穿"感的来源——光只叠不冲淡，读作贴了张贴纸；标题不跟着烧淡，切点会看到字突然换掉 |
+## Parameters
+| Parameter | Typical Value | Tuning Notes |
+|---|---|---|
+| A. Occluder | Gradient-drawn brown card (`2600px` core + `340px` soft edges = `3280px`) + terracotta rim crosses `14f` (`32-46f`, `bezier(0.3,0,0.7,1)`), cut at `f39` | Soft gradients fake blur without `12x` `CameraMotionBlur` cost. Mask surface shading strictly onto the solid core. |
+| A. Cast shadow | `640px` soft leading shadow (`0->0.38->0.5`) sweeping UI ahead of the card | Sells close proximity between foreground occluder and camera lens. |
+| A. One-take drift | Continuous horizontal drift `+40->-40px`, plus `28px` pre-cut pull (`ease-in`) and `14f` post-cut settle (`ease-out`) on offset Scene B | Lateral pull sells shared camera momentum across the invisible cut. Leave safe drift margins. |
+| A. Causality | Click `Render` (`24f`, `0.96` press + `Rendering...`), pass occluder, reveal `"That's a wrap."` stamped ticket + check | Action before occlusion plus result after conveys instant processing. |
+| B. Slanted seam | `clip-path` diagonal `approx. 78 deg` (`top x=1075 -> bottom x=845`), halves enter `+/-1240px` via `10f` `ease-in(cubic)` (`18-28f`) + `36px` smear | `ease-in` delivers collision force. Vertical splits look like static slides. |
+| B. Impact trio | Launch at `f28`: `3f` `0.85->0` flash + `16px*e^(-t/1.7)` shake (`~5f`) + `VS` stamp (`12/260`, `1.9->1`) + `16f` ring + `7f` `12` lines | Start all impact cues on exact frame `f28` with shake strong enough to read visibly. |
+| B. Layout | Ink `"The old way"` vs vermilion `"With video-shotcraft"`, `340px` numbers (`14 days / 1 prompt`), `44px` labels, `32px` lists, `f54+` footer | Let giant paired metrics carry the contrast. Break seam lines clear of central copy. |
+| C. Light layers | `3` stretched (`1.35:1`, `-34 deg`) radial ellipses (`#c2311a`, `#ff5a1f`, `#ffb347`, `3000/2300/1700px`, `screen`) + gate spill top-right to bottom-left (`71f`) | Offset centers along the sweep trail to prevent concentric circles. Native gradients skip `90px` filter blurs. |
+| C. Light envelope | `t^2` `ease-in` ramp `28f` (`24-52`), cut at peak, `43f` `ease-out` fade, `40%` warm veil + `intensity^3` hot core + `2f` cut lift | Fast ramps with slow fades look like strobe glitches. Restrict hot cores near peak. |
+| C. Washout | At peak, boost page `brightness +85%`, drop `contrast -50%` and `saturate -25%`, dim outgoing title to `~25%` | Washout sells optical burn instead of a pasted orange overlay. |
 
-## 已知坑
-- demo 在程序绘制的画面上调校（A 暖沙 video-shotcraft 渲染页 / B 纸面对比海报 / C 暗场 video-shotcraft 取景器夜→黄昏，
-  品牌短句「Frame motion. / Craft the shot.」被光峰切成两半）——
-  参数是调校起点非实战定稿，首次实战须以真实素材回验
-- C 式是 Q4 光效判例解封后首个入库光效手法——严守 Q4 三约束：
-  单点使用（一支片一处，不群发）、正常速度回放自检好看才算过、
-  光效服务切点而非装饰；与 flash-cut 同片混用算两次光效藏切
-- A 式遮挡物必须真的全遮：demo 里实心核 2600px 才留出约 1 帧的全遮窗口
-  （中段速度 ~530px/帧）——改扫掠时长或宽度后先逐帧算/看切点帧有没有露出背景边缘，
-  露一条缝整个魔术就穿帮
-- B 式 VS 字块语义仅适配"对比/对阵"内容——没有两方对峙关系时
-  别当通用转场用；去掉 VS 只留对撞则退化为一款斜缝 wipe，语义要求同降
-- 转场不叠加（规矩同 shot-transitions）：一个接缝只用一式；
-  这三式与 shot-transitions 三式同层选型，同片同类接缝别既用 flash-cut 又用 C 式
-- 分镜表阶段就逐接缝标注（写进"关键动效"列），帧预算从相邻镜头划（R3）
+## Known Pitfalls
+- Demo tuned on custom visuals (A: warm sand render page, B: posters, C: night-to-dusk viewfinder splitting `"Frame motion. / Craft the shot."`). Verify on real assets before production.
+- Style C is the first lighting pattern approved under updated Rule Q4. Limit to 1 per film, inspect at real speed, and serve cuts strictly without ornament. Never pair Style C with `flash-cut` in one film.
+- Verify Style A full-screen cover frame by frame (`2600px` core gives only `approx. 1f` full cover at `530px/f`). Even `1px` gaps expose the cut.
+- Reserve `VS` stamps in Style B strictly for real opposition content. Remove the `VS` badge to revert to a neutral diagonal wipe when no rivalry exists.
+- Never stack multiple transition styles on one seam, and allocate hidden-cut frames inside storyboard budgets (Rule R3).
 
-## 参考实现
-demos/transition/transition-hidden-cut/
-（InvisibleCut.tsx / LightLeakBurn.tsx / VersusSlam.tsx）
+## Reference Implementation
+`demos/transition/transition-hidden-cut/InvisibleCut.tsx` / `LightLeakBurn.tsx` / `VersusSlam.tsx`

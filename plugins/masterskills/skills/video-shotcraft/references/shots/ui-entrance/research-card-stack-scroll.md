@@ -1,57 +1,42 @@
 ---
 name: research-card-stack-scroll
-一句话: 深色论文卡每 12 帧一张沿右下轴线飞入中心叠压，落位带 1 帧压缩，只有最上一张全清晰渲染标题+作者+摘要，下方卡按堆积深度递增模糊变暗只露标题条，背景横向 grid 同步下移做速度参照
-适用: "读了大量资料/处理了海量文档"的量级交代；研究类、检索类、批处理类产品的能力镜头
-时长: 约 4.8s（144f@30fps）
-能量: 中高（匀速高频，无爆发但持续压迫）
+summary: Dark research cards enter center stack every 12f with 1-frame squash. Only the top card stays sharp. Underlying cards step diagonally down-right, dim, and blur into a matched grid.
+use: Proof of high document volume ("read massive sources / processed many files") for research, search, or batch tools.
+duration: About 4.8s (144f@30fps)
+energy: Medium-High (constant rapid beat with steady pressure and zero bursts)
 ---
 
-## 意图
-要说的是"数量"，但一次给 13 张卡会读成一堵墙。改成流水线：卡一张一张进，每张都被
-读过（最上一张永远是全文渲染的那张），读完就沉进堆里变模糊。观众感受到的是持续不断
-的吞吐量，而不是一个静态的堆。背景 grid 同速下移是速度参照——没有它，堆积会读作
-"卡在原地缩小"。
+## Intent
+Showing 13 cards together resembles a static wall. Turning them into a stream conveys continuous throughput. One card enters, stays sharp as the active top card, then sinks into a blurring pile. A background grid scrolling at matching velocity provides a speed anchor. Otherwise sinking resembles shrinking in place.
 
-## 动效核心
-- 时间轴用真实帧号而非归一化 t：内部 `F=144`，每张卡的本地时间 `e = t*144 - i*12`，
-  一切编排（入场、堆积、深度）都以 `PER=12` 帧为节拍单位写死
-- 入场是 6 帧短促动作：`seg(clamp((e+6)/6), 0, 1, E.outCubic)`——注意起点是 `e=-6`，
-  即卡在自己的节拍到达前 6 帧就开始飞，`translateY(-40→0)` + `scale(0.94→1)`
-- 落位 squash：`e ∈ [0, 1.6)` 时 y 轴 scale 额外乘 0.97，只压 1.6 帧——短到读不出是
-  变形，只读作"砸实了"
-- 堆积漂移：落位后 `drift = e/12*30`，每个节拍向下 30px、向右 `XOFF=9`px，形成微微
-  向右下的轴线；轴线的存在让 13 张卡不是同心叠放而是有厚度的一叠
-- 深度衰减：`depth = min(1, drift/(30*3))`——三个节拍内衰减到底，`blur(depth*4)` +
-  `brightness(1-depth*0.25)`；再往下 `(drift-30*3.2)/(30*1.6)` 把 opacity 拉到 0 回收
-- 焦点唯一：`focus = floor(f/12)`，只有 `i === focus` 的卡显示 body（作者行 + 4 条摘要
-  骨架），其余卡的 body 直接 `opacity:0` 只留标题——"正在读的那一张"永远只有一张
-- 背景 grid：`translateY((f/12*30*S) % 24)`，位移量与卡的 drift 用同一个 `GAP=30`
-  推导，所以 grid 与卡堆严格同速；对 24px 取模让它无缝循环
+## Motion Core
+- Drive timing in raw frame numbers rather than normalized `t`. Set `F=144` and `e = t*144 - i*12`, locking entry, stack drift, and depth on `PER=12` frames per beat.
+- Entry spans `6` short frames (`seg(clamp((e+6)/6), 0, 1, E.outCubic)`). Launch early at `e=-6` (`6f` before beat) with `translateY(-40→0)` and `scale(0.94→1)`.
+- Landing squash: during `e ∈ [0, 1.6)`, multiply y scale by `0.97` for `1.6f`. Brief squash conveys physical impact without rubberiness.
+- Stack drift: after landing, offset `drift = e/12*30` downward `30px` and right `XOFF=9px` per beat. Angling the 13-card stack diagonally shows layered physical thickness.
+- Depth decay: `depth = min(1, drift/(30*3))` completes within 3 beats (`blur(depth*4)`, `brightness(1-depth*0.25)`). Then fade opacity to `0` across `(drift-30*3.2)/(30*1.6)` to recycle cards.
+- Exclusive focus: `focus = floor(f/12)`. Only card `i === focus` shows body lines (`opacity:1` for author and 4 abstract bars). Other cards set body `opacity:0` and show titles only so one card stays legible.
+- Background grid: `translateY((f/12*30*S) % 24)` uses `GAP=30` to lock grid speed to stack drift, wrapping smoothly at `24px`.
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
-|------|--------|----------|
-| 节拍 | PER=12 帧/张，13 张 | 12f 是"紧但看得清"的下限；<8f 标题来不及读，>20f 量级感垮掉变成逐张展示 |
-| 入场行程 | 6 帧（outCubic），提前量 -6 帧 | 行程只有节拍的一半 → 每张在下一张来之前已经落定；行程 ≥ PER 时会有两张同时在飞 |
-| 入场位移/缩放 | `translateY(-40→0)`、`scale 0.94→1` | 40px 相对 96px 卡高是小幅——卡是"落进去"不是"飞进来"；缩放差只有 0.06，再大就读作弹窗 |
-| 落位压缩 | 1.6 帧，y 轴 ×0.97 | 3% 是刚好能感知的量；>6% 或时长 >3f 会看出橡皮变形 |
-| 堆积轴线 | 每节拍 y+30px、x+9px | 9/30 的比值决定轴线斜度；x 归零会变成正下方同心叠压，厚度感消失 |
-| 深度衰减 | `depth = drift/90`，blur 0→4px、brightness 1→0.75 | 90px（3 个节拍）内衰减完 → 画面里始终只有约 3 张是"半清晰"的；衰减距离拉长会让下方糊卡堆太厚，画面变脏 |
-| 回收窗 | `drift > 96px` 起淡出，48px 内到 0 | 回收太早会看到卡在画面中央消失；太晚 13 张全在场，DOM 与 blur 开销都上去 |
-| 内容坐标系 | 逻辑 420×250，整体 `scale(min(W/420, H/250))` | 所有像素值写在逻辑坐标系里，改画布尺寸不用重排；卡 296×96、字号 9.5px 都是逻辑值 |
+## Parameters
+| Parameter | Typical Value | Behavior |
+|-----------|---------------|----------|
+| Beat period | `PER=12` frames/card, `13` cards | `12f` is the rapid-reading floor. Below `8f` hides titles. Above `20f` loses volume pressure. |
+| Entry span | `6f` (`outCubic`), `-6f` lead-in | Half of beat period so each card lands before the next starts. `≥ PER` overlaps two flying cards. |
+| Entry delta | `translateY(-40→0)`, `scale 0.94→1` | `40px` against `96px` card height feels like settling rather than distant travel. Wider scale resembles modal popups. |
+| Landing squash | `1.6f`, y scale `×0.97` | `3%` gives subtle weight. Above `6%` or `3f` stretches like rubber. |
+| Stack axis | `y+30px`, `x+9px` per beat | `9/30` ratio creates layered thickness. Zero `x` hides stack depth straight underneath. |
+| Depth decay | `depth = drift/90`, blur `0→4px`, brightness `1→0.75` | Decays across `3` beats (`90px`) so ~`3` cards stay half-legible. Longer decay crowds the frame with blurry cards. |
+| Recycle window | Opacity drops from `drift > 96px` over `48px` | Too early vanishes mid-screen. Too late leaves all `13` blurred nodes active. |
+| Logical canvas | `420×250` scaled via `scale(min(W/420, H/250))` | Fixed logical units (`296×96` card, `9.5px` type) adapt across sizes without layout shifts. |
 
-## 已知坑
-- 卡数与节拍是绑定的：`13 张 × 12 帧 = 156 帧 > F=144`，末两张在 t=1 时仍在入场途中，
-  末帧不是干净的静态。要做定格结尾，把卡数压到 `F/PER - 1` 以内（12 帧节拍下 ≤11 张）
-- `focus = floor(f/12)` 会超出卡数上界（f=144 时 focus=12，正好是最后一张）——加卡数
-  或改节拍后要确认 focus 不会长期指向不存在的索引，否则出现"没有任何一张是清晰的"
-- 全部时间常量都写死在 144 帧的假设上（`F=144`, `fr=f/F`）。改时长必须同时改 F，
-  否则节拍会随时长伸缩，12 帧的紧凑感丢失
-- 标题是 13 条真实感的论文标题占位、`preprint:24xx` 编号由索引生成，落地要换成项目
-  真实文档标题；`rand(i*5+k)` 生成的摘要骨架条宽度是确定性伪随机，不要换成 Math.random
-- 深色卡（`INK` 底 + `#2A2A2A` 描边）压在 `#FAFAFA` 浅底上是这套对比度的前提；卡色
-  改浅后 `brightness(0.75)` 的深度衰减几乎看不出来，需要改用 opacity 或灰度衰减
+## Known Pitfalls
+- Card count binds to beat period: `13 × 12 = 156f > F=144`. Thus the last two cards remain mid-entry at `t=1` without a static end frame. Cap cards at `F/PER - 1` (`≤11` at `12f` beat) if requiring a static end hold.
+- `focus = floor(f/12)` hits `12` at `f=144` (the last card). Check `focus` bounds whenever changing card counts or beats so the stack never lacks a sharp top card.
+- Time constants assume `F=144` (`fr=f/F`). Update `F` alongside total duration so beats never stretch past `12f`.
+- Demo uses 13 paper titles with `preprint:24xx` IDs and deterministic `rand(i*5+k)` bar widths. Replace with real titles and avoid `Math.random`.
+- Contrast relies on dark cards (`INK` fill, `#2A2A2A` stroke) over `#FAFAFA` paper. Light card fills hide `brightness(0.75)` depth stepping and need opacity or desaturation decay instead.
 
-## 参考实现
+## Reference Source
 demos/ui-entrance/research-card-stack-scroll/
-（ResearchCardStackScroll.tsx）
+(ResearchCardStackScroll.tsx)

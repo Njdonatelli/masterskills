@@ -1,46 +1,39 @@
 ---
 name: light-play-moves
-一句话: 光效两式——spotlight-sweep 聚光扫字、sheen 单点扫光
-适用: 把光当另一种笔触（扫/擦）：暗场标题揭示（A）、主角卡加冕（B）
-时长: A 170f ~5.7s / B 150f ~5s
-能量: A 中 / B 低
-标签: typography
+summary: Two controlled lighting shots: spotlight-sweep swings a cone light across a hidden title, and sheen-sweep passes one angled gleam over a dark hero card
+use: Dark-scene title reveal openings (A) and quiet hero card accents (B) using light as a brush stroke
+duration: A 170f (~5.7s) / B 150f (~5s)
+energy: A Medium / B Low
+tags: typography
 ---
 
-## 意图
-库内"光"一直只有 spotlight-hero-card 一个点射手法；这两式把光做成
-体系，两种笔触两种职责：A 是**扫**——暗场里几乎不可见的标题被锥形
-光摆动扫亮，光到哪哪亮，与 spotlight-hero-card 的区别是那个打卡片、
-这个扫文字；B 是**擦**——深墨主角卡上一道 45° 高光带缓扫一次，被
-圆角裁住，无声的加冕。
-全部深底或深主角——**白底上提亮不可见**（判例）是这整张卡的地基。
+## Intent
+This card defines two distinct light roles built strictly for dark surfaces, because highlight passes vanish on white pages.
+Style A (`spotlight-sweep`) swings a warm spotlight across near-invisible title text until an iris opens to lock it bright.
+Style B (`sheen-sweep`) tilts a dark titanium card slightly toward light while one `45°` gleam band sweeps across its corners.
 
-## 两式选型
-| 式 | 做法 | 适用 |
+## Two-Style Guide
+| Style | Method | Use |
 |----|------|------|
-| A spotlight-sweep | 双层同文本：暗版 0.07 常驻，亮版 radial mask 随光斑走，钟摆式追光摆两个半来回阻尼停在正中，iris 张开全亮定格（demo 标题「Craft the shot.」，收在 video-shotcraft 字标） | 暗场大标题揭示开场 |
-| B sheen-sweep | 深墨卡（demo：钛黑金属卡，蚀刻 video-shotcraft 单色标志与字标）转向光源的同时，115° 高光带扫一次，overflow hidden 圆角裁剪 | 主角卡静止段的一次加冕 |
+| A `spotlight-sweep` | Layer two copies of `"Craft the shot."` (`0.07` dim base + bright layer). Sweep a damped beam before opening full. | Dark-stage opening title reveal ending on `video-shotcraft` wordmark |
+| B `sheen-sweep` | Tilt a dark titanium card (etched `video-shotcraft` mark) toward light while one `115°` band sweeps inside `overflow: hidden` corners. | Single quiet highlight pass during a hero card hold |
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
+## Parameter Table
+| Parameter | Typical Value | Tuning Notes |
 |------|--------|----------|
-| A 反差 | 暗版 0.07 vs 全亮 1.0；demo 为暖白 #f8efe2 衬线字对酒红黑天鹅绒幕布（#1a0a0d→#070203），幕布本身也只在光斑里被照亮 | 反差是本式全部；暗版 >0.15 就没有"点亮"了 |
-| A 光斑 | ellipse 360px（硬芯+长软边），钟摆：x = 960+600·sin θ·env，θ 从 −π/2（最左）起、周期 50f、走 2.25 个周期至 f121；y 走下凹弧（中心最低 44px）；env 第一来回后 smooth 收到 0，x 与速度在 f121 同时归零（纯 sin 会在中心最快时急刹）；开灯 4–10f 钨丝预热闪两下 | f121–141 iris 张开 360→1080px 全亮（out-cubic）、光锥线性收成柔和顶光（扩散/消散解耦判例） |
-| B 高光带 | 宽 2×卡宽，115° 渐变：宽柔光 0.14 + 窄亮芯 0.5（暖白，screen），58–90f swift 扫一次；同段卡 rotateY 21°→14°（转向光源 = 扫光的物理动机）；光带下拉丝纹与蚀刻字的亮版副本被同一遮罩揭开 | 0.5 芯在钛黑上足够响又不糊；双向 clamp + 条件挂载保证只扫一次 |
-| 摘罩 | 扫光（B）条件挂载，扫完即卸载；A 光锥收成常驻柔和顶光 | opacity 0 残留层照样每帧合成——不用的光效层直接卸载 |
-| 收尾 | A ~30f / B ~55f hold；hold 段只留极缓运动（A 浮尘与顶光呼吸、B 卡 rotateY 再转 1.5°） | 不加手持抖动（Q3） |
+| A Contrast | `0.07` dim vs `1.0` lit `#f8efe2` serif on `#1a0a0d→#070203` velvet | Dim opacity above `0.15` ruins the dark-to-lit contrast. |
+| A Beam motion | `360px` ellipse (`x = 960+600·sin θ·env`, `2.25` cycles to `f121`, `44px` dip, `4–10f` flicker), `f121–141` iris `360→1080px` | Ease `env` to zero at `f121` so speed stops smoothly at center instead of snapping out of peak velocity. |
+| B Sheen band | Width `2×` card, `115°` gradient (`0.14` soft + `0.5` `screen` core) `58–90f swift`, `rotateY 21°→14°` | Clamp both ends and unmount after `f90` so the sheen passes strictly once. |
+| Unmount rule | Unmount Style B sheen after pass, settle Style A cone into top lamp | `opacity: 0` layers still consume render time. Unmount finished light layers. |
+| End hold | `~30f` (A) / `~55f` (B) with subtle dust/lamp breath or `1.5°` slow `rotateY` | Never add synthetic camera jitter during holds (Q3). |
 
-## 已知坑
-- demo 在灰阶/占位素材上调校通过——参数是调校起点非实战定稿，
-  首次实战须以真实素材回验
-- **全片光效合计 ≤2 次**——光是最快掉价的手法，每个卡都闪一下
-  等于廉价模板
-- B 式是高标准重试通过：旧否决（2026-07-13 判例）针对当时实现不好看，
-  非路径不可行；四约束 = 单点+主角+圆角裁剪+只扫一次，违反任何
-  一条回到否决区
-- 深底是地基：两式全部依赖深底/深主角，白底上做光效直接跳过本卡
-- A 与 spotlight-hero-card 同片二选一，都是"聚光"语汇
+## Known Pitfalls
+- Parameters come from grayscale placeholder tuning and are not final. Verify them with real assets on first live use.
+- **Cap total light sweeps at 2 or fewer per film.** Flashing every card turns the edit into a generic template.
+- Keep all four Style B rules active: single spot, hero subject only, rounded corner clip, and single pass. Breaking any rule fails review.
+- Skip this card completely on white or bright backgrounds, which erase light sweeps.
+- Pick either Style A or `spotlight-hero-card` per film instead of repeating spotlight motifs.
 
-## 参考实现
+## Reference Code
 demos/effects/light-play-moves/
-（SheenSweepRetry.tsx / SpotlightSweepReveal.tsx）
+(SheenSweepRetry.tsx / SpotlightSweepReveal.tsx)

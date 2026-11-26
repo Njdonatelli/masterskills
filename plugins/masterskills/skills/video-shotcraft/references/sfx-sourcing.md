@@ -6,13 +6,13 @@ This module covers search, download, and attribution logging. Frame anchoring, m
 
 ## 1. Translate Visuals into Audio Requirements
 
-Record each cue's target shot and action, sound source or material, target duration, attack and tail shape, timbre, and license requirement.
+Record each cue's target shot, action, sound source, target duration, attack, tail, timbre, and license requirement.
 For example, a sliding paper card needs: `paper slide`, `0.2–0.8s`, dry, single hit, no long tail, `CC0`.
 Prioritize matching the physical sound source before comparing duration, recording notes, and popularity. Avoid searching abstract moods or bare `click` keywords alone.
 
 - For single clicks or slides, skip long recordings containing multiple actions unless you can cleanly trim the exact hit.
 - Use download counts and rating counts as secondary sorting signals only. A `4.4` score with many ratings beats a `4.9` score from `6` ratings. Quote actual metrics when recommending files, mark missing values unknown, and never invent stats.
-- Check uploader descriptions for clues about the sound source, equipment, and processing. Prefer clear, accurate physical sources. Expensive microphones do not guarantee quality, and mouth or built-in mic recordings are judged by project fit rather than auto-rejected.
+- Check uploader descriptions for source, equipment, and processing details. Prefer clear, accurate physical sources. Expensive microphones do not guarantee quality. Judge mouth or built-in mic clips by project fit rather than auto-rejecting them.
 - Separate real UI object Foley from synthetic alert tones in accordance with `aesthetic-rules.md` `S1` and `S4`.
 
 ## 2. Search
@@ -39,16 +39,16 @@ Replace IDs with candidates returned by search. The `get` subcommand also accept
 python3 assets/scripts/sfx-source.py get fs:12345 fs:67890 --out-dir /path/to/video/public/audio/sfx
 ```
 
-Pass `--license by` to `get` when allowing `CC BY` assets. Before downloading, the script fetches each asset page again, verifies the exact license URL and version, and runs bounded concurrent downloads. It never edits network proxies or swaps audio sources automatically.
+Pass `--license by` to `get` when allowing `CC BY` assets. Before downloading, the script fetches each asset page again and verifies the exact license URL and version. It then runs bounded concurrent downloads. It never edits network proxies or swaps audio sources automatically.
 
 Outputs created in `--out-dir`:
 
 - `fs-<id>.mp3`: Freesound's high-quality **lossy MP3 preview**, not the uploader's original WAV.
-- `audio-manifest.json`: Source URL, author, asset page, license URL and version, preview flag, download timestamp, SHA-256 hash, modification log, and measured audio analysis.
+- `audio-manifest.json`: Source URL, author, asset page, license URL, license version, preview flag, download time, SHA-256 hash, edit log, and measured analysis.
 - `FREESOUND-CREDITS.md`: Deliverable attribution and source checklist. Place `CC BY` credits in publication descriptions or video credits rather than leaving them solely in project files. Document edits such as trimming, speed changes, or normalization under `changes`.
 
-Repeated downloads check file hashes and refuse to overwrite modified or untracked files with matching names. Run at most one `get` process per output directory at a time. When partial downloads fail, successful items stay in the manifest, the command exits non-zero, and you retry only failed IDs based on item results.
-Adjust queries when no candidates match. If the site times out, rate-limits requests, or changes markup, stop automatic calls to that source and report the exact failure.
+Repeated downloads check file hashes and refuse to overwrite modified or untracked files with matching names. Run at most one `get` process per output directory at a time. On partial failures, successful items remain in the manifest and the command exits non-zero. Retry only failed IDs using item results.
+Adjust queries when no candidates match. If the site times out, applies rate limits, or changes markup, stop calling that source automatically. Report the exact error.
 You can provide asset page URLs for manual download and record matching metadata fields afterward. Never treat an HTML error page as an audio file.
 
 When lossless source quality is explicitly required, download the original file through Freesound's authenticated flow on the asset page.
@@ -56,7 +56,7 @@ Never convert a preview MP3 to WAV and label it as original lossless audio. Reco
 
 ## 4. Analyze, Audition, and Wire
 
-`get` decodes files automatically with `ffprobe` and `ffmpeg`, recording format, sample rate, channels, duration, sample peak, overall RMS, 10ms RMS energy peak, and `-40dB` relative active regions. These numbers are not LUFS, true peak, or exact action start times.
+`get` decodes files automatically with `ffprobe` and `ffmpeg`. It logs format, sample rate, channels, duration, peaks, overall RMS, 10ms RMS peak, and `-40dB` active regions. These numbers are not LUFS, true peak, or exact action start times.
 For multi-action recordings, identify the correct hit peak manually instead of applying the file-wide maximum peak to every cue.
 
 Analyze processed files separately:
@@ -66,16 +66,16 @@ python3 assets/scripts/sfx-source.py analyze /path/to/video/public/audio/sfx/fs-
 ```
 
 Update the manifest filename, SHA-256 hash, `analysis`, and `changes` after editing a file. Record original and processed peak timestamps separately. Audition candidates in a browser or inside the timeline segment to inspect timbre, noise floor, tail decay, and BGM blend.
-When tools provide metadata and measurements only, mark the selection as "not auditioned" and never present download counts, waveforms, or `ffmpeg` stats as listening feedback.
+When tools return metadata and measurements only, mark the choice as "not auditioned". Never present download counts, waveforms, or `ffmpeg` stats as listening feedback.
 In autonomous creation, select candidates from evidence and proceed. When the user asks to audition options, provide asset pages or local audio previews.
 
-Next, register local files in the central SFX table, derive `from` from `SHOTS` or `beatF`, and compensate asset peak lag and output lag per `sound-design.md` §4.6. Store downloaded files inside the project instead of referencing remote URLs.
+Next, register local files in the central SFX table and derive `from` from `SHOTS` or `beatF`. Compensate asset peak lag and output lag per `sound-design.md` §4.6. Store downloaded files inside the project instead of referencing remote URLs.
 The workbench displays project audio files. After adding downloads, re-run `node workbench/scripts/open.mjs <project-dir>` to refresh the index.
 
 ## 5. Template and Delivery
 
 Historical files in `template/public/audio/` remain solely for running and validating the reference template as-is. Never use them as an asset pool for new projects.
-When adapting the template to a new product, preserve the SFX action roles and frame-anchor structure, source replacement sounds from Freesound, and re-measure alignment peaks.
+When adapting the template to a new product, preserve the SFX action roles and frame-anchor structure. Source replacement sounds from Freesound and re-measure alignment peaks.
 If the user explicitly requests keeping the original template sounds, honor that request and verify licensing from template attribution logs.
 Full history prior to removing the shared SFX folder lives in Git history. BGM licensing remains in `assets/audio/ATTRIBUTION.md`.
 

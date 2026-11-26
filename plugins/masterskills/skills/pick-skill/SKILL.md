@@ -1,6 +1,6 @@
 ---
 name: pick-skill
-description: Use when unsure which installed skill fits a task, when several skills look alike, when a skill shows in the session list by name only with no description, or when the user asks which skill to use, says "pick a skill" or "/pick-skill".
+description: "Pick the best installed skill when multiple overlap, descriptions are missing, or the user asks which skill to use (\"/pick-skill\")."
 ---
 
 # Pick Skill

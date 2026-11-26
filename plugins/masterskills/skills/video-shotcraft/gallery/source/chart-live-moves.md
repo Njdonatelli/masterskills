@@ -1,52 +1,44 @@
 ---
 name: chart-live-moves
-一句话: 活体图表三式——oscilloscope-stream 示波流线（曲线右端实时写入+突发尖峰）、unit-dot-swarm-regroup 点阵重组（点群三幕迁徙聚成数字）、axis-rescale-shock 轴爆表重标（新值冲出画框逼 y 轴重标）
-适用: 数据叙事段落；分别讲"实时性"、"每个数字是一个人"、"增长装不下"
-时长: 各 165–192f（5.5–6.4s）
-能量: 中高（数据即剧情）
+summary: Three live data shots: oscilloscope-stream draws spikes, unit-dot-swarm-regroup gathers 320 dots into digits, and axis-rescale-shock breaks the Y ceiling
+use: Data segments showing live telemetry, unit-level dot counts, or growth past chart limits
+duration: 165–192f each (5.5–6.4s)
+energy: Medium-high (data drives the plot)
 ---
 
-## 意图
-图表不是插图是剧情。三式共同前提（实测判例）：**必须真图表语境**
-——真轴标/真数据/真文案，灰阶占位条测不出数据叙事的表达力。
-A 示波流线：曲线写入点钉在右端上下起伏，旧数据左流出画，中途一次
-突发尖峰（振幅 2.2×、读数跳大变强调色）——"实时"不用说出口，还有事件；
-B 点阵重组：320 个点（每点≈40 renders）散布→聚三簇（浮 Promo/Launch film/
-Explainer 真标签）→列队成柱（真轴标）→聚成点阵大数字 "12,847"——
-同一批点，观众能跟着某一颗看它归队；
-C 轴爆表：折线正常爬升，新值顶破图表天花板规线冲出 226px（强调色粗线
-插进标题区、撞进右上 KPI 数字），停半拍，y 轴"哗"地重标（旧刻度飞出/新刻度滑入/网格
-加密/旧线压扁成地平线），新值落回+弹真值标签——用"坐标轴装不下"演增长。
+## Intent
+Charts act as actors rather than static figures.
+All three styles share one **core rule**: **use real chart labels, axes, and units**, because gray stubs hide meaning.
+Style A (`oscilloscope-stream`) draws a live curve at the right edge while old trace scrolls left and triggers one `2.2×` spike.
+Style B (`unit-dot-swarm-regroup`) marshals `320` dots (`~40 renders` each) from scatter into three clusters, bars, and dot digits `"12,847"`.
+Style C (`axis-rescale-shock`) drives a climbing line `226px` past the ceiling into KPI text, then rescales the Y axis flat.
 
-## 三式选型
-| 式 | 核心动作 | 适用 |
+## Three-Style Guide
+| Style | Core Action | Use |
 |----|----------|------|
-| A oscilloscope-stream | 采样窗平移 8px/f + 高斯脉冲尖峰（带前兆/余震）+ 刹停真静止 + 刹停后缓推向尖峰 | 监控/实时类产品："活着"的系统 |
-| B unit-dot-swarm-regroup | 三幕 spring 错峰迁徙（stiffness 150、damping 13、错峰 8f），簇用向日葵螺旋紧排，终幕点阵拼数字 | 用户量/构成叙事："每个点是一个人" |
-| C axis-rescale-shock | 冲出天花板 226px（规线裂口 + 碎屑）+ 重标三联动（刻度换/网格密/旧线压扁）+ 震 10px | 增长曲线高光："off the charts" 字面化 |
+| A `oscilloscope-stream` | Scroll sample window at `8px/f`, fire a Gaussian spike, brake to zero, then slowly zoom toward the spike. | Telemetry tools showing a live system |
+| B `unit-dot-swarm-regroup` | Move `320` dots across three spring acts (`stiffness 150`, `damping 13`, `8f` stagger) through spiral clusters into digits. | User counts where each dot represents people or units |
+| C `axis-rescale-shock` | Burst `226px` past the top rule with sparks, rescale ticks and grid, flatten old curves, and add `10px` shake. | Peak growth showing literal off-the-charts scale |
 
-## 参数表
-| 参数 | 典型值 | 调节手感 |
+## Parameter Table
+| Parameter | Typical Value | Tuning Notes |
 |------|--------|----------|
-| 真语境 | 真标题/真轴标/真单位/真读数 | **入库前提**：灰阶版三条全数被裁，换真语境后全过 |
-| 主角色 | 强调色标事件/主角（demo：A 珊瑚红尖峰、B 钴蓝 Launch film 簇、C 赤陶爆表段） | 全灰读不出"哪里是重点" |
-| A 流速 | 8px/f | 5.5 已可感，8 更明确；波形纯函数禁随机 |
-| B 点数/点径 | 320 / 直径 20px（迁徙中按速度拉成胶囊，封顶 +20px） | 点太少拼不出数字，太小看不见个体；拉伸过长会糊成一片 |
-| C 冲出幅度 | 天花板规线外 226px | 80px 版不够"爆"；真的插进标题区才是事故感 |
-| 收尾 | 三式都要 ≥36f 真静止 | 数据图表尾漂读作还没播完 |
+| Real context | Real title, axis labels, units, and readouts | **Required rule**: gray stubs failed review across all three styles. |
+| Hero color | Highlight only the main event (coral spike, cobalt cluster, terracotta burst) | All-gray charts hide the focal event. |
+| A Scroll speed | `8px/f` | `5.5px/f` works, while `8px/f` reads clearer. Keep waveform math pure with zero random noise. |
+| B Dot count / size | `320` dots, `20px` size (capsule stretch up to `+20px`) | Fewer dots break digit shapes. Excess stretch smears the swarm. |
+| C Burst height | `226px` above the ceiling rule | `80px` feels tame. Crossing into header text sells shock. |
+| End hold | `>=36f` complete stop on all three styles | Trailing chart drift looks unfinished. |
 
-## 已知坑
-- demo 以 video-shotcraft 的示意渲染数据调校（A 深蓝示波屏·渲染农场 fps、B 瓷白信息图·按片型分的渲染量、
-  C 沙色瑞士海报·月度渲染量），数值是示意——参数是调校起点非实战定稿，首次实战须以真实素材回验
-- 三式的读数 / 刻度 / 标签都按成片字号做（≥32px，主读数 120–176px）；图表撑满画面而不是缩在卡片里
-- 三式是三种独立手法不是套餐——同片用两式以上时各 ≤1 次且错开段落
-- A 的尖峰事件、C 的重标只能发生一次；重复即廉价
-- B 终幕数字字形要预先手算（点数=位点数用满才整齐；参考实现用单线骨架等弧长采样、法向双排，恰好 320 颗无重叠）
-- 与 dataviz-landscape-open（抽象数据地景开场）分工：那是开场氛围，
-  这三式是段落内的具体数据论证
-- 声音：A 尖峰一声警示 tick；B 每幕迁徙一声 whoosh；C 冲出框
-  一声 riser、重标一声"哗啦"
+## Known Pitfalls
+- Demo numbers show sample `video-shotcraft` metrics (`fps`, render counts). Verify parameters against real project data.
+- Size labels (`>=32px`) and hero digits (`120–176px`) for full-frame viewing instead of shrinking charts inside cards.
+- Treat the three styles as separate techniques. Limit each style to once per film in spaced segments.
+- Fire Style A's spike and Style C's rescale once per shot. Repeating the twist weakens it.
+- Precompute Style B's final dot positions carefully. Sample font skeletons along equal arc lengths in dual rows to fit `320` dots cleanly.
+- Use `dataviz-landscape-open` for opening mood, and use these three styles to prove concrete claims mid-story.
+- Sound: play an alert tick at A's spike and one whoosh per B move. Add a riser into a mechanical snap for C's rescale.
 
-## 参考实现
+## Reference Code
 demos/data/chart-live-moves/
-（AxisRescaleShockV2.tsx / OscilloscopeStreamV2.tsx / UnitDotSwarmRegroupV2.tsx）
+(AxisRescaleShockV2.tsx / OscilloscopeStreamV2.tsx / UnitDotSwarmRegroupV2.tsx)

@@ -2,42 +2,42 @@
 
 We studied motion techniques in this batch from public product promo videos and open-source project homepages.
 We wrote all code from scratch (re-implemented from scratch).
-This repository contains no original video clips, screenshots, art assets, or brand elements.
+This repository holds zero original video clips, screenshots, art assets, or brand marks.
 Copy, colors, and UI content in the code use neutral placeholder templates.
 The original authors did not join this project.
 Source entries credit the original authors and record research origin only.
 
 ## Legal Boundaries (Important)
 
-- Abstract motion techniques (timing structure, easing logic, and sequence layout) belong to methods and ideas. Specific expressions (original frames, artwork, copy, brand elements, and recognizable audiovisual output) fall under copyright and trademark law. This project studies only the techniques. We rewrite everything from scratch, remove branding, and use placeholder assets to avoid copying protected expressions.
-- Public release of a source work does not grant a license to copy or create derivatives. This table records research origin, not a license grant. For sources without explicit licenses, we rely on technique study and independent code with zero original assets.
-- If a rights holder believes any card copies a specific expression, open an issue. We will modify or remove the card and its credit entry.
+- Abstract motion methods (timing structure, easing logic, and sequence layout) belong to ideas and craft. Specific works (original frames, artwork, copy, brand marks, and recognizable video output) fall under copyright and trademark law. This project studies only the methods. We rewrite all code from scratch, strip brands, and use neutral placeholders to avoid copying protected works.
+- Public release of a source video does not grant a license to copy or adapt it. This table records research origin, not a license grant. For unlicensed sources, we rely on technique study and original code with zero source assets.
+- If a rights holder believes any card copies a protected work, open an issue. We will edit or delete the card and its credit entry.
 
 ## Source List
 
-Note: The table below records sources by research batch.
-Each batch corresponds to one reference clip or site and covers several cards.
-Card files carry no source labels.
-See the Card-to-Source Map below for card mappings.
+Note: The table below lists sources by research batch.
+Each batch links to one reference clip or site and covers several cards.
+Individual card files carry no source labels.
+See the Card-to-Source Map below for exact card mappings.
 
 | Research Batch | Source | Type | Status |
 |---|---|---|---|
-| anime.js | https://animejs.com/ official demos (GitHub: juliangarnier/anime) | Open-source homepage (MIT project, visual art belongs to the author) | Technique reference, rewritten from scratch, no source code or art used |
-| remotion-bits.dev | https://remotion-bits.dev/ | Open-source example gallery | Technique reference, rewritten from scratch, no source code used |
-| x.com/amirdzm | Two public motion clips on X (about 13s, "Storyboard → Result") | Personal work (public, no copy license) | Technique reference, rewritten from scratch, no original assets |
-| x.com/1amanly | Public motion clip on X | Personal work (public, no copy license) | Technique reference, rewritten from scratch, no original assets |
-| x.com/Jerrythe2d | Public motion clip on X (about 84s) | Personal work (public, no copy license) | Technique reference, rewritten from scratch, no original assets |
-| x.com/bohdanmotion | Public motion clip on X (about 26s) | Personal work (public, no copy license) | Technique reference, rewritten from scratch, no original assets |
-| x.com/thiswillblossom | Public SaaS concept ad on X (about 2.1s, 2x2 grid) | Personal work (public, no copy license) | Technique reference, rewritten from scratch, no original assets |
-| x.com/tvnxty | Firecrawl brand and product promo (about 66s, public) | Commercial promo (public, no copy license) | Technique reference, rewritten from scratch, no original assets |
-| x.com/aizal_mp4 (selected cards) | Willow Voice product promo (by motion designer aizal, about 41s) | Commercial promo (public, no copy license) | Technique reference, rewritten from scratch, no original assets |
-| Douyin Guanjishe (dy09) | Honor AI concept edit posted by Douyin account Guanjishe (about 22.6s) | Reposted edit of brand concept content (Honor brand elements) | Technique reference, rewritten from scratch, neutral words replace brand marks |
-| Douyin Jiangjinglian (dy08, selected cards) | Public vertical clip posted by Douyin account Jiangjinglian (about 19.4s) | Personal work (public, no copy license) | Technique reference, rewritten from scratch, no original assets |
+| anime.js | https://animejs.com/ official demos (GitHub: juliangarnier/anime) | Open-source homepage (MIT project, visual art belongs to the author) | Technique study, coded from scratch, no source code or art used |
+| remotion-bits.dev | https://remotion-bits.dev/ | Open-source example gallery | Technique study, coded from scratch, no source code used |
+| x.com/amirdzm | Two public motion clips on X (about 13s, "Storyboard → Result") | Personal work (public, no copy license) | Technique study, coded from scratch, no source assets |
+| x.com/1amanly | Public motion clip on X | Personal work (public, no copy license) | Technique study, coded from scratch, no source assets |
+| x.com/Jerrythe2d | Public motion clip on X (about 84s) | Personal work (public, no copy license) | Technique study, coded from scratch, no source assets |
+| x.com/bohdanmotion | Public motion clip on X (about 26s) | Personal work (public, no copy license) | Technique study, coded from scratch, no source assets |
+| x.com/thiswillblossom | Public SaaS concept ad on X (about 2.1s, 2x2 grid) | Personal work (public, no copy license) | Technique study, coded from scratch, no source assets |
+| x.com/tvnxty | Firecrawl brand and product promo (about 66s, public) | Commercial promo (public, no copy license) | Technique study, coded from scratch, no source assets |
+| x.com/aizal_mp4 (selected cards) | Willow Voice product promo (by motion designer aizal, about 41s) | Commercial promo (public, no copy license) | Technique study, coded from scratch, no source assets |
+| Douyin Guanjishe (dy09) | Honor AI concept edit posted by Douyin account Guanjishe (about 22.6s) | Reposted edit of brand concept work (Honor brand marks) | Technique study, coded from scratch, neutral text replaces brand marks |
+| Douyin Jiangjinglian (dy08, selected cards) | Public vertical clip posted by Douyin account Jiangjinglian (about 19.4s) | Personal work (public, no copy license) | Technique study, coded from scratch, no source assets |
 | reference/brand-scan | Custom build from user reference images | Internal request | Original code |
 
-> Known precision limit: We recorded X and Douyin sources by account URL only.
-> We did not store exact post URLs (local source clips stayed out of the repo).
-> The table includes clip lengths and content notes so you can locate each clip on the source account.
+> Known source limit: We logged X and Douyin sources by account URL only.
+> We did not store post URLs (local source clips stayed out of the repo).
+> The table lists clip lengths and notes so you can search each source account.
 
 ## Card-to-Source Map
 
