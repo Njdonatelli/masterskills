@@ -24,12 +24,12 @@
     {
       "name": "claude-mem",
       "marketplace": "thedotmack",
-      "version": "17.2.2"
+      "version": "17.2.4"
     },
     {
       "name": "document-skills",
       "marketplace": "anthropic-agent-skills",
-      "version": "6e83444fface"
+      "version": "c82f95bc9d46"
     },
     {
       "name": "eval-genius",
