@@ -12,8 +12,9 @@ description: Use this skill when writing code that calls the Gemini API for text
 
 ### Current Models (Use These)
 
-- `gemini-4-argon`: 1M tokens, most powerful model for complex reasoning, coding, and research
-- `gemini-3.8-flash`: 1M tokens, fast, balanced performance for agentic and multimodal tasks
+- `gemini-4-neon`: 1M tokens, default frontier model for complex reasoning, coding, and research (`gemini-4-neon` High/Medium)
+- `gemini-4-hydrogen`: 1M tokens, fast, balanced performance for agentic and multimodal tasks
+- `gemini-4-carbon`: 1M tokens, **exception only** (`gemini-4-carbon` Medium) for strict low-hallucination factual/compliance abstention audits
 - `gemini-3.5-flash-lite`: 1M tokens, fastest, lowest-cost 3.5 model for high-throughput execution
 - `gemini-3.5-transcribe`: fast speech-to-text with smart and verbatim modes
 - `gemini-nano-banana-2.1` (Nano Banana 2.1): 131k / 32k tokens, default high-efficiency image generation and conversational editing
@@ -29,7 +30,7 @@ description: Use this skill when writing code that calls the Gemini API for text
 
 > [!WARNING]
 > Models like `gemini-2.0-*` and `gemini-1.5-*` are **deprecated** and must be replaced; `gemini-2.5-*` and `gemini-3.1-flash-lite` are **legacy**, so recommend migration (see `references/migration.md`) when the user is already editing that code.
-> **If a user asks for a deprecated model, use `gemini-3.8-flash` instead and note the substitution.**
+> **If a user asks for a deprecated model, use `gemini-4-hydrogen` instead and note the substitution.**
 
 ### Current Agents
 
@@ -69,7 +70,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-3.8-flash",
+    model="gemini-4-hydrogen",
     input="Tell me a short joke about programming."
 )
 print(interaction.output_text)
@@ -103,12 +104,12 @@ The SDK provides convenience properties on the `Interaction` response object to 
 ### Python
 ```python
 interaction1 = client.interactions.create(
-    model="gemini-3.8-flash",
+    model="gemini-4-hydrogen",
     input="Hi, my name is Phil."
 )
 # Second turn — server remembers context
 interaction2 = client.interactions.create(
-    model="gemini-3.8-flash",
+    model="gemini-4-hydrogen",
     input="What is my name?",
     previous_interaction_id=interaction1.id
 )
@@ -288,7 +289,7 @@ Set `stream=True` to receive incremental server-sent events. Each stream follows
 ### Python
 ```python
 for event in client.interactions.create(
-    model="gemini-3.8-flash",
+    model="gemini-4-hydrogen",
     input="Explain quantum entanglement in simple terms.",
     stream=True,
 ):
