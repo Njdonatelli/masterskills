@@ -1,7 +1,6 @@
 ---
 name: zero-hallucination-coder
-description: >-
-  Plan, map, execute, and verify code in a strict loop so no APIs or imports are invented. Use for high-stakes or multi-file work, or when you say "avoid hallucinated code". Not for trivial edits.
+description: "Runs a disciplined Discuss -> Map -> Decompose -> Execute -> Verify loop that grounds code in verified structure — no invented APIs, no assumed imports, no placeholder code — with a lazy-senior-dev YAGNI ladder that deletes unnecessary code before it is written. Use when a coding task is high-stakes, complex, or spans existing code (auth, databases, migrations, multi-file features), or when the user explicitly asks to plan carefully before coding, avoid hallucinated code, or work rigorously. Not for trivial edits, typos, or throwaway one-off scripts — those do not need the full loop."
 ---
 
 # Zero-Hallucination Coder
@@ -267,5 +266,6 @@ Surface these without being asked when noticed in context:
 
 ## Cross-References
 
-- **`pw`** — writing or debugging Playwright tests specifically; this skill is the zero-hallucination wrapper around that work.
+- **`senior-architect`** — pure architecture decisions with no immediate implementation. NOT for tasks where code is written in the same session.
+- **`playwright-pro`** — writing or debugging Playwright tests specifically; this skill is the zero-hallucination wrapper around that work.
 - **`self-improving-agent`** — when the goal is Claude improving its own memory and past outputs, not building new features.

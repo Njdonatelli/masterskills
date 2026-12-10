@@ -1,14 +1,13 @@
 ---
 name: "sql-database-assistant"
-description: >-
-  Write and optimize SQL queries, generate migrations, and explore schemas, including ORM work. Use when you ask to write SQL, speed up a database, or generate a migration.
+description: "Use when the user asks to write SQL queries, optimize database performance, generate migrations, explore database schemas, or work with ORMs like Prisma, Drizzle, TypeORM, or SQLAlchemy."
 ---
 
 # SQL Database Assistant - POWERFUL Tier Skill
 
 ## Overview
 
-The operational companion to database design. While **database-designer** focuses on schema architecture and ERD modeling, this skill covers the day-to-day: writing queries, optimizing performance, generating migrations, and bridging the gap between application code and database engines.
+The operational companion to database design. While **database-designer** focuses on schema architecture and **database-schema-designer** handles ERD modeling, this skill covers the day-to-day: writing queries, optimizing performance, generating migrations, and bridging the gap between application code and database engines.
 
 ### Core Capabilities
 
@@ -452,3 +451,7 @@ sqlite3 dbname ".backup backup.db"
 | Skill | Relationship |
 |-------|-------------|
 | **database-designer** | Schema architecture, normalization analysis, ERD generation |
+| **database-schema-designer** | Visual ERD modeling, relationship mapping |
+| **migration-architect** | Complex multi-step migration orchestration |
+| **api-design-reviewer** | Ensuring API endpoints align with query patterns |
+| **observability-platform** | Query performance monitoring, slow query alerts |

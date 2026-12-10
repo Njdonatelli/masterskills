@@ -1,19 +1,18 @@
 ---
 name: grill-me
-description: >-
-  Interview the user hard about a plan or design until you share one understanding, branch by branch. Use when asked to stress-test a plan, get grilled on a design, or when they say "grill me".
+description: Interview the user relentlessly about a plan or design until reaching shared understanding, resolving each branch of the decision tree. Use when user wants to stress-test a plan, get grilled on their design, or mentions "grill me".
 license: MIT
 metadata:
   derived_from: "https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me"
   original_author: "Matt Pocock (@mattpocock)"
   original_license: MIT
-  voice: "Matt Pocock  relentless, one-at-a-time, explores-codebase-first"
+  voice: "Matt Pocock — relentless, one-at-a-time, explores-codebase-first"
   version: 1.0.0
 ---
 
 # Grill Me
 
-> Derived from [Matt Pocock's grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) (MIT). Matt's interview discipline preserved verbatim. Additions: extraction + question + session tools + references (see [references/companion_tooling.md](references/companion_tooling.md)).
+> Derived from [Matt Pocock's grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) (MIT). Matt's interview discipline preserved verbatim. Additions: extraction + question + session tools + references + cs-* wrapper (see [references/companion_tooling.md](references/companion_tooling.md)).
 
 Interview me relentlessly about every aspect of this plan until we reach a shared understanding. Walk down each branch of the design tree, resolving dependencies between decisions one-by-one. For each question, provide your recommended answer.
 
@@ -51,7 +50,7 @@ Recommended answer: [your call + 1-sentence rationale]
 
 ## Tooling
 
-See [references/companion_tooling.md](references/companion_tooling.md). Tools: extractor + generator + tracker.
+See [references/companion_tooling.md](references/companion_tooling.md). Tools: extractor + generator + tracker. Agent: `cs-grill-master`. Command: `/cs:grill-me`.
 
 ---
 

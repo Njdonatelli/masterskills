@@ -1,7 +1,6 @@
 ---
 name: "content-strategy"
-description: >-
-  Plan content strategy, topics, and clusters. Use when you ask 'what should I write about' or for content ideas or blog strategy. For writing, use copywriting. For SEO audits, use seo-audit.
+description: "When the user wants to plan a content strategy, decide what content to create, or figure out what topics to cover. Also use when the user mentions \"content strategy,\" \"what should I write about,\" \"content ideas,\" \"blog strategy,\" \"topic clusters,\" or \"content planning.\" For writing individual pieces, see copywriting. For SEO-specific audits, see seo-audit."
 license: MIT
 metadata:
   version: 1.0.0
@@ -141,6 +140,7 @@ Output format defaults: tables for prioritization, bullet lists for options, pro
 - **copywriting**: USE when a topic is approved and it's time to write the actual piece. NOT for deciding what to write about.
 - **copy-editing**: USE to polish content drafts after writing. NOT for planning or strategy decisions.
 - **social-content**: USE when distributing approved content to social platforms. NOT for organic search strategy.
+- **marketing-ideas**: USE when brainstorming growth channels beyond content. NOT for deep keyword or topic planning.
 - **seo-audit**: USE when auditing existing content for technical and on-page issues. NOT for creating new strategy from scratch.
 - **content-production**: USE when scaling content volume with a repeatable production workflow. NOT for initial strategy definition.
 - **content-humanizer**: USE when AI-generated content needs to sound more authentic. NOT for topic selection.

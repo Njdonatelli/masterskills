@@ -1,7 +1,6 @@
 ---
 name: "deep-research"
-description: >-
-  Run multi-source research with parallel sub-agents, 3-source checks, a skeptic pass and saved quotes. Use for key questions. Quick facts: answer directly. Competitors: use competitive-teardown.
+description: "Run a disciplined, multi-source research investigation for a high-stakes question or decision — fan-out web search across many channels, parallel sub-agents, source triangulation (each claim backed by ≥3 independent sources), an adversarial review pass, and every source saved to its own file with verbatim quotes for reuse. Use when a low-quality answer is expensive: strategy work, comparing N products/methods/markets, validating a hypothesis with external data, or mapping how a field works. NOT for quick fact-checks (answer directly), structured 12-dimension competitor scoring (use competitive-teardown), or fast topic overviews where the decision risk is low (use the research router instead)."
 ---
 
 # Deep Research — Disciplined Meta-Research
@@ -82,6 +81,6 @@ These are what separate a documented investigation from a confident guess:
 
 ## Cross-References
 
-- **recency-pulse** — for a fast read on what people say about a topic now; `deep-research` is the heavyweight alternative when rigor matters more than speed.
+- **research router** — for fast topic overviews where decision risk is low; `deep-research` is the heavyweight alternative when rigor matters more than speed.
 - **competitive-teardown** — for comparing N competitors on a structured 12-dimension matrix.
-- **company-dossier** — domain specialist when the investigation is about one company or executive.
+- **litreview / dossier / patent** — domain specialists when the investigation is narrowly academic, person/company-focused, or patent-focused.

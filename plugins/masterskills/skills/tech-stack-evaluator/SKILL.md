@@ -1,7 +1,6 @@
 ---
 name: "tech-stack-evaluator"
-description: >-
-  Compare technology stacks with TCO, security, and ecosystem health scoring. Use when comparing frameworks, calculating total cost of ownership, or assessing migration paths.
+description: Technology stack evaluation and comparison with TCO analysis, security assessment, and ecosystem health scoring. Use when comparing frameworks, evaluating technology stacks, calculating total cost of ownership, assessing migration paths, or analyzing ecosystem viability.
 ---
 
 # Technology Stack Evaluator

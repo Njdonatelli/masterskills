@@ -1,7 +1,6 @@
 ---
 name: video-content-strategist
-description: >-
-  Plan video content, write scripts, and grow YouTube and short-form channels. Use for "video content strategy" or "write a video script". For blog posts, use content-production.
+description: "Use when planning video content strategy, writing video scripts, optimizing YouTube channels, building short-form video pipelines (Reels, TikTok, Shorts), or repurposing long-form content into video. Triggers: 'start a YouTube channel', 'video content strategy', 'write a video script', 'repurpose into video', 'YouTube SEO', 'short-form video'. NOT for written blog content (use content-production). NOT for social captions without video (use social-media-manager)."
 ---
 
 # Video Content Strategist
@@ -215,3 +214,5 @@ All output follows the structured standard:
 
 - **content-production**: Use for written blog posts and articles. NOT for video scripts or video strategy (that is this skill).
 - **seo-audit**: Use for auditing overall SEO. Pairs with this skill for YouTube keyword research and video SEO.
+- **social-media-manager**: Use for social media calendar and captions. NOT for video-specific strategy (that is this skill).
+- **launch-strategy**: Use when launching a product. Pairs with this skill for video launch content planning.

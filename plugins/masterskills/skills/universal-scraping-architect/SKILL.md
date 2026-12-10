@@ -1,7 +1,6 @@
 ---
 name: "universal-scraping-architect"
-description: >-
-  Build scraping, crawling, document extraction, and validated data pipelines. Use when the output is a dataset or recurring pull. For logins, forms, and click-through, use browser-automation.
+description: "Use for web scraping, crawling, document extraction, API parsing, or building validation-heavy data pipelines using Firecrawl or local Python scripts."
 ---
 
 # Universal Scraping Architect

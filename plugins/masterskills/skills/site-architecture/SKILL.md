@@ -1,7 +1,6 @@
 ---
 name: "site-architecture"
-description: >-
-  Plan or audit site structure, URL hierarchy, navigation, and internal links. Use for "site architecture" or "orphan pages". For what to write, use content-strategy. For schema, use schema-markup.
+description: "When the user wants to audit, redesign, or plan their website's structure, URL hierarchy, navigation design, or internal linking strategy. Use when the user mentions 'site architecture,' 'URL structure,' 'internal links,' 'site navigation,' 'breadcrumbs,' 'topic clusters,' 'hub pages,' 'orphan pages,' 'silo structure,' 'information architecture,' or 'website reorganization.' Also use when someone has SEO problems and the root cause is structural (not content or schema). NOT for content strategy decisions about what to write (use content-strategy) or for schema markup (use schema-markup)."
 license: MIT
 metadata:
   version: 1.0.0
@@ -286,4 +285,5 @@ All output follows the structured communication standard:
 - **seo-audit**: For comprehensive SEO audit covering technical, on-page, and off-page. Use seo-audit when architecture is one of several problem areas. NOT for deep structural redesign — use site-architecture.
 - **schema-markup**: For structured data implementation. Use after site-architecture when you want to add BreadcrumbList and other schema to your finalized structure.
 - **content-strategy**: For deciding what content to create. Use content-strategy to plan the content, then site-architecture to determine where it lives and how it links.
+- **programmatic-seo**: When you need to generate hundreds or thousands of pages systematically. Site-architecture provides the URL and structural patterns that programmatic-seo scales.
 - **seo-audit**: For identifying technical issues. NOT for architecture redesign planning — use site-architecture for that.

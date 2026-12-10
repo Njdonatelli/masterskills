@@ -1,7 +1,6 @@
 ---
 name: "full-page-screenshot"
-description: >-
-  Capture full-page and long screenshots of web pages, including SPA scroll containers and lazy-loaded images. Use when asked for a full-page screenshot, long screenshot or complete page capture.
+description: "Use when the user asks to capture a full-page screenshot, long screenshot, or complete page capture of a web page. Handles SPA scroll containers, lazy-loaded images, and very tall pages via Chrome DevTools Protocol with zero external dependencies."
 ---
 
 # Full Page Screenshot
@@ -120,4 +119,5 @@ file /tmp/screenshot.png
 
 ## Cross-References
 
-- [`browser-automation`](../browser-automation/SKILL.md) — General browser automation patterns via CDP/Playwright
+- [`engineering/browser-automation`](../browser-automation/SKILL.md) — General browser automation patterns via CDP/Playwright
+- [`engineering/performance-profiler`](../performance-profiler/SKILL.md) — Performance analysis that may complement visual captures

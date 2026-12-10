@@ -1,0 +1,66 @@
+{
+  "last_verified": "2026-11-27",
+  "region": "North County San Diego, CA",
+  "warehouses": [
+    {
+      "id": "1080",
+      "name": "Costco San Marcos",
+      "type": "standard_warehouse",
+      "address": "725 Center Drive",
+      "city": "San Marcos",
+      "state": "CA",
+      "zip": "92069-3536",
+      "phone": "(760) 871-6867",
+      "warehouse_url": "https://www.costco.com/w/-/ca/san-marcos/1080",
+      "hours": {
+        "mon_fri": "10:00 AM - 8:30 PM (Executive early entry 9:00 AM)",
+        "saturday": "9:30 AM - 7:00 PM (seasonal/membership variations; sometimes 6:00 PM)",
+        "sunday": "10:00 AM - 6:00 PM"
+      },
+      "ad_sources": [
+        "https://www.costco.com/warehouse-savings.html",
+        "https://backflipp.wishabi.com/flipp/flyers?locale=en-us&postal_code=92069"
+      ]
+    },
+    {
+      "id": "1581",
+      "name": "Costco Business Center San Marcos",
+      "type": "business_center",
+      "address": "150 S. Bent Ave",
+      "city": "San Marcos",
+      "state": "CA",
+      "zip": "92078-1202",
+      "phone": "(760) 410-5681",
+      "hours": {
+        "mon_sun": "7:00 AM - 6:00 PM",
+        "gas_mon_fri": "6:00 AM - 10:00 PM",
+        "gas_saturday": "6:00 AM - 8:30 PM",
+        "gas_sunday": "6:00 AM - 7:30 PM"
+      },
+      "ad_sources": [
+        "https://www.costcobusinessdelivery.com/savings-event.html",
+        "https://www.costcobusinessdelivery.com/"
+      ]
+    },
+    {
+      "id": "124",
+      "name": "Costco Vista",
+      "type": "standard_warehouse",
+      "address": "1755 Hacienda Dr",
+      "city": "Vista",
+      "state": "CA",
+      "zip": "92081",
+      "phone": "(760) 631-7255",
+      "warehouse_url": "https://www.costco.com/w/-/ca/vista/124",
+      "hours": {
+        "mon_fri": "10:00 AM - 8:30 PM",
+        "saturday": "9:30 AM - 6:00 PM",
+        "sunday": "10:00 AM - 6:00 PM"
+      },
+      "ad_sources": [
+        "https://www.costco.com/warehouse-savings.html",
+        "https://backflipp.wishabi.com/flipp/flyers?locale=en-us&postal_code=92081"
+      ]
+    }
+  ]
+}

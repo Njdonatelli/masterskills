@@ -1,7 +1,6 @@
 ---
 name: "a11y-audit"
-description: >-
-  Scan, fix, and verify WCAG 2.2 A and AA accessibility in web code. Use when you ask to audit accessibility, fix a11y violations, check color contrast, or add a11y checks to CI.
+description: "Accessibility audit skill for scanning, fixing, and verifying WCAG 2.2 Level A and AA compliance across React, Next.js, Vue, Angular, Svelte, and plain HTML codebases. Use when auditing accessibility, fixing a11y violations, checking color contrast, generating compliance reports, or integrating accessibility checks into CI/CD pipelines."
 ---
 
 # Accessibility Audit
@@ -184,7 +183,11 @@ Options:
 | Skill | Relationship |
 |-------|-------------|
 | **senior-frontend** | Frontend patterns used in a11y fixes |
-| **pw** | Automated browser testing with accessibility assertions |
+| **code-reviewer** | Include a11y checks in code review workflows |
+| **senior-qa** | Integration of a11y testing into QA processes |
+| **playwright-pro** | Automated browser testing with accessibility assertions |
+| **epic-design** | WCAG 2.1 AA compliant animations and scroll storytelling |
+| **tdd-guide** | Test-driven development patterns for a11y test cases |
 
 ## Reference Documentation
 

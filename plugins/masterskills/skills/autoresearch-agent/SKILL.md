@@ -1,7 +1,6 @@
 ---
 name: "autoresearch-agent"
-description: >-
-  Run an autonomous loop that edits a file, tests a metric, keeps wins, and drops losses with git. Use when you want to optimize speed, size, test pass rate, prompts, or copy by a measurable score.
+description: "Autonomous experiment loop that optimizes any file by a measurable metric. Inspired by Karpathy's autoresearch. The agent edits a target file, runs a fixed evaluation, keeps improvements (git commit), discards failures (git reset), and loops indefinitely. Use when: user wants to optimize code speed, reduce bundle/image size, improve test pass rate, optimize prompts, improve content quality (headlines, copy, CTR), or run any measurable improvement loop. Requires: a target file, an evaluation command that outputs a metric, and a git repo."
 license: MIT
 metadata:
   version: 2.0.0
@@ -304,4 +303,6 @@ clawhub install cs-autoresearch-agent
 ## Related Skills
 
 - **self-improving-agent** — improves an agent's own memory/rules over time. NOT for structured experiment loops.
+- **senior-ml-engineer** — ML architecture decisions. Complementary — use for initial design, then autoresearch for optimization.
+- **tdd-guide** — test-driven development. Complementary — tests can be the evaluation function.
 - **skill-security-auditor** — audit skills before publishing. NOT for optimization loops.

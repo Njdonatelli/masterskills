@@ -1,7 +1,6 @@
 ---
 name: "senior-frontend"
-description: >-
-  Frontend work in React, Next.js, TypeScript, and Tailwind. Use when you build React components, speed up Next.js, check bundle size, scaffold a frontend project, or review frontend code.
+description: Frontend development skill for React, Next.js, TypeScript, and Tailwind CSS applications. Use when building React components, optimizing Next.js performance, analyzing bundle sizes, scaffolding frontend projects, implementing accessibility, or reviewing frontend code quality.
 ---
 
 # Senior Frontend
@@ -525,16 +524,18 @@ To add a custom profile (e.g., your org's internal-tool defaults): copy `profile
 
 ## Composition map
 
-This skill does NOT reimplement scope that a specialist skill owns. It hands that scope to the specialist. See `references/composition_map.md` for the full routing table. Key hand-offs:
+This skill does NOT reimplement scope owned by the POWERFUL-tier specialists. It forks into them. See `references/composition_map.md` for the full routing table. Key forks:
 
-| Concern | Use skill |
+| Concern | Fork into |
 |---|---|
-| WCAG audit, contrast, screen-reader | `a11y-audit` |
-| Single-file landing page | `landing-page-html` |
-| Visual design build or polish | `impeccable`, `ui-craft` |
-| End-to-end and visual-regression tests | `pw` |
-| SEO and answer-engine visibility | `seo-audit`, `aeo` |
-| Pre-flight architecture grill | `grill-me` |
+| WCAG audit, contrast, screen-reader | `engineering-team/skills/a11y-audit/` |
+| Bundle profiling + runtime perf | `engineering/skills/performance-profiler/` |
+| Cinematic / scroll-storytelling landing | `engineering-team/skills/epic-design/` |
+| Apple HIG (iOS / macOS / visionOS) | `product-team/skills/apple-hig-expert/` |
+| Pre-commit Karpathy review | `engineering/karpathy-coder/` |
+| Pre-flight architecture grill | `engineering/grill-me/` |
+
+The `cs-frontend-engineer` agent orchestrates these forks via `context: fork`. Invoke it from another agent with `Agent({subagent_type: "cs-frontend-engineer", prompt: "..."})` or via `/cs:frontend-review <your problem>`.
 
 ---
 
@@ -562,7 +563,10 @@ Summary:
 
 ## Invocation from other agents and skills
 
-Two surfaces:
+Three surfaces:
 
-1. **Skill:** invoke `senior-frontend` with the problem. It runs the grill, the decision engine, and the composition routing.
-2. **Direct tool call:** `python scripts/frontend_decision_engine.py ...` — deterministic profile match when inputs are known.
+1. **Slash command:** `/cs:frontend-review <prompt>` — full grill + decision engine + composition routing.
+2. **Agent subagent:** `Agent({subagent_type: "cs-frontend-engineer", prompt: "..."})` — forks context, returns ≤ 200-word digest.
+3. **Direct tool call:** `python scripts/frontend_decision_engine.py ...` — deterministic profile match when inputs are known.
+
+See `agents/engineering/cs-frontend-engineer.md` for the full invocation contract.

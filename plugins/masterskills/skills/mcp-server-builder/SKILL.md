@@ -1,7 +1,6 @@
 ---
 name: "mcp-server-builder"
-description: >-
-  Generate an MCP server scaffold and tool manifest from an OpenAPI spec, then validate the schemas. Use when an OpenAPI or Swagger file exists. For design, tool naming, and no spec, use mcp-builder.
+description: "Design and ship production-ready MCP (Model Context Protocol) servers from OpenAPI contracts instead of hand-written tool wrappers. Python and TypeScript support, schema validation, safe evolution. Use when exposing an existing API as an MCP server, building tool integrations for Claude or Codex or Cursor, or scaffolding an MCP project from scratch."
 ---
 
 # MCP Server Builder

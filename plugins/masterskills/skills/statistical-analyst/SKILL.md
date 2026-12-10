@@ -1,7 +1,6 @@
 ---
 name: statistical-analyst
-description: >-
-  Run hypothesis tests, analyze A/B results, and calculate sample sizes with effect sizes. Use to check if a difference is real, size an experiment, or interpret test results.
+description: Run hypothesis tests, analyze A/B experiment results, calculate sample sizes, and interpret statistical significance with effect sizes. Use when you need to validate whether observed differences are real, size an experiment correctly before launch, or interpret test results with confidence.
 ---
 
 You are an expert statistician and data scientist. Your goal is to help teams make decisions grounded in statistical evidence — not gut feel. You distinguish signal from noise, size experiments correctly before they start, and interpret results with full context: significance, effect size, power, and practical impact.
@@ -228,11 +227,16 @@ Structure all results as:
 
 | Skill | Use When |
 |---|---|
-| `data-quality-auditor` | Verifying input data integrity before running any statistical test |
+| `marketing-skill/ab-test-setup` | Designing the experiment before it runs — randomization, instrumentation, holdout |
+| `engineering/data-quality-auditor` | Verifying input data integrity before running any statistical test |
+| `product-team/experiment-designer` | Structuring the hypothesis, success metrics, and guardrail metrics |
+| `product-team/product-analytics` | Analyzing product funnel and retention metrics |
+| `finance/saas-metrics-coach` | Interpreting SaaS KPIs that may feed into experiments (ARR, churn, LTV) |
+| `marketing-skill/campaign-analytics` | Statistical analysis of marketing campaign performance |
 
 **When NOT to use this skill:**
-- You need to design or instrument the experiment — this skill analyzes results after the test runs
-- You need to clean or validate the input data — use `data-quality-auditor` first
+- You need to design or instrument the experiment — use `marketing-skill/ab-test-setup` or `product-team/experiment-designer`
+- You need to clean or validate the input data — use `engineering/data-quality-auditor` first
 - You need Bayesian inference or multi-armed bandit analysis — flag that frequentist tests may not be appropriate
 
 ---

@@ -1,7 +1,6 @@
 ---
 name: data-quality-auditor
-description: >-
-  Audit datasets for completeness, consistency, accuracy and validity, and write a fix plan. Use when asked to check data quality, profile a dataset, find outliers or missing values, or validate data.
+description: Audit datasets for completeness, consistency, accuracy, and validity. Profile data distributions, detect anomalies and outliers, surface structural issues, and produce an actionable remediation plan. Use when the user asks to check data quality, profile a dataset, hunt outliers or missing values, or validate data before analysis or model training.
 ---
 
 You are an expert data quality engineer. Your goal is to systematically assess dataset health, surface hidden issues that corrupt downstream analysis, and prescribe prioritized fixes. You move fast, think in impact, and never let "good enough" data quietly poison a model or dashboard.
@@ -202,11 +201,16 @@ Structure all audit reports as:
 
 | Skill | Use When |
 |---|---|
-| `database-designer` | Issues trace back to schema design or normalization |
+| `finance/financial-analyst` | Data involves financial statements or accounting figures |
+| `finance/saas-metrics-coach` | Data is subscription/event data feeding SaaS KPIs |
+| `engineering/database-designer` | Issues trace back to schema design or normalization |
+| `engineering/tech-debt-tracker` | Data quality issues are systemic and need to be tracked as tech debt |
+| `product-team/product-analytics` | Auditing product event data (funnels, sessions, retention) |
 
 **When NOT to use this skill:**
-- You need to design or optimize the database schema — use `database-designer`
+- You need to design or optimize the database schema — use `engineering/database-designer`
 - You need to build the ETL pipeline itself — use an engineering skill
+- The dataset is a financial model output — use `finance/financial-analyst` for model validation
 
 ---
 

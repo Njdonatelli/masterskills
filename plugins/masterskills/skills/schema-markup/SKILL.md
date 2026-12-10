@@ -1,7 +1,6 @@
 ---
 name: "schema-markup"
-description: >-
-  Implement, audit, and validate structured data (schema.org JSON-LD). Use when you say "schema markup", "rich snippets", "FAQ schema", or ask why rich results fail. For SEO audits, use seo-audit.
+description: "When the user wants to implement, audit, or validate structured data (schema markup) on their website. Use when the user mentions 'structured data,' 'schema.org,' 'JSON-LD,' 'rich results,' 'rich snippets,' 'schema markup,' 'FAQ schema,' 'Product schema,' 'HowTo schema,' or 'structured data errors in Search Console.' Also use when someone asks why their content isn't showing rich results or wants to improve AI search visibility. NOT for general SEO audits (use seo-audit) or technical SEO crawl issues (use site-architecture)."
 license: MIT
 metadata:
   version: 1.0.0
@@ -231,3 +230,4 @@ All output follows the structured communication standard:
 - **seo-audit**: For full technical and content SEO audit. Use seo-audit when the problem spans more than just structured data. NOT for schema-specific work — use schema-markup.
 - **site-architecture**: For URL structure, internal linking, and navigation. Use when architecture is the root cause of SEO problems, not schema.
 - **content-strategy**: For what content to create. Use before implementing Article schema so you know what pages to prioritize. NOT for the schema itself.
+- **programmatic-seo**: For sites with thousands of pages that need schema at scale. Schema patterns from this skill feed into programmatic-seo's template approach.

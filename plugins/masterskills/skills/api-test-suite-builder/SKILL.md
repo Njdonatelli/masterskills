@@ -1,7 +1,6 @@
 ---
 name: "api-test-suite-builder"
-description: >-
-  Use when the user asks to generate API tests, create integration test suites, test REST endpoints, or build contract tests.
+description: "Use when the user asks to generate API tests, create integration test suites, test REST endpoints, or build contract tests."
 ---
 
 # API Test Suite Builder

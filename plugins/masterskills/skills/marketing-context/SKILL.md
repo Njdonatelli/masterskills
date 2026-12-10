@@ -1,7 +1,6 @@
 ---
 name: "marketing-context"
-description: >-
-  Create and keep the marketing context document that other marketing skills read first. Use when you say "marketing context", "brand voice", "target audience", or "who is my customer".
+description: "Create and maintain the marketing context document that all marketing skills read before starting. Use when the user mentions 'marketing context,' 'brand voice,' 'set up context,' 'target audience,' 'ICP,' 'style guide,' 'who is my customer,' 'positioning,' or wants to avoid repeating foundational information across marketing tasks. Run this at the start of any new project before using other marketing skills."
 license: MIT
 metadata:
   version: 1.0.0
@@ -180,3 +179,5 @@ All output passes quality verification:
 - **marketing-ops**: Routes marketing questions to the right skill — reads this context first.
 - **copywriting**: For landing page and web copy. Reads brand voice + customer language from this context.
 - **content-strategy**: For planning what content to create. Reads target keywords + personas from this context.
+- **marketing-strategy-pmm**: For positioning and GTM strategy. Reads competitive landscape from this context.
+- **cs-onboard** (C-Suite): For company-level context. This skill is marketing-specific — complements, not replaces, company-context.md.
