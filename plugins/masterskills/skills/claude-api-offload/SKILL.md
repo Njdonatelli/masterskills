@@ -30,8 +30,10 @@ pwsh -f C:\Users\nicol\.agentic-os\claude-api-workers\claude-api.ps1 -Status
 Headless prompt on API credits:
 
 ```powershell
-pwsh -f C:\Users\nicol\.agentic-os\claude-api-workers\claude-api.ps1 -Prompt "<task>" -Model sonnet -Effort medium -Mode plan -MaxBudgetUsd 1.50 -Cwd "<workspace>"
+pwsh -f C:\Users\nicol\.agentic-os\claude-api-workers\claude-api.ps1 -Prompt "<task>" -Model sonnet -Effort medium -Mode plan -MaxBudgetUsd 1.50
 ```
+
+Claude Code runs from `C:\Users\nicol` by default (Nick's rule, 2026-12-11), in both the script and the `run_claude_cli` MCP tool. Pass `-Cwd` / `cwd` only when Nick names a different folder. For extra project folders, use the MCP tool's `add_dirs` instead.
 
 ## 3. Model Routing Guide (Standard API Rates)
 

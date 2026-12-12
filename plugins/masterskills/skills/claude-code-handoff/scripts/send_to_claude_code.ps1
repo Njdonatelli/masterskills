@@ -10,7 +10,11 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$Prompt,
 
-    [string]$Cwd = (Get-Location).Path,
+    # Nick's rule (2026-12-11): Claude Code always starts from the home folder so it
+    # loads the global setup; the Antigravity workspace is passed as context instead.
+    [string]$Cwd = 'C:\Users\nicol',
+
+    [string]$Workspace = (Get-Location).Path,
 
     [ValidateSet("headless", "interactive")]
     [string]$Mode = "headless",
@@ -47,7 +51,8 @@ $sb = [System.Text.StringBuilder]::new()
 [void]$sb.AppendLine("")
 [void]$sb.AppendLine("- **Timestamp:** $(Get-Date -Format 'o')")
 [void]$sb.AppendLine("- **Conversation ID:** ``$ConversationId``")
-[void]$sb.AppendLine("- **Workspace:** ``$Cwd``")
+[void]$sb.AppendLine("- **Antigravity workspace:** ``$Workspace``")
+[void]$sb.AppendLine("- **Claude Code working directory:** ``$Cwd``")
 [void]$sb.AppendLine("")
 
 # 1. Artifacts in brain directory
