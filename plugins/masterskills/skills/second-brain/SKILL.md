@@ -14,7 +14,7 @@ Read `04 Resources\About Nick.md` first, every time. It is the single source for
 ## To find something
 
 1. `Home.md`
-2. The `_index.md` of the folder it points to
+2. The `<FolderName>.md` map inside the folder it points to
 3. The note
 
 Search only when the maps do not answer.
