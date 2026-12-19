@@ -1,0 +1,18 @@
+{
+  "bot_system": "equity-execution-bot",
+  "status": "CLEAN",
+  "summary": {
+    "proposals_checked": 2,
+    "implemented_rules_checked": 2,
+    "safety_invariants_checked": 3,
+    "total_findings": 0
+  },
+  "schema_errors": [],
+  "unverified_promotions": [],
+  "split_brain_rules": [],
+  "unimplemented_proposals": [],
+  "untested_proposals": [],
+  "unbacked_rules": [],
+  "missing_invariants": [],
+  "target_dir_findings": []
+}

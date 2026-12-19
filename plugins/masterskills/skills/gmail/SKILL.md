@@ -61,8 +61,13 @@ filesystem or environment for credentials, and don't ask the user for a token.
     or this account, can't sign in to Gmail yet. Don't run `gmail auth login`;
     it doesn't work for Gmail. Tell the user that Gmail sign-in isn't available
     here and that updating Antigravity may fix it, then stop.
--   A 403 that names a missing permission or scope is not a sign-in problem.
-    Report it instead of asking the user to sign in again.
+-   **Gmail may be connected read-only.** Then `readonly` commands work, and
+    `mutate` commands fail with a 403 about insufficient authentication scopes.
+    Don't retry. Tell the user that Gmail is connected read-only, and that to
+    let you make changes they can sign out of the Gmail plugin and sign in again
+    with full access selected.
+-   Any other 403 that names a missing permission or scope is not a sign-in
+    problem. Report it instead of asking the user to sign in again.
 
 ## Permissions
 

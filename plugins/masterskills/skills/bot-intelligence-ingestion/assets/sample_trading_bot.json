@@ -1,0 +1,89 @@
+{
+  "bot_system": "equity-execution-bot",
+  "ground_truth_entities": [
+    "limit_ioc",
+    "limit_gtc",
+    "market_order",
+    "max_slippage_bps",
+    "circuit_breaker"
+  ],
+  "safety_invariants": [
+    "max_notional_per_order",
+    "daily_loss_circuit_breaker",
+    "rate_limit_enforced"
+  ],
+  "claims": [
+    {
+      "claim_id": "c-001",
+      "source_id": "venue-protocol-spec",
+      "tier": 1,
+      "rule_key": "execution.default_order_type",
+      "value": "limit_ioc",
+      "entity_ids": ["limit_ioc"],
+      "status": "VERIFIED",
+      "evidence_ref": "specs/venue_orders.json#L44"
+    },
+    {
+      "claim_id": "c-002",
+      "source_id": "replay-backtest-07",
+      "tier": 2,
+      "rule_key": "execution.max_slippage_bps",
+      "value": 15,
+      "entity_ids": ["max_slippage_bps"],
+      "status": "VERIFIED",
+      "evidence_ref": "backtests/run_07_summary.json#L19"
+    },
+    {
+      "claim_id": "c-003",
+      "source_id": "legacy-desk-wiki",
+      "tier": 3,
+      "rule_key": "execution.default_order_type",
+      "value": "market_order",
+      "entity_ids": ["market_order"],
+      "status": "STALE",
+      "evidence_ref": "wiki/old_desk_notes.md#L12"
+    }
+  ],
+  "proposals": [
+    {
+      "proposal_id": "p-001",
+      "rule_key": "execution.default_order_type",
+      "target_layer": "policy",
+      "target_module": "src/policy/order_router.py",
+      "status": "APPROVED",
+      "evidence_ids": ["c-001"],
+      "preserves_invariants": [
+        "max_notional_per_order",
+        "daily_loss_circuit_breaker",
+        "rate_limit_enforced"
+      ],
+      "test_ref": "tests/test_order_router.py::test_default_order_type_limit_ioc"
+    },
+    {
+      "proposal_id": "p-002",
+      "rule_key": "execution.max_slippage_bps",
+      "target_layer": "policy",
+      "target_module": "src/policy/slippage_guard.py",
+      "status": "APPROVED",
+      "evidence_ids": ["c-002"],
+      "preserves_invariants": [
+        "max_notional_per_order",
+        "daily_loss_circuit_breaker",
+        "rate_limit_enforced"
+      ],
+      "test_ref": "tests/test_slippage_guard.py::test_max_slippage_bps_cap"
+    }
+  ],
+  "implemented_rules": [
+    {
+      "rule_key": "execution.default_order_type",
+      "module": "src/policy/order_router.py",
+      "symbol": "DEFAULT_ORDER_TYPE"
+    },
+    {
+      "rule_key": "execution.max_slippage_bps",
+      "module": "src/policy/slippage_guard.py",
+      "symbol": "MAX_SLIPPAGE_BPS"
+    }
+  ]
+}

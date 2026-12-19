@@ -1,6 +1,6 @@
 ---
 name: gdrive
-description: Browse, search, and manage Google Drive files and folders. Use when the user shares a drive.google.com URL, asks what is in a folder, wants a file found, downloaded, uploaded, updated in place, moved, copied, or renamed, wants a Google file exported to PDF, Markdown, or CSV, wants comments read or added, wants sharing and permissions checked or changed, or wants Drive activity watched. Don't use for editing the contents of a Doc, Sheet, or Slides deck.
+description: Browse, search, and manage Google Drive files and folders. Use when the user shares a drive.google.com URL, asks what is in a folder, wants a file found, downloaded, uploaded, updated in place, moved, copied, or renamed, wants a Google file exported to PDF, Markdown, or CSV, wants comments read or added, or wants sharing and permissions checked or changed. Don't use for editing the contents of a Doc, Sheet, or Slides deck.
 ---
 
 # Google Drive
@@ -183,29 +183,6 @@ gdrive readonly shared-drives
 gdrive mutate batch -f ops.json
 ```
 
-**Watching Drive activity:**
-
-`readonly watch` runs an event-driven background watcher that reacts to Drive
-activity. It defaults to `events` mode, which uses the Workspace Events API and
-Pub/Sub and needs a configured GCP project, resolved automatically or through
-`--project_id`. Fall back to polling when that setup is unavailable.
-
-```bash
-gdrive readonly watch --watch_actions=commented,edited
-gdrive readonly watch --watch_mode=poll --watch_actions=commented,edited
-gdrive readonly watch --mime_type=docs --watch_actions=commented,edited
-gdrive readonly watch --actor user@example.com --watch_actions=commented,edited
-```
-
-Pass `--json` to stream newline-delimited event objects to `stdout`, which is
-what a pipeline or a sidecar wants:
-
-```bash
-gdrive readonly watch --json --watch_actions=commented | while read -r EVENT_JSON; do
-  echo "Received: ${EVENT_JSON}"
-done
-```
-
 ## Commands
 
 Command                      | Description
@@ -243,7 +220,6 @@ Command                      | Description
 `mutate reply-comment`       | Reply to a specific comment thread
 `mutate resolve-comment`     | Resolve a comment thread
 `mutate batch`               | Execute batch ops
-`readonly watch`             | Start a background watcher for Drive activity
 
 ## Tips
 
@@ -268,12 +244,6 @@ Command                      | Description
     comment text contains Drive links. The command fails when an @mentioned user
     cannot open a linked file, and warns on stderr when another collaborator
     cannot. Pass `--ignore-sharing-checks` to skip the check.
--   In `events` mode, `watch` prints `Drive Event Watcher Active` and then
-    `[Discovery] Created WES subscription: ...` for each file it picks up. Treat
-    those two lines as the confirmation that the subscription took.
--   Always pass `--mime_type` when watching one kind of document, so discovery
-    and subscriptions stay scoped: `docs`, `sheets`, `slides`, `folder`,
-    `colab`, or `pdf`.
 
 ## Global Flags
 

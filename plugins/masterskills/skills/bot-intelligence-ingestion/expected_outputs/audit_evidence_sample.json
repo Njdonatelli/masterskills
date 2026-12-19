@@ -1,0 +1,24 @@
+{
+  "bot_system": "equity-execution-bot",
+  "readiness": "READY",
+  "summary": {
+    "total_claims": 3,
+    "ground_truth_count": 5,
+    "status_counts": {
+      "CONFLICT": 0,
+      "STALE": 1,
+      "UNVERIFIED": 0,
+      "VERIFIED": 2
+    },
+    "tier_counts": {
+      "1": 1,
+      "2": 1,
+      "3": 1
+    }
+  },
+  "blocking_reasons": [],
+  "schema_errors": [],
+  "ghost_entities": [],
+  "conflicts": [],
+  "unverified_claim_ids": []
+}
