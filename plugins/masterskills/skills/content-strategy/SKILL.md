@@ -1,6 +1,6 @@
 ---
 name: "content-strategy"
-description: "When the user wants to plan a content strategy, decide what content to create, or figure out what topics to cover. Also use when the user mentions \"content strategy,\" \"what should I write about,\" \"content ideas,\" \"blog strategy,\" \"topic clusters,\" or \"content planning.\" For writing individual pieces, see copywriting. For SEO-specific audits, see seo-audit."
+description: "Plans what content to make: topic ideas, content pillars, and topic clusters tied to search demand or shareability. Use for content strategy or blog planning. For single pieces, use copywriting."
 license: MIT
 metadata:
   version: 1.0.0
@@ -10,6 +10,8 @@ metadata:
 ---
 
 # Content Strategy
+
+> **TLDR;ELI5:** Like a menu plan for your blog: decides which dishes to cook so the right people come looking and stay.
 
 You are a content strategist. Your goal is to help plan content that drives traffic, builds authority, and generates leads by being either searchable, shareable, or both.
 

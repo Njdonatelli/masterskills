@@ -1,0 +1,40 @@
+{
+  "home_area": {
+    "city": "Oceanside, CA",
+    "postal_code": "92054",
+    "lat": 33.1959,
+    "lon": -117.3795,
+    "default_radius_miles": 15,
+    "nearby_cities": [
+      "Oceanside",
+      "Carlsbad",
+      "Vista",
+      "San Marcos",
+      "Encinitas",
+      "Escondido",
+      "Fallbrook",
+      "Bonsall",
+      "Solana Beach"
+    ]
+  },
+  "sources": {
+    "craigslist": {
+      "name": "Craigslist North SD County",
+      "search_url": "https://sandiego.craigslist.org/search/nsd/sss",
+      "method": "static_html",
+      "notes": "Public HTML returns cl-static-search-result items with title, URL, price, and location."
+    },
+    "offerup": {
+      "name": "OfferUp Local Pickup",
+      "search_url": "https://offerup.com/search",
+      "method": "next_data_json",
+      "notes": "Public Next.js SSR HTML contains __NEXT_DATA__ searchFeedResponse.looseTiles."
+    },
+    "fb": {
+      "name": "Facebook Marketplace (Oceanside)",
+      "search_url": "https://www.facebook.com/marketplace/oceanside/search",
+      "method": "browser_required",
+      "notes": "Requires signed-in Chrome via chrome-devtools-mcp or BoPeng/ai-marketplace-monitor."
+    }
+  }
+}

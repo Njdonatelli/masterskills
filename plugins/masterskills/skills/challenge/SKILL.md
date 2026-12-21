@@ -1,9 +1,11 @@
 ---
 name: "challenge"
-description: "Pre-mortem plan analysis. Imagine the plan failed 12 months from now and work backwards to find the weaknesses. Surfaces assumptions, dependencies, and execution risks before committing resources. Use when before significant resource commitment, before presenting to a board or investors, when feedback has been one-sidedly positive, or when there is pressure to move fast and figure it out later."
+description: "/em:challenge runs a pre-mortem: picture the plan failing a year from now, then work back to the weak assumptions and risks. Use before big spending, board pitches, or rushed launches."
 ---
 
 # /em:challenge — Pre-Mortem Plan Analysis
+
+> **TLDR;ELI5:** Pretend your plan already flopped, then play detective to find out why, so you can patch those holes before they happen for real.
 
 **Command:** `/em:challenge <plan>`
 

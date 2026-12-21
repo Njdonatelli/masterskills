@@ -1,9 +1,11 @@
 ---
 name: "codebase-onboarding"
-description: "Analyze a codebase and generate onboarding documentation for engineers, tech leads, and contractors. Fast fact-gathering and repeatable onboarding outputs. Use when onboarding a new engineer, writing architecture-overview docs for a new project, or producing tech-lead briefings for unfamiliar repos."
+description: "Scans a codebase and drafts onboarding docs for new engineers, tech leads, or contractors: stack, key files, setup steps, and architecture overview. Use when someone joins a project."
 ---
 
 # Codebase Onboarding
+
+> **TLDR;ELI5:** Like a welcome guide for a new house: where things are, how they work, and what to do first, written for whoever just moved in.
 
 **Tier:** POWERFUL  
 **Category:** Engineering  

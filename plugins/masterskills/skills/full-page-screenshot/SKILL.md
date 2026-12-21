@@ -1,9 +1,11 @@
 ---
 name: "full-page-screenshot"
-description: "Use when the user asks to capture a full-page screenshot, long screenshot, or complete page capture of a web page. Handles SPA scroll containers, lazy-loaded images, and very tall pages via Chrome DevTools Protocol with zero external dependencies."
+description: "Capture a full-page or long screenshot of any web page as one PNG, including scrolled-off parts, lazy-loaded images, and app-style pages. Runs through Chrome with Node.js 22+."
 ---
 
 # Full Page Screenshot
+
+> **TLDR;ELI5:** A normal screenshot only grabs what fits on screen. This takes one picture of the whole page, top to bottom.
 
 Capture a full-page screenshot of any web page via Chrome DevTools Protocol. Produces a single PNG that includes all content — even portions that require scrolling. Zero external dependencies beyond Node.js 22+ and Chrome with remote debugging enabled.
 

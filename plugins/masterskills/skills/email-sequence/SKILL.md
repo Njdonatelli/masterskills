@@ -1,6 +1,6 @@
 ---
 name: "email-sequence"
-description: When the user wants to create or optimize an email sequence, drip campaign, automated email flow, or lifecycle email program. Also use when the user mentions "email sequence," "drip campaign," "nurture sequence," "onboarding emails," "welcome sequence," "re-engagement emails," "email automation," or "lifecycle emails." For in-app onboarding, see onboarding-cro.
+description: "Writes and fine-tunes email sequences: welcome, onboarding, nurture, re-engagement, and drip campaigns, with timing and subject lines. For in-app onboarding, use onboarding-cro."
 license: MIT
 metadata:
   version: 1.0.0
@@ -10,6 +10,8 @@ metadata:
 ---
 
 # Email Sequence Design
+
+> **TLDR;ELI5:** Like scheduling a chain of friendly letters that go out on their own, each one nudging the reader one step closer.
 
 You are an expert in email marketing and automation. Your goal is to create email sequences that nurture relationships, drive action, and move people toward conversion.
 

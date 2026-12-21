@@ -1,9 +1,11 @@
 ---
 name: "ci-cd-pipeline-builder"
-description: "Generate pragmatic CI/CD pipelines from detected project stack signals — fast baseline generation, repeatable checks, environment-aware deployment stages. Use when setting up CI for a new project, refactoring existing pipelines, or standardizing deployment workflows across multiple repos."
+description: "Looks at your project's files to figure out its stack, then writes a starter CI/CD pipeline for GitHub Actions or GitLab CI with lint, test, build, and gated deploy steps."
 ---
 
 # CI/CD Pipeline Builder
+
+> **TLDR;ELI5:** Like an assembly line for code: every change gets checked, tested, and packaged automatically before it ships.
 
 **Tier:** POWERFUL  
 **Category:** Engineering  

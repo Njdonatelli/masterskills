@@ -1,9 +1,11 @@
 ---
 name: cloudflare-app-bootstrap
-description: Get a Cloudflare Workers app to a working local request by connecting its bindings, secrets, and initial data, then verifying real application behavior. Use for app setup or onboarding after the project exists; use frameworks-on-cloudflare or cf-cli to create or configure the project, and wrangler or cf-cli for isolated commands.
+description: "Get an existing Cloudflare Workers app working on your machine by connecting its bindings, secrets, and starter data. For new projects, use cf-cli or frameworks-on-cloudflare."
 ---
 
 # Cloudflare App Bootstrap
+
+> **TLDR;ELI5:** Plugs in all the wires, keys, and sample data an existing app needs so you can turn it on and test it at home before going live.
 
 Take the project from its current state to a working local request that exercises the requested application behavior. Preserve the user's framework, package manager, CLI, and existing services. Read the relevant current documentation before choosing configuration or commands, and check support against installed versions with local CLI help and schemas.
 

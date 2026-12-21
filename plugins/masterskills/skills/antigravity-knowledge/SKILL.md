@@ -1,9 +1,11 @@
 ---
 name: antigravity-knowledge
-description: Search everything Antigravity did, its conversations, artifacts, transcripts, projects and config. Use when Nick mentions earlier Antigravity work or "what did Antigravity do".
+description: "Search past Antigravity conversations, artifacts, transcripts, projects and config. Reach for it when Nick asks about earlier Antigravity work or \"what did Antigravity do\"."
 ---
 
 # Antigravity knowledge
+
+> **TLDR;ELI5:** A searchable diary of everything Antigravity worked on, so you can find an old report or chat instead of redoing the work.
 
 Claude Code shares Antigravity's MCP servers, skills and rules through `~/.claude/tools/antigravity/sync_antigravity.py`. This skill covers the rest: the record of what Antigravity has done.
 

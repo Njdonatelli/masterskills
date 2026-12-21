@@ -1,9 +1,11 @@
 ---
 name: cf-cli
-description: Cloudflare's official cf CLI (beta) for the public Cloudflare API and Workers projects. Use for finding and running Cloudflare commands from the terminal — sign-in and profiles, cf cli search, cf schema, cf deploy/dev/build, resource commands for DNS, zones, D1, KV, and R2 — and for choosing between cf and Wrangler in a project.
+description: "Run Cloudflare tasks from your terminal with the cf CLI: sign in, search commands, deploy Workers, and manage DNS, D1, KV, or R2. Also helps pick between cf and Wrangler."
 ---
 
 # Cloudflare CLI (`cf`)
+
+> **TLDR;ELI5:** A remote control for Cloudflare in your terminal, where you can look up any command, test it safely, and launch apps without guessing.
 
 `cf` is Cloudflare's command-line interface for the public Cloudflare API (2,900+ commands, most generated from API schemas) and for Workers projects. It is in beta: commands, configuration, and Build Output can change before the stable release.
 

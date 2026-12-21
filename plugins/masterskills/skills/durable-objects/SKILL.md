@@ -1,9 +1,11 @@
 ---
 name: durable-objects
-description: Build, debug, or review Cloudflare Durable Objects code for persistent state and coordination.
+description: "Build, debug, or review Cloudflare Durable Objects for apps that need saved state, real-time coordination, WebSockets, or scheduled alarms, like chats, multiplayer games, and bookings."
 ---
 
 # Durable Objects
+
+> **TLDR;ELI5:** Gives your app its own tiny notebook and referee in the cloud, so everyone in a chat room or game stays in sync and nothing gets double booked.
 
 Build stateful, coordinated applications on Cloudflare's edge using Durable Objects.
 

@@ -1,10 +1,12 @@
 ---
 name: animation-principles
-description: "Apply motion timing, easing curves, Graph Editor adjustments, overshoot, stagger, and beat sync so animations move naturally instead of stiffly."
+description: "Gives exact timing, easing curves, stagger, overshoot, and beat-sync numbers so motion feels natural instead of stiff. Works with any tool, including After Effects Graph Editor tweaks."
 version: 0.1.0
 ---
 
 # Motion Principles
+
+> **TLDR;ELI5:** Teaches things on screen to move like real objects, speeding up and slowing down the way a ball or a door would, not gliding like a robot.
 
 Decide how something should move so it feels right — independent of the tool used to build it. This skill answers timing, easing, spacing, weight, and rhythm. It does not pick a tech stack; it produces concrete numbers (durations, cubic-bezier curves, stagger offsets, spring configs) ready to hand to any implementation.
 

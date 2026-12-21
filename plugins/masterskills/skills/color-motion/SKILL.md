@@ -1,10 +1,12 @@
 ---
 name: color-motion
-description: "Build motion color palettes, animate smooth OKLCH/Lab gradients, grade video mood, and prevent Rec.709 vs sRGB color shifts on render."
+description: "Picks color palettes for video and animation, builds smooth gradients that don't turn gray, and fixes washed-out After Effects renders. Covers OKLCH, color grading, and export color tags."
 version: 0.1.0
 ---
 
 # Color in Motion
+
+> **TLDR;ELI5:** Helps colors in a video look rich and blend nicely, like mixing paint so the middle doesn't turn muddy.
 
 Choose, pair, and animate color for motion design: building restrained palettes, constructing gradients that read as premium, interpolating colors in perceptually-uniform spaces, and grading a piece for mood and consistency. Produces palettes with exact OKLCH/hex values, gradient CSS/code, and transition parameters.
 

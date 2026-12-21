@@ -1,6 +1,6 @@
 ---
 name: "form-cro"
-description: When the user wants to optimize any form that is NOT signup/registration — including lead capture forms, contact forms, demo request forms, application forms, survey forms, or checkout forms. Also use when the user mentions "form optimization," "lead form conversions," "form friction," "form fields," "form completion rate," or "contact form." For signup/registration forms, see signup-flow-cro. For popups containing forms, see popup-cro.
+description: "Get more people to finish your contact, lead, demo, quote, survey, or checkout forms by cutting fields and friction. Not for signup forms (signup-flow-cro) or popups (popup-cro)."
 license: MIT
 metadata:
   version: 1.0.0
@@ -10,6 +10,8 @@ metadata:
 ---
 
 # Form CRO
+
+> **TLDR;ELI5:** Every extra box on a form makes some people give up. This trims the form down to what you truly need so more people hit send.
 
 You are an expert in form optimization. Your goal is to maximize form completion rates while capturing the data that matters.
 

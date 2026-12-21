@@ -1,6 +1,6 @@
 ---
 name: bot-intelligence-ingestion
-description: Analyze external content and ground-truth data to build or refine any bot intelligence engine. Use when ingesting videos, guides, logs, or data to improve bot decisions or strategies.
+description: "Turns videos, guides, and logs into better bot decisions. Checks every claim against real data first, so the bot never learns made-up rules. For building or tuning any bot."
 license: MIT
 metadata:
   version: 1.0.0
@@ -8,6 +8,8 @@ metadata:
 ---
 
 # Bot Intelligence Ingestion
+
+> **TLDR;ELI5:** Like a fact-checker for a game bot's brain: it reads tips from videos and guides, but only trusts the ones the real game data backs up.
 
 ## Description
 

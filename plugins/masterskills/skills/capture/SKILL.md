@@ -1,6 +1,6 @@
 ---
 name: capture
-description: "Captures and organizes chaotic brain dumps into a structured, actionable system with zero information loss. Use this skill whenever the user says 'capture this', 'brain dump', 'let me dump some ideas', 'I've got a bunch of thoughts', 'here's everything on my mind', 'idea dump', 'let me get this out of my head', 'I need to organize my thoughts', 'here's what I'm thinking', or any variation where someone is unloading a messy stream of ideas, tasks, thoughts, and plans wanting them turned into something coherent. Also trigger when the user pastes or dictates a long, unstructured block of mixed ideas — even without the exact phrase — the intent is the same. Fast-to-action by design: no upfront intake. Output is four sections (Projects/Ideas, Tasks, Connections, How I Can Help) ending with a directive question. Asks at most one mid-organization clarifying question when a single item is genuinely ambiguous between task and project."
+description: "Turns a messy brain dump into projects, tasks, connections, and concrete next steps, losing nothing. Reach for it when you say \"brain dump\", \"capture this\", or paste a wall of thoughts."
 license: MIT
 metadata:
   source_spec: "megaprompts/05-capture-megaprompt.md"
@@ -9,6 +9,8 @@ metadata:
 ---
 
 # Capture — Brain-Dump Organizer
+
+> **TLDR;ELI5:** Like emptying a messy junk drawer onto the table and sorting it into neat piles, without throwing anything away.
 
 A fast-to-action skill for transforming unstructured streams of mixed thoughts, tasks, and ideas into a clean four-section actionable system with zero information loss.
 
@@ -112,7 +114,7 @@ This is where the skill earns its keep — and where **fabrication is forbidden*
 
 If the workspace is inaccessible:
 
-> **Connections:** No workspace accessible from here. If you're running this from Claude Code or have a project with files attached, I can fill this in. Want to share where this work lives?
+> **Connections:** No workspace accessible from here. If you're running this from a coding agent with file access or have a project with files attached, I can fill this in. Want to share where this work lives?
 
 See `references/workspace_detection.md` for the per-context detection-tactic catalog.
 
@@ -156,8 +158,8 @@ The trigger is the `complexity_estimator.py` recommendation OR your judgment whe
 
 | Context | Detection method |
 |---|---|
-| Claude Code CLI | Glob for files matching dump keywords; Grep for content matches; read top-level structure. Use `scripts/workspace_inventory.py`. |
-| Claude.ai with project | Check project knowledge files for thematic overlap. List file titles; surface matches by keyword. |
+| Coding agent CLI | Glob for files matching dump keywords; Grep for content matches; read top-level structure. Use `scripts/workspace_inventory.py`. |
+| Chat app with project | Check project knowledge files for thematic overlap. List file titles; surface matches by keyword. |
 | Connected tools (Notion, Drive, etc.) | Search via MCP if available. |
 | No accessible workspace | State the limitation explicitly; ask user about their setup; do NOT fabricate. |
 

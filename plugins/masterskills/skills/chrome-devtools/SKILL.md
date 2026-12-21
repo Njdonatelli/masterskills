@@ -1,7 +1,9 @@
 ---
 name: chrome-devtools
-description: Uses Chrome DevTools via MCP for efficient debugging, troubleshooting and browser automation. Use when debugging web pages, automating browser interactions, analyzing performance, or inspecting network requests. This skill does not apply to `--slim` mode (MCP configuration).
+description: "Control and inspect Chrome through Chrome DevTools MCP to debug pages, automate clicks and forms, check performance, or read network traffic. Not for --slim MCP mode."
 ---
+
+> **TLDR;ELI5:** Gives the agent hands and eyes inside Chrome so it can click around your site, inspect styles and network traffic, and spot bugs for you.
 
 ## Core Concepts
 

@@ -1,6 +1,6 @@
 ---
 name: deep-work
-description: Use when someone wants to plan a deep work day, time-block their calendar or task list, budget or cut shallow work, protect focus hours, track deep-work sessions and streaks, run an end-of-day shutdown ritual, or says "/deep-work" or "/time-block". Classifies tasks deep vs shallow, builds an energy-first time-blocked schedule that refuses deep demand past the 4-hour ceiling, batches shallow work into at most two windows, and logs focus sessions against a weekly target.
+description: "Plans a focused workday: sorts tasks into deep and shallow, time-blocks the calendar, caps deep work at 4 hours, and logs focus streaks. Use for /deep-work or /time-block."
 argument-hint: "[today's task list]"
 license: MIT
 metadata:
@@ -11,7 +11,9 @@ metadata:
 
 # Deep Work — Time-Block the Day, Budget the Shallow
 
-> **Portability:** Reasoning-led skill with 3 stdlib Python scripts. No external APIs, no LLM calls in scripts. Works in Claude Code CLI and Claude.ai web. The scripts fix the arithmetic; you keep the judgment.
+> **TLDR;ELI5:** Like a coach who guards your best morning hours for hard thinking and bunches emails and chores into two short windows.
+
+> **Portability:** Reasoning-led skill with 3 stdlib Python scripts. No external APIs, no LLM calls in scripts. Works in agent CLIs and web chat apps. The scripts fix the arithmetic; you keep the judgment.
 
 ## What this does
 

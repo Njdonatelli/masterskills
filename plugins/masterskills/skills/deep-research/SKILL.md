@@ -1,9 +1,11 @@
 ---
 name: "deep-research"
-description: "Run a disciplined, multi-source research investigation for a high-stakes question or decision — fan-out web search across many channels, parallel sub-agents, source triangulation (each claim backed by ≥3 independent sources), an adversarial review pass, and every source saved to its own file with verbatim quotes for reuse. Use when a low-quality answer is expensive: strategy work, comparing N products/methods/markets, validating a hypothesis with external data, or mapping how a field works. NOT for quick fact-checks (answer directly), structured 12-dimension competitor scoring (use competitive-teardown), or fast topic overviews where the decision risk is low (use the research router instead)."
+description: "Runs a careful, many-source investigation for high-stakes decisions: parallel searches, 3+ sources per claim, a devil's-advocate pass, and saved quotes. Not for quick facts or competitor scoring."
 ---
 
 # Deep Research — Disciplined Meta-Research
+
+> **TLDR;ELI5:** Like a detective who checks every clue with three witnesses and keeps a file on each one, so you can trust the answer.
 
 Turn "research this topic" into an auditable, reusable investigation instead of a one-shot wall of text. The output is a folder you can return to in a month: every claim traces to a specific source file, the plan documents *why* each choice was made, and a refresh protocol lets you update it later without re-running everything.
 

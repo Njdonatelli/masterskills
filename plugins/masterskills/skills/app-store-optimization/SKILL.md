@@ -1,6 +1,6 @@
 ---
 name: "app-store-optimization"
-description: App Store Optimization (ASO) toolkit for researching keywords, analyzing competitor rankings, generating metadata suggestions, and improving app visibility on Apple App Store and Google Play Store. Use when the user asks about ASO, app store rankings, app metadata, app titles and descriptions, app store listings, app visibility, or mobile app marketing on iOS or Android. Supports keyword research and scoring, competitor keyword analysis, metadata optimization, A/B test planning, launch checklists, and tracking ranking changes.
+description: "Helps more people find and download your app on the Apple App Store and Google Play. Does ASO keyword research, competitor checks, listing rewrites, A/B test plans, and launch checklists."
 triggers:
   - ASO
   - app store optimization
@@ -17,6 +17,8 @@ triggers:
 ---
 
 # App Store Optimization (ASO)
+
+> **TLDR;ELI5:** Like a shop window makeover for your app. Better words in the right spots, so the store shows it to more people and more of them tap install.
 
 ---
 

@@ -1,9 +1,11 @@
 ---
 name: business-investment-advisor
-description: "Business investment analysis and capital allocation advisor. Use when evaluating whether to invest in equipment, real estate, a new business, hiring, technology, or any capital expenditure. Also use for ROI calculations, IRR, NPV, payback period, build vs buy decisions, lease vs buy analysis, vendor evaluation, or deciding where to allocate limited budget for maximum return."
+description: "Checks whether a business purchase pays off: equipment, hires, software, real estate. Runs ROI, payback, NPV, and IRR, weighs build vs buy or lease vs buy, and gives a clear call."
 ---
 
 # Business Investment Advisor
+
+> **TLDR;ELI5:** Like a calculator with opinions: tell it what you want to spend money on, and it shows whether you'd get the money back and how fast.
 
 > Originally contributed by [chad848](https://github.com/chad848) — enhanced and integrated by the claude-skills team.
 

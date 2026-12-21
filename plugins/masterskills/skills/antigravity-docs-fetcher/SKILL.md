@@ -1,12 +1,11 @@
 ---
 name: antigravity-docs-fetcher
-description: >-
-  Fetches, chunks, and searches the Antigravity documentation. Use this to update
-  the local documentation repository monthly, or to search for specific articles
-  and concepts based on immediate needs.
+description: "Keeps a local, searchable copy of the Antigravity docs. Search it for a feature or concept, fetch one page fresh, or refresh the whole copy about once a month."
 ---
 
 # Antigravity Docs Fetcher
+
+> **TLDR;ELI5:** Like keeping a printed manual on your desk instead of searching online every time, and swapping in a new printing each month.
 
 ## Overview
 This skill manages a local repository of the Antigravity documentation, allowing you to search for specific articles or concepts quickly. It also provides the ability to update the repository by scraping the documentation index and fetching the latest articles.

@@ -1,10 +1,12 @@
 ---
 name: diagram-animation
-description: "Animate diagrams, step-by-step flowcharts, architecture sequences, and charts in SVG, Framer Motion, D3, or Remotion."
+description: "Brings diagrams and charts to life step by step: flowcharts that build, lines that draw, bars that grow, numbers that count up. Works in SVG, Framer Motion, D3, or Remotion."
 version: 0.1.0
 ---
 
 # Diagram & Data Animation
+
+> **TLDR;ELI5:** Instead of showing the whole picture at once, it reveals a diagram piece by piece so viewers follow along.
 
 Make structure and data legible by revealing it over time — one idea per beat. Build progressive node/edge reveals, flowing connectors, and animated charts (bars grow, lines draw, numbers count up) for web or video.
 

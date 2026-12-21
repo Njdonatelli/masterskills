@@ -1,9 +1,11 @@
 ---
 name: "changelog-generator"
-description: "Produce consistent, auditable release notes from Conventional Commits. Separates commit parsing, semantic-bump logic, and changelog rendering for automated releases with editorial control. Use when cutting a release, generating CHANGELOG.md from git history, computing the next semantic version from commits, automating release notes in CI, or planning a hotfix/rollback. Examples: 'generate the changelog for v1.4.0', 'what version bump do these commits require', 'we need an emergency hotfix process'."
+description: "Writes release notes and CHANGELOG.md from Conventional Commits, picks the next version number, and checks commit messages. Use when cutting a release or automating notes in CI."
 ---
 
 # Changelog Generator
+
+> **TLDR;ELI5:** Like a diary-keeper for your code: it reads your save notes and writes a tidy list of what changed in each new version.
 
 **Tier:** POWERFUL  
 **Category:** Engineering  

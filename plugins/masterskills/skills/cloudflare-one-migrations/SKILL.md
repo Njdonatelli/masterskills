@@ -1,9 +1,11 @@
 ---
 name: cloudflare-one-migrations
-description: Assess and plan migrations from existing VPN, SWG, or SASE platforms to Cloudflare One, including policy mapping, parity gaps, and rollout.
+description: "Plan a safe move from Zscaler, Palo Alto, or a legacy VPN, SWG, or SASE tool to Cloudflare One. Maps your old security rules, flags feature gaps, and stages a careful rollout."
 ---
 
 # Cloudflare One Migrations
+
+> **TLDR;ELI5:** A moving checklist that copies your old company internet rules over to Cloudflare One step by step, so nothing breaks and nobody gets locked out.
 
 Retrieve current Cloudflare docs, Cloudflare API schemas, and source-vendor export docs before generating exact configuration.
 

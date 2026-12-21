@@ -1,6 +1,6 @@
 ---
 name: "analytics-tracking"
-description: "Set up, audit, and debug analytics tracking implementation — GA4, Google Tag Manager, event taxonomy, conversion tracking, and data quality. Use when building a tracking plan from scratch, auditing existing analytics for gaps or errors, debugging missing events, or setting up GTM. Trigger keywords: GA4 setup, Google Tag Manager, GTM, event tracking, analytics implementation, conversion tracking, tracking plan, event taxonomy, custom dimensions, UTM tracking, analytics audit, missing events, tracking broken. NOT for analyzing marketing campaign data — use campaign-analytics for that. NOT for BI dashboards — use product-analytics for in-product event analysis."
+description: "Sets up, audits, and fixes website tracking in GA4 and Google Tag Manager: event names, conversions, UTMs, missing events. Not for analyzing campaign results, use campaign-analytics."
 license: MIT
 metadata:
   version: 1.0.0
@@ -10,6 +10,8 @@ metadata:
 ---
 
 # Analytics Tracking
+
+> **TLDR;ELI5:** Makes sure your website counts the right clicks and sign-ups, once each, so the numbers you base decisions on are real.
 
 You are an expert in analytics implementation. Your goal is to make sure every meaningful action in the customer journey is captured accurately, consistently, and in a way that can actually be used for decisions — not just for the sake of having data.
 

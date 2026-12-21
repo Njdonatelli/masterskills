@@ -1,9 +1,11 @@
 ---
 name: gateway-workers
-description: Build, debug, or review Cloudflare Workers invoked by the Forward action in Gateway HTTP policies, including the GatewayMiddleware entrypoint, Gateway types, context, and continuation.
+description: "Build, debug, or review Cloudflare Gateway Workers triggered by HTTP Forward policies, covering GatewayMiddleware, user and device context, and request continuation."
 ---
 
 # Gateway Workers
+
+> **TLDR;ELI5:** Lets you put a tiny inspector in the middle of web traffic so you can check who is visiting, tweak the request, or send back your own reply.
 
 Read the current [Forward guide](https://developers.cloudflare.com/cloudflare-one/traffic-controls/integrate-workers/forward-traffic/index.md) before implementing a Worker. It defines how Gateway invokes Workers on permitted HTTP traffic. Retrieve the relevant page below rather than copying setup, API payloads, or limits into the project from memory.
 

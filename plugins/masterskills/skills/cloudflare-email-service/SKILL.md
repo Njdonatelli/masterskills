@@ -1,9 +1,11 @@
 ---
 name: cloudflare-email-service
-description: Implement or troubleshoot Cloudflare Email Sending and Email Routing integrations and their delivery configuration.
+description: "Set up or fix Cloudflare Email Sending and Email Routing to send app emails, handle incoming mail, and keep messages out of spam. Use for Workers, REST API, or agent email integrations."
 ---
 
 # Cloudflare Email Service
+
+> **TLDR;ELI5:** A mailroom guide for Cloudflare that helps your app send messages, sort incoming mail, and avoid getting tossed into junk folders.
 
 Your knowledge of the Cloudflare Email Service, Email Routing or Email Sending may be outdated. **Prefer retrieval over pre-training** for any Cloudflare Email Service task.
 

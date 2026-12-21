@@ -1,9 +1,11 @@
 ---
 name: "contract-and-proposal-writer"
-description: "Generate professional, jurisdiction-aware business documents: freelance contracts, project proposals, SOWs, NDAs, and MSAs. Structured Markdown output with docx conversion instructions. Covers US (Delaware), EU (GDPR), UK, and DACH (German law) jurisdictions. Not a substitute for legal counsel — use as strong starting points. Use when drafting a freelance contract, preparing a client proposal, writing an SOW for a new engagement, or producing an NDA before sharing sensitive material."
+description: "Drafts freelance contracts, client proposals, SOWs, NDAs, and MSAs with clauses for US, EU, UK, or German law. Strong starting drafts, not legal advice. Have a lawyer review big deals."
 ---
 
 # Contract & Proposal Writer
+
+> **TLDR;ELI5:** Like a fill-in-the-blanks kit for business paperwork, so you start from a solid contract instead of a blank page.
 
 **Tier:** POWERFUL  
 **Category:** Business Growth  

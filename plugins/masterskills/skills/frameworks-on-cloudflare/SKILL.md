@@ -1,9 +1,11 @@
 ---
 name: frameworks-on-cloudflare
-description: Build, migrate, and deploy web-framework applications on Cloudflare Workers. Use when a framework project such as Astro, SvelteKit, React Router, TanStack Start, Nuxt, Hono, or a React or Vue SPA targets Cloudflare, or when a framework repository contains Workers deployment configuration.
+description: "Build, migrate, and deploy web apps made with Astro, SvelteKit, React Router, TanStack Start, Nuxt, Hono, React, or Vue onto Cloudflare Workers. For Next.js, use nextjs-on-cloudflare."
 ---
 
 # Build with frameworks on Cloudflare
+
+> **TLDR;ELI5:** Helps you take a website built with popular web builders like Astro, React, or Vue and launch it cleanly on Cloudflare without breaking your setup.
 
 Use the framework as the primary development interface and Cloudflare Workers as the deployment target. Serve static sites and SPA output with [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/index.md). Do not select Pages templates, Pages deployment commands, or Pages-specific presets for new applications. Preserve existing Pages deployments during unrelated maintenance.
 

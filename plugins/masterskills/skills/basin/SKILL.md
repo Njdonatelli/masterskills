@@ -1,9 +1,11 @@
 ---
 name: basin
-description: Build and troubleshoot Cloudflare Basin analytics workflows with Basin Pipelines, Basin Catalog, and Basin SQL. Use for streaming data into R2 Iceberg tables, managing catalogs, or querying those tables; also use for requests using the former Data Platform, Pipelines, R2 Data Catalog, or R2 SQL names.
+description: "Build and debug Cloudflare Basin analytics (Pipelines, Catalog, SQL). Use for R2 Iceberg tables, event streams, or SQL queries, including legacy Data Platform, R2 Data Catalog, or R2 SQL."
 ---
 
 # Cloudflare Basin
+
+> **TLDR;ELI5:** Sets up a data assembly line in Cloudflare that catches incoming events, files them into neat cloud tables, and lets you search huge piles of records.
 
 Basin ingests and transforms events, manages Apache Iceberg tables in R2, and queries them with distributed SQL. Start with the [Basin overview](https://developers.cloudflare.com/basin/index.md) and retrieve the relevant current docs before implementing changes, especially for limits, pricing, permissions, and CLI syntax.
 

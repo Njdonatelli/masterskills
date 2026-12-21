@@ -1,9 +1,11 @@
 ---
 name: "database-designer"
-description: "Use when the user asks to design database schemas, plan data migrations, optimize queries, choose between SQL and NoSQL, or model data relationships."
+description: "Designs and reviews database schemas, finds missing indexes, and plans safe, zero-downtime migrations. Use for SQL vs NoSQL choices, data modeling, or slow queries."
 ---
 
 # Database Designer - POWERFUL Tier Skill
+
+> **TLDR;ELI5:** Like an architect's blueprint for where your app keeps its data, plus a moving plan so nothing breaks during the move.
 
 ## Overview
 

@@ -1,9 +1,11 @@
 ---
 name: "focused-fix"
-description: "Use when the user asks to fix, debug, or make a specific feature/module/area work end-to-end. Triggers: 'make X work', 'fix the Y feature', 'the Z module is broken', 'focus on [area]'. Not for quick single-bug fixes — this is for systematic deep-dive repair across all files and dependencies."
+description: "Repair a whole broken feature or module in order: map its files, trace every dependency, diagnose, then fix and verify. Fits \"make X work\" asks. For one bug, use systematic-debugging."
 ---
 
 # Focused Fix — Deep-Dive Feature Repair
+
+> **TLDR;ELI5:** Like a mechanic who checks every part connected to the broken one before picking up a wrench, then takes it for a test drive.
 
 ## When to Use
 

@@ -1,6 +1,6 @@
 ---
 name: "autoresearch-agent"
-description: "Autonomous experiment loop that optimizes any file by a measurable metric. Inspired by Karpathy's autoresearch. The agent edits a target file, runs a fixed evaluation, keeps improvements (git commit), discards failures (git reset), and loops indefinitely. Use when: user wants to optimize code speed, reduce bundle/image size, improve test pass rate, optimize prompts, improve content quality (headlines, copy, CTR), or run any measurable improvement loop. Requires: a target file, an evaluation command that outputs a metric, and a git repo."
+description: "Autoresearch loop that edits one file, tests it against your metric, keeps wins and rolls back losses with git. Use to optimize speed, size, test pass rate, prompts, or headlines."
 license: MIT
 metadata:
   version: 2.0.0
@@ -10,6 +10,8 @@ metadata:
 ---
 
 # Autoresearch Agent
+
+> **TLDR;ELI5:** Like a tireless tinkerer: it tries a small change, checks the score, keeps it if better, undoes it if worse, and repeats while you sleep.
 
 > You sleep. The agent experiments. You wake up to results.
 

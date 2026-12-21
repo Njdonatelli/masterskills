@@ -1,7 +1,9 @@
 ---
 name: a11y-debugging
-description: Uses Chrome DevTools MCP for accessibility (a11y) debugging and auditing based on web.dev guidelines. Use when testing semantic HTML, ARIA labels, focus states, keyboard navigation, tap targets, and color contrast.
+description: "Audit and debug website accessibility (a11y) via Chrome DevTools MCP using web.dev guidelines. Use to test ARIA labels, keyboard navigation, focus states, tap targets, and color contrast."
 ---
+
+> **TLDR;ELI5:** Checks your live website in Chrome to catch spots that block screen readers, keyboard users, or low-vision visitors, and points right to the broken parts.
 
 ## Core Concepts
 

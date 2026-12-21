@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Captures the user's brand identity once via a 10-question onboarding wizard (primary/accent HEX + heading + body Google Fonts + design style editorial/technical/minimal/playful + default output directory + syntax theme + TOC behavior + optional logo/company), validates body-text and link contrast against WCAG 2.2 AA, derives 12 CSS custom properties in HSL space, and stores the result for every markdown-html converter to consume. Use before any markdown-html conversion. Triggers on first-run onboarding ("set up the brand", "configure markdown-html", "run onboarding"), on explicit reset ("reset the design system", "re-onboard"), and is checked by every converter via config_loader.py before rendering. Refuses to save if body-text contrast fails AA 4.5:1 or the output dir isn't writable. Precedence: project (./.markdown-html/) > global (~/.config/markdown-html/) > built-in defaults; MARKDOWN_HTML_NO_CONFIG=1 bypasses.
+description: "Sets up your brand colors, fonts, and style once with a 10-question wizard, checks text contrast, and shares it with every markdown-to-HTML converter. Use to onboard or reset the design system."
 version: 2.10.0
 author: Alireza Rezvani
 license: MIT
@@ -9,6 +9,8 @@ compatible_tools: [claude-code, codex-cli, cursor, antigravity, opencode, gemini
 ---
 
 # Design System — Onboarding + Shared Brand Tokens
+
+> **TLDR;ELI5:** Like filling out a style card once so every document you turn into a web page comes out in your colors and fonts.
 
 The design-system skill is the **shared brand owner** for the markdown-html plugin. Run its onboarding once. Every converter (`md-document`, `md-review`, `md-slides`) reads the resulting config via `config_loader.py` and applies the same 12 CSS custom properties to its output. Without this, conversions render with placeholder defaults — technically functional but unbranded.
 

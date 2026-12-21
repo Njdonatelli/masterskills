@@ -1,9 +1,11 @@
 ---
 name: explainroo
-description: "Create local narrated explainer, tutorial, or short MP4 videos with explainroo using offline voice synthesis and word-synced scenes."
+description: "Make narrated explainer, tutorial, or short MP4 videos on your own computer with explainroo. Writes the script and scenes, voices them offline, and syncs visuals to each spoken word."
 ---
 
 # explainroo for coding agents
+
+> **TLDR;ELI5:** You give it a topic. It writes what to say and what to show, then a computer voice reads it while pictures pop up right on cue.
 
 Run explainroo with `npx --yes explainroo`. `--yes` stops `npx` from waiting
 on its install question. In a source checkout, run `node bin/explainroo.js`

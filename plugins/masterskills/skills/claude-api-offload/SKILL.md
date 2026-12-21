@@ -1,9 +1,11 @@
 ---
 name: claude-api-offload
-description: Reroute Antigravity prompts to remaining Anthropic Claude API credits via claude-api-workers MCP or claude-api.ps1 without touching Claude Max OAuth.
+description: "Send prompts to leftover Anthropic API credits via the claude-api-workers MCP or claude-api.ps1, without touching Claude Max OAuth. Use to burn credits or get a second opinion."
 ---
 
 # Claude API Token Offload (Antigravity -> Anthropic API)
+
+> **TLDR;ELI5:** Like spending a leftover gift card before it expires, while your main membership stays untouched.
 
 Use this skill when Nick asks to **burn remaining Claude API credits**, **reroute prompts to Claude API**, **save Antigravity quota using Claude**, or get a second opinion from Claude (`haiku`, `sonnet`, `opus`, `fable`) without touching his Claude Max OAuth subscription.
 

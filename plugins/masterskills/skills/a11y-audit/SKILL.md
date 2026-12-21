@@ -1,9 +1,11 @@
 ---
 name: "a11y-audit"
-description: "Accessibility audit skill for scanning, fixing, and verifying WCAG 2.2 Level A and AA compliance across React, Next.js, Vue, Angular, Svelte, and plain HTML codebases. Use when auditing accessibility, fixing a11y violations, checking color contrast, generating compliance reports, or integrating accessibility checks into CI/CD pipelines."
+description: "Finds and fixes accessibility problems so people using screen readers or keyboards can use your site. Checks WCAG 2.2 A and AA rules and color contrast, with fix code and compliance reports."
 ---
 
 # Accessibility Audit
+
+> **TLDR;ELI5:** Like a building inspector checking for ramps and handrails, but for websites. It spots what blocks disabled users and shows the fix.
 
 WCAG 2.2 Accessibility Audit and Remediation Skill
 

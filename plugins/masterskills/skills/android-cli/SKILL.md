@@ -1,6 +1,6 @@
 ---
 name: android-cli
-description: Provides instructions for installing and using the `android` CLI. The `android` command-line tool is a critical tool for Android development and helps you create new Android projects, install APKs onto devices and emulators and launch and run apps on them, manage and interact with Android virtual devices (including screenshots and UI inspection), manage Android SDK components, inspect built artifacts (APK, AAB, JAR, AAR) for build and optimization details, render Compose previews, look up official Android documentation, and discover and install official Android skills.
+description: "Installs and uses the android CLI to create Android projects, run apps on devices or emulators, grab screenshots and UI dumps, manage the SDK, inspect APKs, and search official Android docs."
 license: Complete terms in LICENSE.txt
 metadata:
   author: Google LLC
@@ -18,6 +18,8 @@ metadata:
 ---
 
 # Android CLI Specialist
+
+> **TLDR;ELI5:** A remote control for Android development. One tool builds the app, puts it on a phone or emulator, and shows what is on the screen.
 
 This skill provides instructions for using the `android` CLI tool. The tool
 includes various commands for creating projects, running applications,

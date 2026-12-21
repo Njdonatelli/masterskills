@@ -1,9 +1,11 @@
 ---
 name: artifacts
-description: Build, debug, or review code that uses Cloudflare Artifacts, Git-compatible versioned storage, from Workers, the REST API, or Git clients. Use for the env.ARTIFACTS binding, creating, forking, or importing repositories, repo-scoped tokens, and pushing commits from a Worker.
+description: "Build, debug, or review Cloudflare Artifacts (Git versioned storage) from Workers, REST, or Git clients. Use for env.ARTIFACTS, creating or forking repos, scoped tokens, and Worker pushes."
 ---
 
 # Cloudflare Artifacts
+
+> **TLDR;ELI5:** Helps your Cloudflare apps store and track file history, like giving them built-in mini version folders they can copy, share, and update.
 
 Artifacts is Git-compatible versioned storage: namespaces hold repositories, and each repository has a Git remote. Your knowledge of the Artifacts API may be outdated or missing. **Prefer retrieval over pre-training**: read the matching page below before writing code, and treat the docs and generated types as the source of truth over this skill.
 

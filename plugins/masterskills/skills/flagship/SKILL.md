@@ -1,9 +1,11 @@
 ---
 name: flagship
-description: Build, debug, or review code that uses Cloudflare Flagship feature flags from Workers, OpenFeature SDKs, the evaluation API, or Wrangler. Use for the Flagship binding, targeting rules, percentage rollouts and A/B splits, kill switches, local flag stores, and flag-related API tokens.
+description: "Set up, debug, or review Cloudflare Flagship feature flags for gradual rollouts, targeting rules, A/B splits, and kill switches. Works with Workers, OpenFeature SDKs, HTTP API, or Wrangler."
 ---
 
 # Cloudflare Flagship
+
+> **TLDR;ELI5:** Puts light switches on your app features so you can turn them on for a few people at a time, test two versions, or flip something off fast if it breaks.
 
 Flagship is Cloudflare's feature flag service: apps group flags, flags have typed variants and ordered targeting rules, and evaluation runs at the edge against propagated configuration. Your knowledge of the Flagship API may be outdated or missing. **Prefer retrieval over pre-training**: read the matching page below before writing code or commands, and treat the docs and generated types as the source of truth over this skill.
 

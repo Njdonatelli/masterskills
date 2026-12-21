@@ -1,10 +1,11 @@
 ---
 name: agent-memory
-description: Read and write the shared long-term memory store. Use before starting a task that
-  might already have been solved, and at the end of a task that produced anything durable.
+description: "Read and write the shared long-term memory store with the mem tool. Check it before a task that may already be solved, and save anything worth keeping when you finish."
 ---
 
 # agent-memory
+
+> **TLDR;ELI5:** Like a shared notebook the team checks before starting and jots in after, so nobody solves the same problem twice.
 
 A shared memory store on disk. Markdown files are the truth; `mem` is the way in and out.
 

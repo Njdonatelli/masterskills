@@ -1,9 +1,11 @@
 ---
 name: "env-secrets-manager"
-description: "Manage environment-variable hygiene and secrets safety across local development and production. Practical auditing, drift awareness, rotation readiness. Use when auditing .env files for committed secrets, planning a credential rotation, debugging missing-env-var production incidents, or hardening a new project against secrets leakage."
+description: "Finds passwords and API keys accidentally left in code or .env files, ranks how bad each leak is, and guides rotating them. Use before pushing config changes or when a secret may have leaked."
 ---
 
 # Env & Secrets Manager
+
+> **TLDR;ELI5:** Like checking you did not leave your house keys taped to the front door, then changing the locks if you did.
 
 **Tier:** POWERFUL
 **Category:** Engineering

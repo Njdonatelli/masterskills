@@ -1,6 +1,6 @@
 ---
 name: dossier
-description: "Decision-grade entity research skill — produces a hypothesis-tested dossier on a specific company, person, nonprofit, or government org, not a generic profile. Forcing intake makes the user state their hypothesis upfront (what they already believe and want to verify or disprove) so the dossier tests it rather than confirms it. Output is an editable Word document (.docx) with verdict on the hypothesis, identity facts, 12-month activity timeline, network and reputation signals, red flags, conversation hooks tied to specific findings, and source-provenance audit log. Uses WebSearch + WebFetch + free APIs (SEC EDGAR, GitHub, ProPublica) as workhorses; optional BYOK MCPs enhance coverage. Use when the user asks for background research, diligence, or meeting prep on a specific entity (e.g., 'prep me for a meeting with [person/company]', 'due diligence on [company]'). Honors sensitivity exclusions for journalism + personal-vetting contexts."
+description: "Researches a company, person, nonprofit, or agency to test a hunch you already have, then delivers a sourced Word report with red flags and talking points. Use for meeting prep or diligence."
 license: MIT
 metadata:
   source_spec: "megaprompts/12-dossier-megaprompt.md"
@@ -11,7 +11,9 @@ metadata:
 
 # Dossier — Decision-Grade Entity Research
 
-> **Portability:** Requires `WebSearch` + `WebFetch`, Node.js with `docx` package, and optionally `bash_tool` + `curl` for free APIs (SEC EDGAR, GitHub, ProPublica). BYOK MCPs (LinkedIn, Crunchbase, Apollo, Pitchbook, SimilarWeb) are optional enhancements. Works in Claude Code CLI natively.
+> **TLDR;ELI5:** Like a private investigator you brief with your theory first, so the report checks whether you are right instead of just agreeing.
+
+> **Portability:** Requires `WebSearch` + `WebFetch`, Node.js with `docx` package, and optionally `bash_tool` + `curl` for free APIs (SEC EDGAR, GitHub, ProPublica). BYOK MCPs (LinkedIn, Crunchbase, Apollo, Pitchbook, SimilarWeb) are optional enhancements. Works natively in agent CLIs with web search and fetch tools.
 
 ## Non-Generic Framing — The Differentiator
 

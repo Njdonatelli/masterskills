@@ -1,12 +1,11 @@
 ---
 name: agent-reach
-description: "Read-only search and reading of Twitter/X, Reddit, YouTube, GitHub, LinkedIn jobs, Bilibili, Xiaohongshu and more via the agent-reach CLI. Use when built-in web tools fail, or to manage Agent Reach."
-metadata:
-  homepage: https://github.com/Panniantong/Agent-Reach
-  version: "1.6.1"
+description: "Searches and reads Twitter/X, Reddit, YouTube, GitHub, LinkedIn jobs, Bilibili, Xiaohongshu and more through the agent-reach CLI, read-only. Use when normal web tools come up short."
 ---
 
 # Agent Reach
+
+> **TLDR;ELI5:** One key that opens lots of social sites. The agent can look up posts, videos, and comments there without posting or changing anything.
 
 One command for every platform: `agent-reach`. Read-only; prints one JSON object by default.
 

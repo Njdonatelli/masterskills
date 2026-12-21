@@ -1,9 +1,11 @@
 ---
 name: "agent-designer"
-description: "Use when the user asks to design a multi-agent system, pick an orchestration pattern (supervisor/swarm/pipeline), generate tool schemas for agents, or evaluate agent execution logs for cost, latency, and failure bottlenecks. Examples: 'design an agent architecture for research automation', 'generate Anthropic tool schemas from these tool descriptions', 'analyze these agent run logs for bottlenecks'. NOT for Claude Code workflow files (use workflow-builder) or single-agent prompt design (use agent-workflow-designer)."
+description: "Plans multi-agent AI systems: picks a setup like supervisor, pipeline, or swarm, writes tool schemas, and reads run logs to find slow, costly, or failing steps. Not for single-agent prompts."
 ---
 
 # Agent Designer — Multi-Agent System Architecture
+
+> **TLDR;ELI5:** Like drawing an org chart for a team of AI helpers. It decides who does what, how they talk, and later checks where the team gets stuck.
 
 Design, schema-generate, and evaluate multi-agent systems with three deterministic tools. The scripts are the workflow — do not freehand an architecture when the planner can score one from requirements.
 

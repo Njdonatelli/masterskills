@@ -1,9 +1,11 @@
 ---
 name: diagnosing-bugs
-description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
+description: "Tracks down hard bugs and slowdowns by first building a quick, repeatable test that shows the failure. Use when something is broken, failing, or slow, or you say \"debug this\"."
 ---
 
 # Diagnosing Bugs
+
+> **TLDR;ELI5:** Before guessing at the fix, it builds a button that lights up red whenever the bug happens, then hunts until it stays green.
 
 A discipline for hard bugs. Skip phases only when explicitly justified.
 

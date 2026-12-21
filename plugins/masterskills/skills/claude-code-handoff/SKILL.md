@@ -1,9 +1,11 @@
 ---
 name: claude-code-handoff
-description: Send prompts with Antigravity session context (transcript, artifacts, workspace) to Claude Code via OAuth. Use when handing off or delegating a task to Claude Code.
+description: "Hand a task to Claude Code on Nick's Max subscription, packing up the current Antigravity chat, files, and workspace so it starts with full context. Use to delegate or hand off work."
 ---
 
 # Claude Code Handoff (Antigravity -> Claude Code)
+
+> **TLDR;ELI5:** Like writing a handover note for a coworker taking your shift, then passing it to them along with the job.
 
 Send a prompt along with current Antigravity session context (transcript tail, artifacts, workspace, and extra files) to local **Claude Code** (`C:\Users\nicol\.local\bin\claude.exe`) using Nick's **Claude Max OAuth** subscription.
 

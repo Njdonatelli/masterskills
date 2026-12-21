@@ -1,9 +1,11 @@
 ---
 name: antigravity-ide
-description: Drive Antigravity IDE and its agent from Claude Code's terminal: open files at a line, show diffs, manage extensions, run agy prompts, and check MCP/skill parity with Antigravity.
+description: "Control the Antigravity IDE and its agy agent from a Claude Code terminal: open files at a line, show diffs, manage extensions, run agy prompts, check MCP and skill parity."
 ---
 
 # Antigravity IDE from Claude Code
+
+> **TLDR;ELI5:** A remote control for the Antigravity editor, so the terminal agent can open files, show changes side by side, and keep both apps' tools in sync.
 
 Two separate apps are installed. Commands here target the editor unless they say `agy`.
 

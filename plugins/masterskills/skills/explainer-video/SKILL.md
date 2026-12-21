@@ -1,10 +1,12 @@
 ---
 name: explainer-video
-description: "Plan and build 30 to 90 second animated explainer videos from script and storyboard through scene animation, narration sync, captions, and polish."
+description: "Plans and builds a 30 to 90 second animated explainer video: script, storyboard, animated scenes, voiceover timing, and captions. Use for product, how-it-works, or onboarding videos."
 version: 0.1.0
 ---
 
 # Explainer Video
+
+> **TLDR;ELI5:** It turns one big idea into a short cartoon-style video that names a problem, shows the fix, and explains how it works.
 
 Turn one message into a paced, narrated 30–90s short. Run the full pipeline: script → storyboard → scene build → narration/caption sync → edit → polish, with a consistent style system throughout.
 

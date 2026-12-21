@@ -1,9 +1,11 @@
 ---
 name: "browser-automation"
-description: "Use when the user asks to automate browser tasks, scrape websites, fill forms, capture screenshots, extract structured data from web pages, or build web automation workflows. NOT for testing — use playwright-pro for that."
+description: "Builds Playwright scripts that drive a web browser for you: scrape sites, fill forms, take screenshots or PDFs, and pull data from pages. Not for tests, use playwright-pro."
 ---
 
 # Browser Automation - POWERFUL
+
+> **TLDR;ELI5:** Like a robot that clicks around websites for you, copying tables, filling in forms, and snapping pictures of pages.
 
 ## Overview
 

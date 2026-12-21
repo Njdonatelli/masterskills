@@ -1,10 +1,12 @@
 ---
 name: after-effects
-description: "Write After Effects expressions, rig controls, build MOGRTs, choose export codecs with alpha, fix slow renders, organize projects, and write ExtendScript."
+description: "Hands you ready-to-paste After Effects expressions, rigs, MOGRT setups, ExtendScript, and export settings. Use it to fix black backgrounds on alpha exports, slow renders, or messy projects."
 version: 0.1.0
 ---
 
 # After Effects
+
+> **TLDR;ELI5:** A cheat sheet for After Effects. Copy the snippet or setting it gives you, paste it in, and your animation or export just works.
 
 After Effects is GUI software, so this skill delivers knowledge and ready-to-paste assets — expressions, rig setups, export checklists, diagnostic flows, naming schemes, and ExtendScript — rather than a rendered file. It is a hub covering four domains; route to the matching reference for depth and complete recipes.
 

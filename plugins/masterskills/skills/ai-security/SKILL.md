@@ -1,9 +1,11 @@
 ---
 name: "ai-security"
-description: "Use when assessing AI/ML systems for prompt injection, jailbreak vulnerabilities, model inversion risk, data poisoning exposure, or agent tool abuse. Covers MITRE ATLAS technique mapping, injection signature detection, and adversarial robustness scoring."
+description: "Tests AI chatbots and agents for security holes like prompt injection, jailbreaks, tool abuse, and leaked or poisoned data. Maps findings to MITRE ATLAS and suggests guardrails."
 ---
 
 # AI Security
+
+> **TLDR;ELI5:** Like a locksmith testing your doors, but for AI. It tries the tricks bad actors use to make a chatbot misbehave and shows where to add locks.
 
 AI and LLM security assessment skill for detecting prompt injection, jailbreak vulnerabilities, model inversion risk, data poisoning exposure, and agent tool abuse. This is NOT general application security (see security-pen-testing) or behavioral anomaly detection in infrastructure (see threat-detection) — this is about security assessment of AI/ML systems and LLM-based agents specifically.
 

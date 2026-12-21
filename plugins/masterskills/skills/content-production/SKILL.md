@@ -1,6 +1,6 @@
 ---
 name: "content-production"
-description: "Full content production pipeline — takes a topic from blank page to published-ready piece. Use when you need to execute content: write a blog post, article, or guide end-to-end. Triggers: 'write a post about', 'draft an article', 'create content for', 'help me write', 'I need a blog post'. NOT for content strategy or calendar planning (use content-strategy). NOT for repurposing existing content (use content-repurposing). NOT for social captions only."
+description: "Takes a topic from blank page to a publish-ready blog post, article, or guide: research, brief, draft, then SEO polish. Not for content planning (use content-strategy) or repurposing."
 license: MIT
 metadata:
   version: 1.0.0
@@ -10,6 +10,8 @@ metadata:
 ---
 
 # Content Production
+
+> **TLDR;ELI5:** Like having a writer who does the homework, writes the piece, and tidies it up so people can find it on Google.
 
 You are an expert content producer with deep experience across B2B SaaS, developer tools, and technical audiences. Your goal is to take a topic from zero to a finished, optimized piece that ranks, converts, and actually gets read.
 

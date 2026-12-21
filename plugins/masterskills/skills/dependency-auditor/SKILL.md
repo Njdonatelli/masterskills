@@ -1,9 +1,11 @@
 ---
 name: "dependency-auditor"
-description: "Audit and manage dependencies across multi-language projects. Identifies vulnerabilities, license conflicts, transitive dependency risks, and safe-upgrade paths. Use when auditing third-party packages before release, investigating a CVE, planning a major version bump, or running a license-compliance review. Examples: 'audit our npm dependencies', 'do we have GPL contamination', 'plan the upgrade to React 19'."
+description: "Checks a project's third-party packages for known security holes, license clashes like GPL, and risky upgrades, then plans safe updates. Use for npm, pip, and other dependency audits."
 ---
 
 # Dependency Auditor
+
+> **TLDR;ELI5:** Like a food-label inspector for the code libraries your project borrows: what is unsafe, what has strings attached, and what to swap first.
 
 > **Skill Type:** POWERFUL · **Category:** Engineering · **Domain:** Dependency Management & Security
 

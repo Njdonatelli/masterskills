@@ -1,7 +1,9 @@
 ---
 name: cookie-debugging
-description: Uses Chrome DevTools MCP for inspecting, debugging, and testing cookies, session state, authentication issues, and cookie consent compliance. Use when diagnosing 401/403 errors, authentication redirects, session expiration, Cookie/Set-Cookie header issues, cookie banner consent conformance, or third-party cookie/SameSite/Partitioned cookie warnings.
+description: "Inspect and debug browser cookies, login sessions, and consent banners with Chrome DevTools MCP. Use for 401/403 login errors, auth redirects, Set-Cookie headers, or SameSite warnings."
 ---
+
+> **TLDR;ELI5:** Peeks under Chrome's hood at the little login and tracking tokens websites leave behind, helping you track down random sign-outs or broken consent popups.
 
 ## Core Concepts
 

@@ -1,10 +1,12 @@
 ---
 name: beat-sync-editing
-description: "Sync video cuts to music BPM, add match cuts, J-cuts, L-cuts, and speed ramps, and convert edit timelines to NLE or Remotion frames."
+description: "Times video cuts to the music's beat (BPM), and plans match cuts, J-cuts, L-cuts, and speed ramps. Turns the edit plan into exact frame numbers for an editor or Remotion."
 version: 0.1.0
 ---
 
 # Beat-Sync Editing (Cuts & Rhythm)
+
+> **TLDR;ELI5:** Like a drummer for your video: every cut lands on the beat, so the whole edit feels like it's dancing to the song.
 
 The timeline craft: how clips and beats assemble into a piece that *feels* right. Editing is temporal design — when a cut lands matters as much as what is on screen. This skill turns musical and narrative structure into concrete cut points, transitions, and retimes, expressible in an NLE or as frame numbers in code.
 

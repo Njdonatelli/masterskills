@@ -1,9 +1,11 @@
 ---
 name: "api-test-suite-builder"
-description: "Use when the user asks to generate API tests, create integration test suites, test REST endpoints, or build contract tests."
+description: "Scans your API routes and writes ready-to-run tests for auth, bad input, error codes, paging, uploads, and rate limits. Covers Next.js, Express, FastAPI, and Django REST."
 ---
 
 # API Test Suite Builder
+
+> **TLDR;ELI5:** Like a crash-test crew for your server. It throws good and bad requests at every endpoint and writes tests for what should come back.
 
 **Tier:** POWERFUL
 **Category:** Engineering

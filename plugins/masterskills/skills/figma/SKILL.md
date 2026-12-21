@@ -1,7 +1,9 @@
 ---
 name: figma
-description: "Import Figma designs, brand tokens, components, and storyboard frames into HyperFrames videos as reconstructed motion and shaders."
+description: "Bring Figma designs into HyperFrames videos: logos, brand colors and fonts, components, motion, shaders, and storyboard frames, saved locally so renders never call Figma again."
 ---
+
+> **TLDR;ELI5:** Like photocopying pieces of a design board into your video project, so the video stays on brand without going back to the original.
 
 **Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder ([rules](../hyperframes/references/plugin-installation.md)).
 

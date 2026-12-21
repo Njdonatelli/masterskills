@@ -1,9 +1,11 @@
 ---
 name: codebase-design
-description: Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.
+description: "Shared words and rules for designing deep modules: small, simple interfaces hiding lots of work. Use when shaping a module's interface, picking a seam, or making code easier to test."
 ---
 
 # Codebase Design
+
+> **TLDR;ELI5:** Like a TV remote: a few buttons outside, lots of clever stuff hidden inside. It helps you build code parts that work the same way.
 
 Design **deep modules**: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. Use this language and these principles wherever code is being designed or restructured. The aim is leverage for callers, locality for maintainers, and testability for everyone.
 

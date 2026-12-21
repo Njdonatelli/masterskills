@@ -1,6 +1,6 @@
 ---
 name: "docker-development"
-description: "Docker and container development agent skill and plugin for Dockerfile optimization, docker-compose orchestration, multi-stage builds, and container security hardening. Use when: user wants to optimize a Dockerfile, create or improve docker-compose configurations, implement multi-stage builds, audit container security, reduce image size, or follow container best practices. Covers build performance, layer caching, secret management, and production-ready container patterns."
+description: "Makes Docker images smaller, builds faster, and containers safer. Use to fix a Dockerfile, set up docker-compose, add multi-stage builds, or run a container security check."
 license: MIT
 metadata:
   version: 1.0.0
@@ -10,6 +10,8 @@ metadata:
 ---
 
 # Docker Development
+
+> **TLDR;ELI5:** Like packing a suitcase smarter: only what the app needs to run, packed in an order that is quick to repack and hard to break into.
 
 > Smaller images. Faster builds. Secure containers. No guesswork.
 

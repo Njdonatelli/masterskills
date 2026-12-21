@@ -1,16 +1,11 @@
 ---
 name: antigravity-guide
-description: >-
-  Guide and live docs workflow for Google Antigravity (AGY, `agy` CLI, App,
-  IDE, extensions, Python SDK). Activate for questions on Antigravity features,
-  models, sign-in, plans, Google Workspace, Gemini for business (Team Standard
-  and Team Premium), pay-as-you-go (PAYG), pricing, billing, quotas, AI credits,
-  upgrades, releases, or customizations—including short names ("Neon", "Carbon",
-  "Hydrogen", "Orchestrator") when asking about models or plans, not unrelated
-  products like Neon Postgres.
+description: "Looks up Google Antigravity (AGY) docs for the App, IDE, CLI, SDK, plans, billing, quotas, and Neon, Carbon, Hydrogen, or Orchestrator models. Use for any AGY question."
 ---
 
 # Google Antigravity (AGY) Guide & Sitemap
+
+> **TLDR;ELI5:** The official handbook for Google Antigravity, checking live help pages so you always get fresh answers on features, plans, and pricing.
 
 Google Antigravity is an AI-first development platform.
 

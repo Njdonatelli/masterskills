@@ -1,9 +1,11 @@
 ---
 name: api-token-offload
-description: Offload heavy Antigravity tasks to Google GEMINI_API_KEY tokens via gemini-api-workers MCP or agy-api.ps1 to preserve weekly OAuth quota.
+description: "Moves heavy Antigravity jobs onto Google GEMINI_API_KEY credits through the gemini-api-workers MCP or agy-api.ps1, saving the weekly OAuth quota. For Claude API credits, use claude-api-offload."
 ---
 
 # API Token Offload (Google & Antigravity)
+
+> **TLDR;ELI5:** Like paying for a big job with a gift card instead of your main account, so your weekly allowance lasts longer.
 
 Use this skill when Nick asks to **save weekly OAuth quota**, **use Google API credits/tokens**, or offload heavy multi-step coding, bulk file analysis, or long-form drafting from Antigravity App onto `GEMINI_API_KEY`. For **Anthropic Claude API credits**, use the sibling `claude-api-offload` skill (`claude-api-workers` MCP).
 
