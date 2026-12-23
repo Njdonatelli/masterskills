@@ -1,6 +1,6 @@
 ---
 name: "codebase-onboarding"
-description: "Scans a codebase and drafts onboarding docs for new engineers, tech leads, or contractors: stack, key files, setup steps, and architecture overview. Use when someone joins a project."
+description: "Draft codebase onboarding docs for new devs"
 ---
 
 # Codebase Onboarding

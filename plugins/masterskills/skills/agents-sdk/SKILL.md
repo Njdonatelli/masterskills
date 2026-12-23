@@ -1,6 +1,6 @@
 ---
 name: agents-sdk
-description: "Build, debug, or review Cloudflare Agents SDK apps with the agents package, checking current docs for state, WebSockets, schedules, and workflows. Use for Cloudflare AI agent projects."
+description: "Build apps with Cloudflare Agents SDK"
 ---
 
 # Cloudflare Agents SDK

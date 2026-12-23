@@ -1,6 +1,6 @@
 ---
 name: "dependency-auditor"
-description: "Checks a project's third-party packages for known security holes, license clashes like GPL, and risky upgrades, then plans safe updates. Use for npm, pip, and other dependency audits."
+description: "Audit npm/pip packages for CVEs and GPL"
 ---
 
 # Dependency Auditor

@@ -1,6 +1,6 @@
 ---
 name: "full-page-screenshot"
-description: "Capture a full-page or long screenshot of any web page as one PNG, including scrolled-off parts, lazy-loaded images, and app-style pages. Runs through Chrome with Node.js 22+."
+description: "Capture full-page web PNG via Chrome"
 ---
 
 # Full Page Screenshot

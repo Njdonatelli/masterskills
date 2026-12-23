@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: "Pins down what the words in your project mean, challenges fuzzy terms, and writes them into a CONTEXT.md glossary or an ADR decision record. Use when naming and defining things in code."
+description: "Define domain terms in CONTEXT.md and ADRs"
 ---
 
 # Domain Modeling

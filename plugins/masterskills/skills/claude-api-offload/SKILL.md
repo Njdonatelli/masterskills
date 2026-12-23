@@ -1,6 +1,6 @@
 ---
 name: claude-api-offload
-description: "Send prompts to leftover Anthropic API credits via the claude-api-workers MCP or claude-api.ps1, without touching Claude Max OAuth. Use to burn credits or get a second opinion."
+description: "Offload prompts to Anthropic API credits"
 ---
 
 # Claude API Token Offload (Antigravity -> Anthropic API)

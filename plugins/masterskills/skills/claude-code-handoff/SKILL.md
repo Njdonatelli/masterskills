@@ -1,6 +1,6 @@
 ---
 name: claude-code-handoff
-description: "Hand a task to Claude Code on Nick's Max subscription, packing up the current Antigravity chat, files, and workspace so it starts with full context. Use to delegate or hand off work."
+description: "Hand off current task context to Claude Code"
 ---
 
 # Claude Code Handoff (Antigravity -> Claude Code)

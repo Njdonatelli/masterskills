@@ -1,6 +1,6 @@
 ---
 name: animation-principles
-description: "Gives exact timing, easing curves, stagger, overshoot, and beat-sync numbers so motion feels natural instead of stiff. Works with any tool, including After Effects Graph Editor tweaks."
+description: "Tune motion timing, easing, and stagger"
 version: 0.1.0
 ---
 

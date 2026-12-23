@@ -1,6 +1,6 @@
 ---
 name: "ci-cd-pipeline-builder"
-description: "Looks at your project's files to figure out its stack, then writes a starter CI/CD pipeline for GitHub Actions or GitLab CI with lint, test, build, and gated deploy steps."
+description: "Draft GitHub Actions or GitLab CI pipelines"
 ---
 
 # CI/CD Pipeline Builder

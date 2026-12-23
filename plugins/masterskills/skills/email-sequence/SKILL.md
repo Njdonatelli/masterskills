@@ -1,6 +1,6 @@
 ---
 name: "email-sequence"
-description: "Writes and fine-tunes email sequences: welcome, onboarding, nurture, re-engagement, and drip campaigns, with timing and subject lines. For in-app onboarding, use onboarding-cro."
+description: "Write drip and nurture email sequences"
 license: MIT
 metadata:
   version: 1.0.0

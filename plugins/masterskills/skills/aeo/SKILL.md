@@ -1,6 +1,6 @@
 ---
 name: aeo
-description: "Helps your content get quoted as a source by AI answer engines like ChatGPT and Perplexity. Runs an AEO audit, scores trust signals (E-E-A-T), suggests rewrites, and tracks citations."
+description: "Run AEO audits for AI answer citations"
 ---
 
 # Answer Engine Optimization (AEO)

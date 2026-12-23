@@ -1,6 +1,6 @@
 ---
 name: antigravity-docs-fetcher
-description: "Keeps a local, searchable copy of the Antigravity docs. Search it for a feature or concept, fetch one page fresh, or refresh the whole copy about once a month."
+description: "Fetch and search local Antigravity docs"
 ---
 
 # Antigravity Docs Fetcher

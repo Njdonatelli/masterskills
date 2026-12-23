@@ -1,6 +1,6 @@
 ---
 name: "content-production"
-description: "Takes a topic from blank page to a publish-ready blog post, article, or guide: research, brief, draft, then SEO polish. Not for content planning (use content-strategy) or repurposing."
+description: "Draft and SEO-polish blog posts and guides"
 license: MIT
 metadata:
   version: 1.0.0

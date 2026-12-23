@@ -1,6 +1,6 @@
 ---
 name: agent-memory
-description: "Read and write the shared long-term memory store with the mem tool. Check it before a task that may already be solved, and save anything worth keeping when you finish."
+description: "Read and write shared memory via mem tool"
 ---
 
 # agent-memory

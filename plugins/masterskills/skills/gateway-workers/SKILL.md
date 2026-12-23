@@ -1,6 +1,6 @@
 ---
 name: gateway-workers
-description: "Build, debug, or review Cloudflare Gateway Workers triggered by HTTP Forward policies, covering GatewayMiddleware, user and device context, and request continuation."
+description: "Build and debug Cloudflare Gateway Workers"
 ---
 
 # Gateway Workers

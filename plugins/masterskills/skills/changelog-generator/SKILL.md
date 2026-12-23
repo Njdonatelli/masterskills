@@ -1,6 +1,6 @@
 ---
 name: "changelog-generator"
-description: "Writes release notes and CHANGELOG.md from Conventional Commits, picks the next version number, and checks commit messages. Use when cutting a release or automating notes in CI."
+description: "Write CHANGELOG.md and pick release versions"
 ---
 
 # Changelog Generator

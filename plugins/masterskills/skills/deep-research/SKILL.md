@@ -1,6 +1,6 @@
 ---
 name: "deep-research"
-description: "Runs a careful, many-source investigation for high-stakes decisions: parallel searches, 3+ sources per claim, a devil's-advocate pass, and saved quotes. Not for quick facts or competitor scoring."
+description: "Research high-stakes topics with 3+ sources"
 ---
 
 # Deep Research — Disciplined Meta-Research

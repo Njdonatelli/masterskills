@@ -1,6 +1,6 @@
 ---
 name: artifacts
-description: "Build, debug, or review Cloudflare Artifacts (Git versioned storage) from Workers, REST, or Git clients. Use for env.ARTIFACTS, creating or forking repos, scoped tokens, and Worker pushes."
+description: "Build apps with Cloudflare Artifacts Git"
 ---
 
 # Cloudflare Artifacts

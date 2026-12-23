@@ -1,6 +1,6 @@
 ---
 name: android-cli
-description: "Installs and uses the android CLI to create Android projects, run apps on devices or emulators, grab screenshots and UI dumps, manage the SDK, inspect APKs, and search official Android docs."
+description: "Manage Android builds and emulators via CLI"
 license: Complete terms in LICENSE.txt
 metadata:
   author: Google LLC

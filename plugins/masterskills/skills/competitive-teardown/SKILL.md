@@ -1,6 +1,6 @@
 ---
 name: "competitive-teardown"
-description: "Sizes up competitors from their pricing, reviews, job posts, and SEO, then scores them on 12 areas with SWOT and action items. Use for competitor analysis or sales battle cards."
+description: "Score competitors with SWOT and 12 areas"
 ---
 
 # Competitive Teardown

@@ -1,6 +1,6 @@
 ---
 name: "adversarial-reviewer"
-description: "Adversarial code review from three hostile reviewers who must each find a problem. Use before merging a PR or when an AI review felt too easy. Ends with a block, concerns, or clean verdict."
+description: "Run 3-reviewer hostile code review on PRs"
 tier: "STANDARD"
 category: "Engineering / Code Quality"
 dependencies: "None (prompt-only, no external tools required)"

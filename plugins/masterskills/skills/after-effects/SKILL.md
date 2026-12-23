@@ -1,6 +1,6 @@
 ---
 name: after-effects
-description: "Hands you ready-to-paste After Effects expressions, rigs, MOGRT setups, ExtendScript, and export settings. Use it to fix black backgrounds on alpha exports, slow renders, or messy projects."
+description: "Write After Effects expressions and rigs"
 version: 0.1.0
 ---
 

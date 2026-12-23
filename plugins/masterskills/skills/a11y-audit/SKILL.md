@@ -1,6 +1,6 @@
 ---
 name: "a11y-audit"
-description: "Finds and fixes accessibility problems so people using screen readers or keyboards can use your site. Checks WCAG 2.2 A and AA rules and color contrast, with fix code and compliance reports."
+description: "Audit and fix WCAG 2.2 accessibility issues"
 ---
 
 # Accessibility Audit

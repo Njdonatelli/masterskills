@@ -1,6 +1,6 @@
 ---
 name: explainroo
-description: "Make narrated explainer, tutorial, or short MP4 videos on your own computer with explainroo. Writes the script and scenes, voices them offline, and syncs visuals to each spoken word."
+description: "Make offline narrated MP4s with explainroo"
 ---
 
 # explainroo for coding agents

@@ -1,6 +1,6 @@
 ---
 name: diagram-animation
-description: "Brings diagrams and charts to life step by step: flowcharts that build, lines that draw, bars that grow, numbers that count up. Works in SVG, Framer Motion, D3, or Remotion."
+description: "Animate charts in SVG, D3, or Remotion"
 version: 0.1.0
 ---
 

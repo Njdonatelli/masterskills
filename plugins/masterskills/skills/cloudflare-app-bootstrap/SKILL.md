@@ -1,6 +1,6 @@
 ---
 name: cloudflare-app-bootstrap
-description: "Get an existing Cloudflare Workers app working on your machine by connecting its bindings, secrets, and starter data. For new projects, use cf-cli or frameworks-on-cloudflare."
+description: "Set up existing Cloudflare Workers locally"
 ---
 
 # Cloudflare App Bootstrap

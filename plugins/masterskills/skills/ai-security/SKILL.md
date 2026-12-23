@@ -1,6 +1,6 @@
 ---
 name: "ai-security"
-description: "Tests AI chatbots and agents for security holes like prompt injection, jailbreaks, tool abuse, and leaked or poisoned data. Maps findings to MITRE ATLAS and suggests guardrails."
+description: "Test AI agents for MITRE ATLAS risks"
 ---
 
 # AI Security

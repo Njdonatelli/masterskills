@@ -1,6 +1,6 @@
 ---
 name: "browser-automation"
-description: "Builds Playwright scripts that drive a web browser for you: scrape sites, fill forms, take screenshots or PDFs, and pull data from pages. Not for tests, use playwright-pro."
+description: "Build Playwright scripts for browser tasks"
 ---
 
 # Browser Automation - POWERFUL

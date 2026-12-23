@@ -1,6 +1,6 @@
 ---
 name: antigravity-ide
-description: "Control the Antigravity IDE and its agy agent from a Claude Code terminal: open files at a line, show diffs, manage extensions, run agy prompts, check MCP and skill parity."
+description: "Control Antigravity IDE and agy agent CLI"
 ---
 
 # Antigravity IDE from Claude Code

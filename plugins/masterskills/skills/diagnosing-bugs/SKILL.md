@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: "Tracks down hard bugs and slowdowns by first building a quick, repeatable test that shows the failure. Use when something is broken, failing, or slow, or you say \"debug this\"."
+description: "Reproduce bugs with a quick failing test"
 ---
 
 # Diagnosing Bugs

@@ -1,6 +1,6 @@
 ---
 name: agy-customizations
-description: "Explains how Antigravity customizations work, where they load from, and their priority order. Reach for it to build or debug skills, rules, plugins, hooks, or MCP servers."
+description: "Build and debug Antigravity customizations"
 ---
 
 # Antigravity Customization System Guide

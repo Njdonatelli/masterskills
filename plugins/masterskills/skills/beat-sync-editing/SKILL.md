@@ -1,6 +1,6 @@
 ---
 name: beat-sync-editing
-description: "Times video cuts to the music's beat (BPM), and plans match cuts, J-cuts, L-cuts, and speed ramps. Turns the edit plan into exact frame numbers for an editor or Remotion."
+description: "Sync video cuts to BPM for Remotion edits"
 version: 0.1.0
 ---
 

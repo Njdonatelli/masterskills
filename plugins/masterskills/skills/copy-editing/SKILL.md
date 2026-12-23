@@ -1,6 +1,6 @@
 ---
 name: "copy-editing"
-description: "Polishes existing marketing copy in seven focused passes, like clarity, tone, and \"so what\", while keeping the author's voice. Use to edit, review, or proofread copy."
+description: "Edit marketing copy in seven focused passes"
 license: MIT
 metadata:
   version: 1.0.0

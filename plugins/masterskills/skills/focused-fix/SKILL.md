@@ -1,6 +1,6 @@
 ---
 name: "focused-fix"
-description: "Repair a whole broken feature or module in order: map its files, trace every dependency, diagnose, then fix and verify. Fits \"make X work\" asks. For one bug, use systematic-debugging."
+description: "Trace, fix, and verify a broken feature"
 ---
 
 # Focused Fix — Deep-Dive Feature Repair

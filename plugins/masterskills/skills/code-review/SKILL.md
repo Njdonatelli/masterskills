@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Reviews changes since a commit, branch, or tag on two fronts: does the code follow the repo's standards, and does it do what the issue or spec asked. Use to review a branch or PR."
+description: "Review branch or PR diffs against specs"
 ---
 
 > **TLDR;ELI5:** Two inspectors check your work at once: one asks if it follows the house rules, the other asks if it builds what was ordered.

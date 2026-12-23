@@ -1,6 +1,6 @@
 ---
 name: flagship
-description: "Set up, debug, or review Cloudflare Flagship feature flags for gradual rollouts, targeting rules, A/B splits, and kill switches. Works with Workers, OpenFeature SDKs, HTTP API, or Wrangler."
+description: "Manage Cloudflare Flagship feature flags"
 ---
 
 # Cloudflare Flagship

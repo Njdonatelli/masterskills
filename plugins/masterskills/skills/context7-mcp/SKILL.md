@@ -1,6 +1,6 @@
 ---
 name: context7-mcp
-description: "Look up current docs, API references, and code examples for libraries like React, Next.js, Prisma, or Supabase through Context7. Use before writing library code from memory."
+description: "Look up live library docs via Context7"
 ---
 
 > **TLDR;ELI5:** Checks the latest official manual for a coding library before writing code, instead of guessing from older memory.

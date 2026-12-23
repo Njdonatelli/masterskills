@@ -1,6 +1,6 @@
 ---
 name: "api-test-suite-builder"
-description: "Scans your API routes and writes ready-to-run tests for auth, bad input, error codes, paging, uploads, and rate limits. Covers Next.js, Express, FastAPI, and Django REST."
+description: "Generate API route auth and edge-case tests"
 ---
 
 # API Test Suite Builder

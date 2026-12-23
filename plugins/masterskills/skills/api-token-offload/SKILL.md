@@ -1,6 +1,6 @@
 ---
 name: api-token-offload
-description: "Moves heavy Antigravity jobs onto Google GEMINI_API_KEY credits through the gemini-api-workers MCP or agy-api.ps1, saving the weekly OAuth quota. For Claude API credits, use claude-api-offload."
+description: "Offload jobs to GEMINI_API_KEY credits"
 ---
 
 # API Token Offload (Google & Antigravity)

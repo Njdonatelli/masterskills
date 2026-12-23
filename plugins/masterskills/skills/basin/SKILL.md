@@ -1,6 +1,6 @@
 ---
 name: basin
-description: "Build and debug Cloudflare Basin analytics (Pipelines, Catalog, SQL). Use for R2 Iceberg tables, event streams, or SQL queries, including legacy Data Platform, R2 Data Catalog, or R2 SQL."
+description: "Build Cloudflare Basin and R2 SQL analytics"
 ---
 
 # Cloudflare Basin

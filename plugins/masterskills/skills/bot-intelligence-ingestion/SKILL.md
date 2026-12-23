@@ -1,6 +1,6 @@
 ---
 name: bot-intelligence-ingestion
-description: "Turns videos, guides, and logs into better bot decisions. Checks every claim against real data first, so the bot never learns made-up rules. For building or tuning any bot."
+description: "Ingest verified guides and logs into bots"
 license: MIT
 metadata:
   version: 1.0.0

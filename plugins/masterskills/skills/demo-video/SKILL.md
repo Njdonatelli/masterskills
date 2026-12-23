@@ -1,6 +1,6 @@
 ---
 name: "demo-video"
-description: "Turns screenshots or scene ideas into a narrated product demo video or GIF, using Playwright, edge-tts voiceover, and ffmpeg. Use for walkthroughs, feature showcases, and promo videos."
+description: "Create narrated demo videos via Playwright"
 ---
 
 # Demo Video

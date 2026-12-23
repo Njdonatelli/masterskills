@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: "Sets up your brand colors, fonts, and style once with a 10-question wizard, checks text contrast, and shares it with every markdown-to-HTML converter. Use to onboard or reset the design system."
+description: "Set up brand colors, fonts, and contrast"
 version: 2.10.0
 author: Alireza Rezvani
 license: MIT

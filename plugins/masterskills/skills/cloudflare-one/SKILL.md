@@ -1,6 +1,6 @@
 ---
 name: cloudflare-one
-description: "Set up, review, or fix Cloudflare One Zero Trust and SASE networks, or connect scripts and agents through Cloudflare Access service tokens. For vendor moves, use cloudflare-one-migrations."
+description: "Configure Cloudflare One Zero Trust and SASE"
 ---
 
 # Cloudflare One

@@ -1,6 +1,6 @@
 ---
 name: cloudflare
-description: "Pick the right Cloudflare products for apps, storage, AI agents, or security, then route to the right guide. Also helps diagnose Cloudflare 52x, 1xxx, and 403 errors."
+description: "Pick Cloudflare products and fix HTTP errors"
 ---
 
 # Discover and build with Cloudflare

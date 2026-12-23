@@ -1,6 +1,6 @@
 ---
 name: frameworks-on-cloudflare
-description: "Build, migrate, and deploy web apps made with Astro, SvelteKit, React Router, TanStack Start, Nuxt, Hono, React, or Vue onto Cloudflare Workers. For Next.js, use nextjs-on-cloudflare."
+description: "Deploy web frameworks to Cloudflare Workers"
 ---
 
 # Build with frameworks on Cloudflare

@@ -1,6 +1,6 @@
 ---
 name: data-quality-auditor
-description: "Checks a dataset for missing values, outliers, duplicates, and broken rules, scores its health, and gives a ranked fix list. Use before analysis or model training, or to profile data."
+description: "Audit dataset quality and rank data fixes"
 ---
 
 > **TLDR;ELI5:** Like a health checkup for a spreadsheet: finds the gaps and weird numbers before they quietly wreck your charts.

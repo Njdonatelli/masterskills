@@ -1,6 +1,6 @@
 ---
 name: "agent-designer"
-description: "Plans multi-agent AI systems: picks a setup like supervisor, pipeline, or swarm, writes tool schemas, and reads run logs to find slow, costly, or failing steps. Not for single-agent prompts."
+description: "Design multi-agent systems and tool schemas"
 ---
 
 # Agent Designer — Multi-Agent System Architecture

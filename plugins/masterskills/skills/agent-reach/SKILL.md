@@ -1,6 +1,6 @@
 ---
 name: agent-reach
-description: "Searches and reads Twitter/X, Reddit, YouTube, GitHub, LinkedIn jobs, Bilibili, Xiaohongshu and more through the agent-reach CLI, read-only. Use when normal web tools come up short."
+description: "Search X, Reddit, YouTube via agent-reach"
 ---
 
 # Agent Reach

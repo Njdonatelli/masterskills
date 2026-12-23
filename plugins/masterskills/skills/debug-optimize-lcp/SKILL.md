@@ -1,6 +1,6 @@
 ---
 name: debug-optimize-lcp
-description: "Find why a web page's main content loads slowly (Largest Contentful Paint, LCP) with Chrome DevTools MCP. Use for slow hero images, page load speed, or Core Web Vitals (CWV)."
+description: "Debug slow LCP with Chrome DevTools MCP"
 ---
 
 > **TLDR;ELI5:** Times how long your biggest headline or main photo takes to show up on screen, breaks the wait into four pieces, and shows which piece is slowing you down.

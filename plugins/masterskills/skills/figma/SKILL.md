@@ -1,6 +1,6 @@
 ---
 name: figma
-description: "Bring Figma designs into HyperFrames videos: logos, brand colors and fonts, components, motion, shaders, and storyboard frames, saved locally so renders never call Figma again."
+description: "Import Figma assets into HyperFrames videos"
 ---
 
 > **TLDR;ELI5:** Like photocopying pieces of a design board into your video project, so the video stays on brand without going back to the original.

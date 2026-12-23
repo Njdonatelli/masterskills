@@ -1,6 +1,6 @@
 ---
 name: "env-secrets-manager"
-description: "Finds passwords and API keys accidentally left in code or .env files, ranks how bad each leak is, and guides rotating them. Use before pushing config changes or when a secret may have leaked."
+description: "Find and rotate leaked .env API secrets"
 ---
 
 # Env & Secrets Manager

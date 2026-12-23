@@ -1,6 +1,6 @@
 ---
 name: antigravity-guide
-description: "Looks up Google Antigravity (AGY) docs for the App, IDE, CLI, SDK, plans, billing, quotas, and Neon, Carbon, Hydrogen, or Orchestrator models. Use for any AGY question."
+description: "Look up AGY docs, CLI, SDK, and quotas"
 ---
 
 # Google Antigravity (AGY) Guide & Sitemap

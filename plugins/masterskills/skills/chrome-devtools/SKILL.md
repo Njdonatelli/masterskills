@@ -1,6 +1,6 @@
 ---
 name: chrome-devtools
-description: "Control and inspect Chrome through Chrome DevTools MCP to debug pages, automate clicks and forms, check performance, or read network traffic. Not for --slim MCP mode."
+description: "Debug and automate Chrome via DevTools MCP"
 ---
 
 > **TLDR;ELI5:** Gives the agent hands and eyes inside Chrome so it can click around your site, inspect styles and network traffic, and spot bugs for you.

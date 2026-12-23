@@ -1,6 +1,6 @@
 ---
 name: "challenge"
-description: "/em:challenge runs a pre-mortem: picture the plan failing a year from now, then work back to the weak assumptions and risks. Use before big spending, board pitches, or rushed launches."
+description: "Run a pre-mortem to expose weak plan risks"
 ---
 
 # /em:challenge — Pre-Mortem Plan Analysis

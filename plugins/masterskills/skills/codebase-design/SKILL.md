@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: "Shared words and rules for designing deep modules: small, simple interfaces hiding lots of work. Use when shaping a module's interface, picking a seam, or making code easier to test."
+description: "Design deep modules with simple interfaces"
 ---
 
 # Codebase Design

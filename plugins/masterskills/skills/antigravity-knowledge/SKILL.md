@@ -1,6 +1,6 @@
 ---
 name: antigravity-knowledge
-description: "Search past Antigravity conversations, artifacts, transcripts, projects and config. Reach for it when Nick asks about earlier Antigravity work or \"what did Antigravity do\"."
+description: "Search past Antigravity chats and artifacts"
 ---
 
 # Antigravity knowledge

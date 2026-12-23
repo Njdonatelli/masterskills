@@ -1,6 +1,6 @@
 ---
 name: "analytics-tracking"
-description: "Sets up, audits, and fixes website tracking in GA4 and Google Tag Manager: event names, conversions, UTMs, missing events. Not for analyzing campaign results, use campaign-analytics."
+description: "Set up and audit GA4 and GTM tracking"
 license: MIT
 metadata:
   version: 1.0.0

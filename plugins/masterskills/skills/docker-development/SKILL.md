@@ -1,6 +1,6 @@
 ---
 name: "docker-development"
-description: "Makes Docker images smaller, builds faster, and containers safer. Use to fix a Dockerfile, set up docker-compose, add multi-stage builds, or run a container security check."
+description: "Optimize Dockerfiles, images, and Compose"
 license: MIT
 metadata:
   version: 1.0.0

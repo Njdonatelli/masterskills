@@ -1,6 +1,6 @@
 ---
 name: "form-cro"
-description: "Get more people to finish your contact, lead, demo, quote, survey, or checkout forms by cutting fields and friction. Not for signup forms (signup-flow-cro) or popups (popup-cro)."
+description: "Boost lead, quote, and checkout form rates"
 license: MIT
 metadata:
   version: 1.0.0

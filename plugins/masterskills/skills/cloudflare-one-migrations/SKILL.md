@@ -1,6 +1,6 @@
 ---
 name: cloudflare-one-migrations
-description: "Plan a safe move from Zscaler, Palo Alto, or a legacy VPN, SWG, or SASE tool to Cloudflare One. Maps your old security rules, flags feature gaps, and stages a careful rollout."
+description: "Plan VPN or Zscaler moves to Cloudflare One"
 ---
 
 # Cloudflare One Migrations

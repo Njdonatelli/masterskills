@@ -1,6 +1,6 @@
 ---
 name: durable-objects
-description: "Build, debug, or review Cloudflare Durable Objects for apps that need saved state, real-time coordination, WebSockets, or scheduled alarms, like chats, multiplayer games, and bookings."
+description: "Build Cloudflare Durable Objects apps"
 ---
 
 # Durable Objects

@@ -1,6 +1,6 @@
 ---
 name: "database-designer"
-description: "Designs and reviews database schemas, finds missing indexes, and plans safe, zero-downtime migrations. Use for SQL vs NoSQL choices, data modeling, or slow queries."
+description: "Design SQL schemas, indexes, and migrations"
 ---
 
 # Database Designer - POWERFUL Tier Skill

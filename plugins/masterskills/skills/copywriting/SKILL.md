@@ -1,6 +1,6 @@
 ---
 name: "copywriting"
-description: "Writes and rewrites marketing copy for homepages, landing pages, pricing, and product pages, with clear headlines and CTAs. For emails use email-sequence, for popups use popup-cro."
+description: "Write landing, pricing, and product copy"
 license: MIT
 metadata:
   version: 1.0.0

@@ -1,6 +1,6 @@
 ---
 name: deep-work
-description: "Plans a focused workday: sorts tasks into deep and shallow, time-blocks the calendar, caps deep work at 4 hours, and logs focus streaks. Use for /deep-work or /time-block."
+description: "Plan 4-hour deep work blocks and streaks"
 argument-hint: "[today's task list]"
 license: MIT
 metadata:

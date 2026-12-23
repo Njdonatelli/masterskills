@@ -1,6 +1,6 @@
 ---
 name: explainer-video
-description: "Plans and builds a 30 to 90 second animated explainer video: script, storyboard, animated scenes, voiceover timing, and captions. Use for product, how-it-works, or onboarding videos."
+description: "Build animated 30-90s explainer videos"
 version: 0.1.0
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: "cold-email"
-description: "Writes B2B cold emails and follow-up sequences that sound like a real person and get replies. Use for cold outreach, prospecting, or SDR emails. Not for nurture emails, use email-sequence."
+description: "Write B2B cold emails and follow-ups"
 license: MIT
 metadata:
   version: 1.0.0

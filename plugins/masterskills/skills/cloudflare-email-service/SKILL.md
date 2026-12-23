@@ -1,6 +1,6 @@
 ---
 name: cloudflare-email-service
-description: "Set up or fix Cloudflare Email Sending and Email Routing to send app emails, handle incoming mail, and keep messages out of spam. Use for Workers, REST API, or agent email integrations."
+description: "Set up Cloudflare Email Sending and Routing"
 ---
 
 # Cloudflare Email Service

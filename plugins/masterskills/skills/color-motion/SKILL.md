@@ -1,6 +1,6 @@
 ---
 name: color-motion
-description: "Picks color palettes for video and animation, builds smooth gradients that don't turn gray, and fixes washed-out After Effects renders. Covers OKLCH, color grading, and export color tags."
+description: "Pick OKLCH video palettes and AE color tags"
 version: 0.1.0
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: "content-humanizer"
-description: "Makes AI-written text sound human by spotting robotic patterns, fixing rhythm, and adding brand voice. Use when it \"sounds like AI\". Not for first drafts, use content-production."
+description: "Rewrite AI text with natural brand voice"
 license: MIT
 metadata:
   version: 1.0.0

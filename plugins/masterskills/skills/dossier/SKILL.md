@@ -1,6 +1,6 @@
 ---
 name: dossier
-description: "Researches a company, person, nonprofit, or agency to test a hunch you already have, then delivers a sourced Word report with red flags and talking points. Use for meeting prep or diligence."
+description: "Build sourced diligence dossier in Word"
 license: MIT
 metadata:
   source_spec: "megaprompts/12-dossier-megaprompt.md"

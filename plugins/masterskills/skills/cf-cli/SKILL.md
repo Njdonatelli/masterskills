@@ -1,6 +1,6 @@
 ---
 name: cf-cli
-description: "Run Cloudflare tasks from your terminal with the cf CLI: sign in, search commands, deploy Workers, and manage DNS, D1, KV, or R2. Also helps pick between cf and Wrangler."
+description: "Run Cloudflare Workers and DNS via cf CLI"
 ---
 
 # Cloudflare CLI (`cf`)

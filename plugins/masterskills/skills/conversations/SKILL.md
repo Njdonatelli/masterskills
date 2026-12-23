@@ -1,6 +1,6 @@
 ---
 name: conversations
-description: "Starts, lists, renames, pins, stars, tags, archives, or deletes local Antigravity conversations through its local API. Use to organize chats or manage them from scripts."
+description: "Manage local Antigravity chats via API"
 disable-slash-command: true
 ---
 

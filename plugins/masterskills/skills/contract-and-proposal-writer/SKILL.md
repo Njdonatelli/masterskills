@@ -1,6 +1,6 @@
 ---
 name: "contract-and-proposal-writer"
-description: "Drafts freelance contracts, client proposals, SOWs, NDAs, and MSAs with clauses for US, EU, UK, or German law. Strong starting drafts, not legal advice. Have a lawyer review big deals."
+description: "Draft contracts, SOWs, NDAs, and proposals"
 ---
 
 # Contract & Proposal Writer

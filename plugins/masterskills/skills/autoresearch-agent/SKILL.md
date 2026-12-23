@@ -1,6 +1,6 @@
 ---
 name: "autoresearch-agent"
-description: "Autoresearch loop that edits one file, tests it against your metric, keeps wins and rolls back losses with git. Use to optimize speed, size, test pass rate, prompts, or headlines."
+description: "Run autoresearch edit-test loops with git"
 license: MIT
 metadata:
   version: 2.0.0

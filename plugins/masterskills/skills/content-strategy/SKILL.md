@@ -1,6 +1,6 @@
 ---
 name: "content-strategy"
-description: "Plans what content to make: topic ideas, content pillars, and topic clusters tied to search demand or shareability. Use for content strategy or blog planning. For single pieces, use copywriting."
+description: "Plan content pillars, topics, and clusters"
 license: MIT
 metadata:
   version: 1.0.0

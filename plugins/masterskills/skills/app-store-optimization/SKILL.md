@@ -1,6 +1,6 @@
 ---
 name: "app-store-optimization"
-description: "Helps more people find and download your app on the Apple App Store and Google Play. Does ASO keyword research, competitor checks, listing rewrites, A/B test plans, and launch checklists."
+description: "Optimize App Store and Google Play listings"
 triggers:
   - ASO
   - app store optimization

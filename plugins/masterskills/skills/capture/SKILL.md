@@ -1,6 +1,6 @@
 ---
 name: capture
-description: "Turns a messy brain dump into projects, tasks, connections, and concrete next steps, losing nothing. Reach for it when you say \"brain dump\", \"capture this\", or paste a wall of thoughts."
+description: "Sort brain dumps into tasks and next steps"
 license: MIT
 metadata:
   source_spec: "megaprompts/05-capture-megaprompt.md"

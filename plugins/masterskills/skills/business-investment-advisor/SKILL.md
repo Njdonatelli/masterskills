@@ -1,6 +1,6 @@
 ---
 name: business-investment-advisor
-description: "Checks whether a business purchase pays off: equipment, hires, software, real estate. Runs ROI, payback, NPV, and IRR, weighs build vs buy or lease vs buy, and gives a clear call."
+description: "Evaluate business purchases via ROI and NPV"
 ---
 
 # Business Investment Advisor
