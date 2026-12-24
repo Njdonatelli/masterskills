@@ -9,13 +9,23 @@ When the user asks about libraries, frameworks, or needs code examples, use Cont
 
 ## When to Use This Skill
 
-Activate this skill when the user:
+### When to Invoke Automatically
 
-- Asks setup or configuration questions ("How do I configure a Next.js proxy?")
-- Requests code involving libraries ("Write a Prisma query for...")
-- Needs API references ("What are the Supabase auth methods?")
-- Needs an exact fact from a library's source: a default value, a signature, or where an error comes from
-- Mentions specific frameworks (React, Vue, Svelte, Express, Tailwind, etc.)
+Invoke Context7 MCP proactively without waiting to be asked when:
+
+- **Fast-moving frameworks and SDKs**: Writing, configuring, or debugging code that uses rapidly evolving libraries (such as Next.js, React, Tailwind CSS, Vercel AI SDK, Supabase, or Stripe) where breaking changes or deprecated APIs are common.
+- **Pinned or recent versions**: `package.json`, `requirements.txt`, `Cargo.toml`, or another dependency file specifies a recent or specific major version of a library.
+- **New or niche packages**: Working with newly released or less common packages to prevent hallucinating function signatures, flags, or configuration options.
+- **Setup, scaffolding, and migrations**: Initializing project scaffolding, configuring authentication or ORMs, or migrating between major library versions.
+- **Direct library requests**: The user asks setup or configuration questions ("How do I configure a Next.js proxy?"), requests library code ("Write a Prisma query for..."), asks for API references ("What are the Supabase auth methods?"), needs an exact fact from library source (a default value, a signature, or where an error comes from), or mentions specific frameworks (React, Vue, Svelte, Express, Tailwind, etc.).
+
+### When to Skip
+
+Do not invoke Context7 MCP for:
+
+- **Core language and standard library logic**: Pure JavaScript, Python, SQL, regex, or algorithmic logic that does not depend on external packages.
+- **Internal codebase logic**: Questions or edits strictly involving local files, custom architecture, or internal business logic without external SDK calls.
+- **Stable, basic syntax**: Simple HTML/CSS or long-unchanged standard features where fetching external documentation adds unnecessary latency and token overhead.
 
 ## How to Fetch Documentation
 
