@@ -1,12 +1,17 @@
 ---
 name: conversations
-description: "Manage local Antigravity chats via API"
+description: >-
+  Manage local Antigravity conversations programmatically over HTTP+JSON:
+  create a new conversation (with an optional initial prompt), list
+  conversations, read conversation metadata and run state, rename, archive,
+  pin, star, tag, or group conversations, and delete conversations. Use when
+  the user asks to list, rename, pin, star, archive, delete, or start
+  conversations, including the current one, or when a script, plugin, or
+  automation needs to manage conversations outside of subagent tool calls.
 disable-slash-command: true
 ---
 
 # Conversations API
-
-> **TLDR;ELI5:** A filing cabinet remote control for your chat threads, letting you start, label, pin, archive, or clean them up automatically.
 
 The running Antigravity language server exposes `ConversationService` over
 Connect HTTP+JSON, allowing shell commands, scripts, plugins, and automations

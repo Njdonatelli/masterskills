@@ -1,11 +1,12 @@
 ---
 name: agy-customizations
-description: "Build and debug Antigravity customizations"
+description: >-
+  Comprehensive guide and reference for the Antigravity Customization System.
+  Use to explain how customizations work, their loading priority, discovery mechanisms,
+  and to guide the creation of skills, rules, plugins, hooks, and MCP servers.
 ---
 
 # Antigravity Customization System Guide
-
-> **TLDR;ELI5:** A map of all the ways you can teach your assistant new tricks and rules, plus which folders it checks first.
 
 The Antigravity Customization System allows you to tailor the agent's behavior,
 teach it new workflows, enforce guidelines, and integrate it with external
