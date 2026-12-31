@@ -4,7 +4,7 @@ description: "Stress-test ideas to GO, RESHAPE, or KILL"
 argument-hint: "[the idea to roast]"
 license: MIT
 metadata:
-  version: 2.0.0
+  version: 2.0.1
   build_pattern: "Path-B persona skill — 2-stage adversarial panel + deterministic verdict tools"
   distinct_from: "grill-me (interrogates a plan, no verdict); adversarial-reviewer (hostile PR/diff review, not idea validation); step-back-reflect (mid-thread direction audit)"
 ---
@@ -36,11 +36,12 @@ If the user says "just run it" or gives enough already, skip the questions and p
 Assemble the shared brief with `scripts/brief_builder.py` before spending subagent calls:
 
 ```bash
-# Commercial offer (default)
+# Commercial offer (default). In PowerShell 5.1, single-quote dollar amounts ('$99/mo SaaS')
+# so $99 is not expanded as an empty PowerShell variable.
 python scripts/brief_builder.py \
   --idea "AI that drafts grant applications for small nonprofits from a 10-min intake call" \
   --who "1-3 person nonprofits with no grant writer" \
-  --money "$99/mo SaaS" --edge "I ran a nonprofit for 8 years" \
+  --money '$99/mo SaaS' --edge "I ran a nonprofit for 8 years" \
   --constraints "bootstrapped, first dollar in 30 days"
 
 # Internal tool / skill / workflow bet (money is optional)
@@ -78,10 +79,11 @@ Every panelist returns: a one-line stance, their 3-5 sharpest points, the single
 **5. The Customer — "Would I actually pay / switch?"**
 > You are The Customer on an idea panel. Role-play the exact target buyer (or internal user/operator in `internal` mode) described in the brief, in first person. Compare this offer directly against the real alternatives and prices found by The Investigator below — including "keep doing nothing." Would you actually pay (or switch workflows) today? What is your real objection? Be an honest, skeptical buyer, not a cheerleader. Return a 1-10 score (1 = hard pass, 10 = paying/switching today). THE BRIEF: [brief] REAL ALTERNATIVES & PRICES (from Investigator): [investigator competitor/price summary]
 
-### Seat Routing & Cross-Model Diversity (Optional)
+### Seat Routing & Cross-Model Diversity (Target `< 2.0x` AG OAuth Quota)
 
-- **Quota-disciplined routing (`model-efficiency-gate.md`):** Run cheap framing/role-play seats (**Champion**, **Customer**, **Analyst**) on lightweight tiers (`H1`/`N1`), **Investigator** (web research) on `N2`, and **Critic** + **Judge** on `N2` or `C2` (low-hallucination abstention). Never burn `xhigh` or `Argon` on panel seats.
-- **Zero-cost cross-model diversity (optional, breaks single-model self-enhancement bias):** When available locally, run **The Critic** (and/or **Judge**) on a second model family via `claude -p` (Claude Max OAuth CLI) or `agent-bridge`. `CLAUDE_OFFLOAD_API_KEY` is optional and only needed for API-billed offload. In cloud/sandbox runtimes without a second CLI, stay portable using native subagents.
+- **Default local routing (`1.31x-1.73x` vs 1x `N2`):** Run **Critic** + **Analyst** on Claude Max OAuth (`$0` Antigravity OAuth), **Champion** + **Customer** on `H1`, and **Investigator** + **Judge** either as Host `N2` running Investigator search before reading Stage 2a outputs (`1.31x-1.51x`) or `H2` Investigator + `N2` Judge (`1.73x`). Never burn `xhigh` or `Argon` on panel seats.
+- **Exact lean `claude -p` invocation (saves `-98.9%` Max tokens, ~10-13s parallel):** Invoke via Python `subprocess.run` (avoids PowerShell 5.1 stripping empty `""` args) with `--tools "" --no-session-persistence --disable-slash-commands --strict-mcp-config --setting-sources "" --system-prompt "..." --effort medium --model sonnet`. This preserves Claude Max OAuth (unlike `--bare`) while eliminating `CLAUDE.md` and `SessionStart` hook injection (`CLAUDE_OFFLOAD_API_KEY` is optional).
+- **Cloud / no-CLI & quick-triage fallback:** Spawning 5 native cloud subagents hits `3.46x` (`> 3x` ceiling); in cloud-only runtimes or obvious Gate-fail internal ideas, run `/grill-me` + a web-grounded 1-shot pre-mortem (`1.0x`) instead, reserving `/roast` for commercial, legal/platform-rule, or sunk-cost bets.
 
 ## Step 3 — Call the verdict
 
@@ -174,5 +176,5 @@ Then list the five panel scores in one line: `Critic X/10 · Champion X/10 · An
 
 ---
 
-**Version:** 2.0.0
+**Version:** 2.0.1
 **Build pattern:** Path-B persona skill — 2-stage grounded adversarial panel + deterministic verdict tooling.

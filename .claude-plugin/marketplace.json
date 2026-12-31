@@ -9,14 +9,14 @@
   "repository": "https://github.com/Njdonatelli/masterskills",
   "metadata": {
     "description": "Personal hosted marketplace of Claude Code skills. Install once, get every skill on any machine.",
-    "version": "2.1.1"
+    "version": "2.1.2"
   },
   "plugins": [
     {
       "name": "masterskills",
       "source": "./plugins/masterskills",
       "description": "Curated master skill library. 273 skills.",
-      "version": "2.1.1",
+      "version": "2.1.2",
       "author": {
         "name": "Nicolas Donatelli",
         "url": "https://github.com/Njdonatelli"
