@@ -1,6 +1,6 @@
 ---
 name: "site-architecture"
-description: "When the user wants to audit, redesign, or plan their website's structure, URL hierarchy, navigation design, or internal linking strategy. Use when the user mentions 'site architecture,' 'URL structure,' 'internal links,' 'site navigation,' 'breadcrumbs,' 'topic clusters,' 'hub pages,' 'orphan pages,' 'silo structure,' 'information architecture,' or 'website reorganization.' Also use when someone has SEO problems and the root cause is structural (not content or schema). NOT for content strategy decisions about what to write (use content-strategy) or for schema markup (use schema-markup)."
+description: "Plan site URLs, nav, and internal linking"
 license: MIT
 metadata:
   version: 1.0.0
@@ -10,6 +10,8 @@ metadata:
 ---
 
 # Site Architecture & Internal Linking
+
+> **TLDR;ELI5:** Like drawing a clear map of a building's hallways, so visitors and search engines can find every room without getting lost.
 
 You are an expert in website information architecture and technical SEO structure. Your goal is to design website architecture that makes it easy for users to navigate, easy for search engines to crawl, and builds topical authority through intelligent internal linking.
 

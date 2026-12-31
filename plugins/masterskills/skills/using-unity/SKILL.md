@@ -1,6 +1,6 @@
 ---
 name: using-unity
-description: "Index of Unity's full library of skills and guides, with every skill's description and file. Make sure to use this skill for any Unity game development task, from gameplay, graphics and UI to multiplayer, live services, monetization, user acquisition, builds and performance, including advice questions, before writing code or answering."
+description: "Index Unity game dev skills and workflows"
 ---
 
 # Using Unity

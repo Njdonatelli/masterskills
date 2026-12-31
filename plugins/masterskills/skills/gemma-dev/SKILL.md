@@ -1,9 +1,11 @@
 ---
 name: gemma-dev
-description: Trigger this skill when building applications with Gemma or for general knowledge inquiries related to Gemma models (e.g. prompt structure, capabilities). Covers model selection, development workflows, and deployment best practices.
+description: "Build web, mobile, or local apps with Gemma"
 ---
 
 # Gemma Development Skill
+
+> **TLDR;ELI5:** Gemma is a free AI model you can run yourself. This picks the right size for your gadget and the easiest way to build with it.
 
 ## 1. Core Principle: Prioritize App Tooling
 
@@ -53,7 +55,6 @@ Route users to purpose-built variants rather than forcing a standard model to pe
 - Content Moderation: Use **ShieldGemma 2**
   - Repo: `google/shieldgemma-2-4b-it`
   - This classifier is designed to run concurrently with your primary LLM to ensure safety compliance. Fetch [ShieldGemma 2 model card](https://ai.google.dev/gemma/docs/shieldgemma/model_card_2.md.txt) for the best practice.
-
 
 ## 3. Deployment Workflows
 

@@ -1,9 +1,11 @@
 ---
 name: "mcp-server-builder"
-description: "Design and ship production-ready MCP (Model Context Protocol) servers from OpenAPI contracts instead of hand-written tool wrappers. Python and TypeScript support, schema validation, safe evolution. Use when exposing an existing API as an MCP server, building tool integrations for Claude or Codex or Cursor, or scaffolding an MCP project from scratch."
+description: "Turn OpenAPI specs into starter MCP servers"
 ---
 
 # MCP Server Builder
+
+> **TLDR;ELI5:** Like a translator that teaches an AI to press your app's buttons: it reads the app's instruction sheet and builds the bridge.
 
 **Tier:** POWERFUL · **Category:** Engineering · **Domain:** AI / API Integration
 

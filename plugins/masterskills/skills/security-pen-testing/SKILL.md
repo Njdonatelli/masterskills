@@ -1,9 +1,11 @@
 ---
 name: "security-pen-testing"
-description: "Use when the user asks to perform security audits, penetration testing, vulnerability scanning, OWASP Top 10 checks, or offensive security assessments. Covers static analysis, dependency scanning, secret detection, API security testing, and pen test report generation."
+description: "Run authorized OWASP and API pen tests"
 ---
 
 # Security Penetration Testing
+
+> **TLDR;ELI5:** Like hiring a friendly burglar to try every door and window, then hand you a list of which locks to fix.
 
 Hands-on offensive security testing skill for finding vulnerabilities before attackers do. This is NOT compliance checking (see senior-secops) or security policy writing (see senior-security) — this is about systematic vulnerability discovery through authorized testing.
 

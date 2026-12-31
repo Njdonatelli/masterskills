@@ -1,7 +1,9 @@
 ---
 name: media-use
-description: "Source, generate, color-grade, or mix music, SFX, images, voiceover, avatars, cutouts, and transcripts for HyperFrames with HeyGen or local tools."
+description: "Source, grade, and mix HyperFrames media"
 ---
+
+> **TLDR;ELI5:** Like a props department for your video: it fetches or creates the songs, sounds, pictures, and voices, then files them in the project.
 
 **Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder ([rules](../hyperframes/references/plugin-installation.md)).
 

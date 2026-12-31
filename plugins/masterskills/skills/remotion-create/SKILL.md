@@ -1,8 +1,10 @@
 ---
 name: remotion-create
-description: Create a new Remotion video
+description: "Scaffold a new Remotion video project"
 version: 4.0.546
 ---
+
+> **TLDR;ELI5:** Like opening a blank project in a video editor, but done in code, with a live preview open so you can watch it take shape.
 
 These are instructions for making a new Remotion project and composition.  
 If this is not the next task, see Remotion Best Practices (`remotion-best-practices` skill)

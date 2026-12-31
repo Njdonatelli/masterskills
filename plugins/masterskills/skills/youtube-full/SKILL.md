@@ -1,10 +1,12 @@
 ---
 name: "youtube-full"
-description: "Use when the user needs YouTube transcripts, video search, channel browsing, playlist extraction, or content monitoring. Trigger phrases: 'get the transcript for', 'search YouTube for', 'what are the latest videos on', 'list this playlist', 'monitor this channel', or any request involving a YouTube URL, video ID, or @handle. Do NOT use for downloading video or audio files, YouTube engagement data (likes, comments), or private/age-restricted videos."
+description: "Get YouTube transcripts and search videos"
 license: "MIT"
 ---
 
 # youtube-full — YouTube Transcripts, Search, and Channel Data
+
+> **TLDR;ELI5:** A librarian for YouTube: hand it a video link and it hands back every word said, or finds the videos you're looking for.
 
 Covers transcript extraction, video search, channel browsing, in-channel search, playlist extraction, and new-upload monitoring via TranscriptAPI.
 

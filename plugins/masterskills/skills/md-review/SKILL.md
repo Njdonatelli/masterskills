@@ -1,6 +1,6 @@
 ---
 name: md-review
-description: Converts a markdown PR writeup or code review (one with ```diff fenced blocks and severity-tagged > [!BLOCKER]/[!MAJOR]/[!MINOR]/[!NIT] callouts) into a single-file 2-column HTML review — unified-diff on the left, severity-tagged annotation cards on the right, top jump-nav listing every finding, mandatory named reviewer footer. Triggers when the markdown-html-orchestrator classifies an input as REVIEW, or when invoked directly via /cs:md-review. Refuses without explicit --reviewer (a code review must name a human), refuses if no diff hunks present (route to md-document instead), and refuses to encode severity in color only (every badge ships color + icon + aria-label per WCAG 1.4.1). Use after orchestrator routing.
+description: "Render Markdown code reviews as HTML diffs"
 version: 2.10.2
 author: Alireza Rezvani
 license: MIT
@@ -9,6 +9,8 @@ compatible_tools: [claude-code, codex-cli, cursor, antigravity, opencode, gemini
 ---
 
 # md-review — Code-review markdown → 2-column HTML
+
+> **TLDR;ELI5:** Like an essay marked up by a teacher: the changed code sits on one side, with comments ranked by how serious they are right beside it.
 
 The code-review converter from Tier 2 of Shihipar's essay ("Code Review and PR Writeups"). Takes a markdown PR writeup with diff blocks + severity callouts and produces a single-file HTML review with a jump-nav, 2-column diff + annotation layout, and a named reviewer footer.
 

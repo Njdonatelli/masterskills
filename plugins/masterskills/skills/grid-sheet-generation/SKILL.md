@@ -1,9 +1,11 @@
 ---
 name: grid-sheet-generation
-description: Generate many image variations (expressions, options, icons, logo concepts, poses) as ONE gridded sheet and slice it, instead of one generation request per variation. Use whenever an image task asks for a set, variants, options, alternatives or a series.
+description: "Generate and slice image variant grids"
 ---
 
 # Grid sheet generation
+
+> **TLDR;ELI5:** Like printing a sheet of stickers instead of one sticker at a time: one picture holds every version, then you cut them apart.
 
 One request, one image, N x M cells. Never one request per variation.
 

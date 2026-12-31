@@ -1,9 +1,11 @@
 ---
 name: "spec-driven-workflow"
-description: "Use when the user asks to write specs before code, define acceptance criteria, plan features before implementation, generate tests from specifications, or follow spec-first development practices."
+description: "Write specs and tests before building code"
 ---
 
 # Spec-Driven Workflow — POWERFUL
+
+> **TLDR;ELI5:** Like drawing the house plans before anyone picks up a hammer. Every test and line of code points back to the plan.
 
 ## Overview
 

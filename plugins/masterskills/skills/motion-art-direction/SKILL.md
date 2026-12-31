@@ -1,10 +1,12 @@
 ---
 name: motion-art-direction
-description: "Direct motion graphics videos by setting motion language, tone, pacing, hierarchy, restraint, and cross-shot consistency above specific tools."
+description: "Set motion video tone, pacing, and easing"
 version: 0.1.0
 ---
 
 # Motion Direction
+
+> **TLDR;ELI5:** Like a film director for animation. It writes the few rules every shot follows, so the whole video feels made by one hand.
 
 Make the creative decisions for a motion piece before anyone animates a frame. Direction is the judgment layer: it turns a brief and a brand into a small, repeatable set of motion rules — one easing vocabulary, one timing scale, one transition family — so every shot feels like it came from the same hand. Good direction is mostly subtraction: deciding what NOT to move.
 

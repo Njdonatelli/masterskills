@@ -1,8 +1,10 @@
 ---
 name: remotion-saas
-description: Build an app with Remotion
+description: "Build video SaaS apps with Remotion"
 version: 4.0.546
 ---
+
+> **TLDR;ELI5:** For making your own video-making website, where customers fill in details and get a custom video back.
 
 One can build apps with Remotion.  
 It is possible to have a simple form and hook it up to a render, or have a complex video editor.

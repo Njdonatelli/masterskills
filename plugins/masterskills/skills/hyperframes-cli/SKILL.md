@@ -1,7 +1,9 @@
 ---
 name: hyperframes-cli
-description: HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.
+description: "Control HyperFrames CLI video workflows"
 ---
+
+> **TLDR;ELI5:** The control panel for HyperFrames: type a command and it builds, checks, previews, or exports your video.
 
 **Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder ([rules](../hyperframes/references/plugin-installation.md)).
 

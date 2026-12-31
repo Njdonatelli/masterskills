@@ -1,6 +1,6 @@
 ---
 name: landing
-description: "Generates a premium single-page HTML landing page with 3D CSS animations, GSAP scroll effects, and mouse-parallax depth. Forcing intake (product + elevator pitch, audience register, brand overrides, tone) locks down positioning before any copy or markup is written, so the page reflects the actual product rather than generic boilerplate. Use whenever the user says 'landing for X', 'create a landing page', 'build a landing page', 'make a landing page for X', 'I need a web page for Y', or provides product/service details and wants a polished website. Also triggers on 'promotional page', 'product page', 'one-pager', 'web presence', 'sales page'. Outputs a single self-contained HTML file (Claude Code) or HTML artifact (Claude.ai). Supports configurable brand colors via CSS custom property overrides."
+description: "Build 3D GSAP single-file HTML landing page"
 license: MIT
 metadata:
   source_spec: "megaprompts/04-landing-megaprompt.md"
@@ -10,6 +10,8 @@ metadata:
 ---
 
 # Landing — Premium HTML Landing Page Generator
+
+> **TLDR;ELI5:** You describe your product, answer four questions, and get one web page file that moves and glows as visitors scroll.
 
 > **Distinct from `product-team/skills/landing-page-generator/`.** That skill outputs Next.js TSX components optimized for conversion / lead-gen. THIS skill outputs a single self-contained `.html` file optimized for premium visual experience with GSAP animations. Pick by use case.
 
@@ -30,7 +32,7 @@ Generate a polished, self-contained `.html` landing page from a text prompt or b
 
 ## Delivery Mode
 
-In **Claude Code CLI**, write the file to disk at the specified path. In **Claude.ai web**, create an HTML artifact with the same content.
+In a **CLI coding agent** with file access, write the file to disk at the specified path. In a **web chat app** that supports artifacts, create an HTML artifact with the same content.
 
 ## Phase 0: Grill-Me Intake (4 forcing questions, one at a time)
 
@@ -312,8 +314,8 @@ Run `scripts/html_validator.py --file ${OUTPUT_DIR}/<slug>.html` after generatio
 
 ## Portability
 
-- **Claude Code CLI:** Native — writes HTML file directly to filesystem.
-- **Claude.ai web:** Native — produces HTML as an artifact instead of file.
+- **CLI coding agent:** Native — writes HTML file directly to filesystem.
+- **Web chat app:** Native — produces HTML as an artifact instead of file.
 
 ## Tooling
 

@@ -1,8 +1,10 @@
 ---
 name: remotion-multimedia
-description: Interacting with Mediabunny
+description: "Read media size and length via Mediabunny"
 version: 4.0.546
 ---
+
+> **TLDR;ELI5:** Peeks inside a video or sound file to tell you how long it is and how big the picture is.
 
 Mediabunny is a multimedia library for dealing with audio and video in the browser.
 Here is a compact overview of its capabilities: https://mediabunny.dev/llms.txt

@@ -1,6 +1,6 @@
 # Cheapest Test Canon — validate demand before you build a thing
 
-The most important output of `/roast` is not the verdict — it's the cheapest 48-hour test. A verdict
+The most important output of `/roast` is not the verdict — it's the cheapest time-boxed test. A verdict
 is an opinion; a test turns the riskiest assumption into a number. This file documents the canon
 behind `cheapest_test_designer.py`: which test fits which risk, and why each is framed to produce a
 falsifiable pass/fail signal rather than vibes.
@@ -42,12 +42,14 @@ fail. Concretely:
   reason to be kind.
 - **Behavior beats opinion.** Did they come back / click / pay — not did they say they would.
 
-## The 48-hour constraint is the point
+## The time-box constraint is the point
 
-Time-boxing forces the test to be small enough to actually run before motivation fades and cheap
-enough that the answer arrives before money is committed. A test that takes a month to set up is a
-mini-build, not a de-risking experiment — and the whole purpose is to find out you're wrong *before*
-you build. This is the "fail fast, fail cheap" discipline (Ries; Blank) made operational.
+Time-boxing (24-48 hours for demand, price, feasibility, differentiation, and channel; 5-7 days
+lightweight for retention) forces the test to be small enough to run before motivation fades and
+cheap enough that the answer arrives before money or build time is committed. Use `--mode internal`
+for non-monetized tools, skills, and workflow bets where a 3-run manual log, A/B shootout, or thin
+vertical slice replaces paid ads and payment links. This is the "fail fast, fail cheap" discipline
+(Ries; Blank) made operational.
 
 ## Sources
 

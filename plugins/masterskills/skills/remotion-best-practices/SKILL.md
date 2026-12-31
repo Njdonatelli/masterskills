@@ -1,8 +1,10 @@
 ---
 name: remotion-best-practices
-description: Router for all Remotion skills
+description: "Route Remotion video tasks and guides"
 version: 4.0.546
 ---
+
+> **TLDR;ELI5:** Like a front desk for Remotion: it sends you to the right room for whatever video task you have.
 
 ## Preserve user changes
 

@@ -1,9 +1,11 @@
 ---
 name: "performance-profiler"
-description: "Systematic performance profiling for Node.js, Python, and Go applications. Identifies CPU, memory, and I/O bottlenecks, generates flamegraphs, analyzes bundle sizes, optimizes database queries, runs load tests with k6 and Artillery. Always measures before and after. Use when investigating a slow endpoint, planning a performance budget, or hunting a memory leak in production."
+description: "Profile Node.js, Python, and Go slowdowns"
 ---
 
 # Performance Profiler
+
+> **TLDR;ELI5:** Like a mechanic with a stopwatch: time the engine, find the part slowing it down, fix it, then time it again.
 
 **Tier:** POWERFUL  
 **Category:** Engineering  

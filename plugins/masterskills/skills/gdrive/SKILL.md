@@ -1,9 +1,11 @@
 ---
 name: gdrive
-description: Browse, search, and manage Google Drive files and folders. Use when the user shares a drive.google.com URL, asks what is in a folder, wants a file found, downloaded, uploaded, updated in place, moved, copied, or renamed, wants a Google file exported to PDF, Markdown, or CSV, wants comments read or added, or wants sharing and permissions checked or changed. Don't use for editing the contents of a Doc, Sheet, or Slides deck.
+description: "Search, upload, share Google Drive files"
 ---
 
 # Google Drive
+
+> **TLDR;ELI5:** Lets the agent open your Google Drive folders to find, download, organize, export, or share files without editing inside Docs or Sheets.
 
 Work with the Drive files and folders the user names or links to. Most commands
 take a **file ID** — the segment after `/d/` or `/folders/` in a

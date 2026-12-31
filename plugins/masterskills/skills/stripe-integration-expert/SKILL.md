@@ -1,9 +1,11 @@
 ---
 name: "stripe-integration-expert"
-description: "Production-grade Stripe integrations: subscriptions with trials and proration, one-time payments, usage-based billing, checkout sessions, idempotent webhook handlers, customer portal, and invoicing. Covers Next.js, Express, and Django patterns. Use when integrating Stripe for the first time, debugging webhook reliability issues, migrating from a different payment provider, or adding usage-based billing to an existing subscription product."
+description: "Set up Stripe billing, checkout, webhooks"
 ---
 
 # Stripe Integration Expert
+
+> **TLDR;ELI5:** Wires up the cash register for your app, so people can subscribe, upgrade, cancel, and get billed correctly each month.
 
 **Tier:** POWERFUL  
 **Category:** Engineering Team  

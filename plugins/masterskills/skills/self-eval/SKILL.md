@@ -1,10 +1,12 @@
 ---
 name: "self-eval"
-description: "Honestly evaluate AI work quality using a two-axis scoring system. Use after completing a task, code review, or work session to get an unbiased assessment. Detects score inflation, forces devil's advocate reasoning, and persists scores across sessions."
+description: "Score AI work honestly via /self-eval"
 license: "MIT"
 ---
 
 # Self-Eval: Honest Work Evaluation
+
+> **TLDR;ELI5:** Like a report card that grades how hard the test was and how well you did, so nobody gets an easy A for a quiz.
 
 ultrathink
 
@@ -14,7 +16,7 @@ ultrathink
 
 ## Description
 
-Self-eval is a Claude Code skill that produces honest, calibrated work evaluations. It replaces the default AI tendency to rate everything 4/5 with a structured two-axis scoring system, mandatory devil's advocate reasoning, and cross-session anti-inflation detection.
+Self-eval is an agent skill that produces honest, calibrated work evaluations. It replaces the default AI tendency to rate everything 4/5 with a structured two-axis scoring system, mandatory devil's advocate reasoning, and cross-session anti-inflation detection.
 
 The core insight: AI self-assessment converges to "everything is a 4" because a single-axis score conflates task difficulty with execution quality. Self-eval separates these axes, then combines them via a fixed matrix that the model cannot override.
 
@@ -28,7 +30,7 @@ The core insight: AI self-assessment converges to "everything is a 4" because a 
 
 ## Usage
 
-After completing work in a Claude Code session:
+After completing work in an agent session:
 
 ```
 /self-eval

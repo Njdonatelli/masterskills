@@ -1,8 +1,10 @@
 ---
 name: remotion-markup
-description: Content, animation and effects best practices
+description: "Write valid Remotion video compositions"
 version: 4.0.546
 ---
+
+> **TLDR;ELI5:** House rules for animating in Remotion, so motion looks smooth and the final video matches the preview.
 
 This is guidance for writing Remotion React Markup.
 If this is not relevant, load Remotion Best Practices (`remotion-best-practices` skill) instead.

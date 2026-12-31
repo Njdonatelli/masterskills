@@ -1,10 +1,12 @@
 ---
 name: remotion-upgrade
-description: Upgrade Remotion, and related packages
+description: "Upgrade Remotion packages and skills"
 version: 4.0.546
 ---
 
 # Upgrade Remotion
+
+> **TLDR;ELI5:** Like updating every app on your phone at once so they all run the same version and nothing clashes.
 
 1. Inspect the project manifests and lockfile to identify the package manager and workspaces. Preserve unrelated changes.
 2. Determine whether `@remotion/cli` is locally available. If it is, run:

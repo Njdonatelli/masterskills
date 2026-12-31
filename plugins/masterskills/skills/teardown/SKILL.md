@@ -1,9 +1,11 @@
 ---
 name: teardown
-description: Creates technical illustrations of physical objects and of how things work, such as display pixels or interface layers, with coherent views, fine linework and part fills.
+description: "Draw technical cutaway diagrams (SVG/PDF)"
 ---
 
 # Teardown
+
+> **TLDR;ELI5:** Like the cutaway drawings in a car manual: it shows what's inside a thing and how the parts fit, without being a factory blueprint.
 
 This skill creates technical illustrations from objects, descriptions, photographs, CAD models or concepts. It constructs the geometry, inspects the rendered drawing and packages a page for viewing, coloring and downloading it.
 

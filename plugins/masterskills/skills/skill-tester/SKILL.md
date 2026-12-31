@@ -1,9 +1,11 @@
 ---
 name: "skill-tester"
-description: "Validate, test, and score the quality of skills within the claude-skills ecosystem. Comprehensive meta-skill: structure validation, Python script testing (syntax + imports + runtime + output format), multi-dimensional quality scoring with letter grades and tier classification (BASIC/STANDARD/POWERFUL). Use when authoring a new skill, auditing existing skills for tier promotion, setting up pre-commit hooks for skill quality, or integrating skill QA into CI."
+description: "Validate, test, and grade repo agent skills"
 ---
 
 # Skill Tester
+
+> **TLDR;ELI5:** Like a report card for skills. It runs each one's scripts, checks the paperwork, and hands back a grade plus what to fix.
 
 **Tier**: POWERFUL · **Category**: Engineering Quality Assurance · **Dependencies**: None (Python stdlib only)
 

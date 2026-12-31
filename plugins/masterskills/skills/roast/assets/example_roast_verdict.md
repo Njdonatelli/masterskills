@@ -11,7 +11,7 @@ A complete run, brief → panel → verdict → cheapest test, so you can see th
 > annual upsell. The founder's edge: I ran a nonprofit for 8 years and wrote 40+ grants. Constraints:
 > bootstrapped, need first paying customer within 30 days.
 
-## The panel (5 reviewers, in parallel)
+## The panel (Stage 2a: 4 independent seats in parallel → Stage 2b: Customer grounded with Investigator facts)
 
 **The Critic — 4/10.** "Grants are won on relationships and track record, not prose quality. An AI
 draft doesn't fix the real bottleneck: a 2-person nonprofit still can't get the program officer to
@@ -37,7 +37,8 @@ it actually got me one grant, I'd pay anything."
 ## Synthesis (from `verdict_synthesizer.py --critic 4 --champion 8 --analyst 7 --investigator 5 --customer 6`)
 
 ```
-Composite: 5.65/10   Verdict: RESHAPE   Confidence: medium
+Composite: 5.60/10   Verdict: RESHAPE   Confidence: medium
+(With --customer-grounded: Composite: 5.65/10   Verdict: RESHAPE   Confidence: medium)
 Real tension: Champion 8 vs Critic 4 — a 4-point split. Resolve, don't average.
 ```
 
@@ -63,7 +64,7 @@ nonprofit back-office platform no GPT wrapper can copy.
 pricing matches how the buyer experiences value. Time-to-first-dollar is realistic inside 30 days via
 pre-sales given the founder's network.
 
-**The cheapest 48-hour test** (`cheapest_test_designer.py --risk price --price 49`): Pre-sell. Offer
+**The cheapest test** (`cheapest_test_designer.py --risk price --price 49`): Pre-sell. Offer
 10 nonprofits in your network a $49 "we draft your next application" deal — real payment up front,
 delivered concierge (by hand, no product). PASS if ≥ 2 strangers-to-you prepay. FAIL if everyone
 says "sounds great" and nobody pays.

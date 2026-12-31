@@ -1,9 +1,11 @@
 ---
 name: setup-pre-commit
-description: Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. Use when user wants to add pre-commit hooks, set up Husky, configure lint-staged, or add commit-time formatting/typechecking/testing.
+description: "Set up Husky, lint-staged, Prettier hooks"
 ---
 
 # Setup Pre-Commit Hooks
+
+> **TLDR;ELI5:** Like a bouncer at the door of your code history. Messy or broken code gets tidied up or turned away before it is saved.
 
 ## What This Sets Up
 

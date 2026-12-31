@@ -1,9 +1,11 @@
 ---
 name: loop-library
-description: Discover, find, compare, audit, repair, adapt, and design repeatable AI-agent loops with explicit triggers, actions, verification, stopping conditions, guardrails, and handoffs. Use when a user asks to analyze a codebase for potential loops, mine coding-thread history for work done more than once, turn repeated engineering work into a loop, find or recommend a published loop, create a recurring agent workflow or automation cadence, turn an outcome into a bounded copy-ready loop, or review an existing loop for weak checks, unsafe authority, unbounded repetition, stale state, or unclear stopping behavior.
+description: "Find or design repeatable AI agent loops"
 ---
 
 # Loop Library
+
+> **TLDR;ELI5:** A recipe card for chores you hand to an AI: what starts it, what it does, how to check the work, and when to stop.
 
 Help the user discover loop opportunities in existing engineering work, reuse a
 published Loop Library loop when one fits, audit or repair an existing loop, or

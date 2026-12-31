@@ -1,10 +1,12 @@
 ---
 name: motion-background
-description: "Build self-contained looping animated backgrounds with CSS mesh gradients, Three.js GLSL shaders, and canvas particles with reduced-motion support."
+description: "Build looping CSS or Three.js backgrounds"
 version: 0.1.0
 ---
 
 # Motion Background
+
+> **TLDR;ELI5:** Like a lava lamp behind your web page: slow, soft movement that loops forever and never pulls eyes away from the words.
 
 Ambient, living backgrounds that sit behind content without stealing focus. The goal is subtle, seamlessly looping motion that stays readable and performant. This skill is self-contained: every technique below ships its own runnable code — CSS, GLSL, and canvas — with no external dependencies beyond Three.js where a shader is involved.
 

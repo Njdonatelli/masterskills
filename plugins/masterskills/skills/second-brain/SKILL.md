@@ -1,9 +1,11 @@
 ---
 name: second-brain
-description: "Read and write Nick's shared Obsidian vault (C:\\Users\\nicol\\Documents\\Second Brain). Use for Nick's facts, projects, goals, agent handoffs, or logging."
+description: "Read and write your Obsidian Second Brain"
 ---
 
 # Second Brain
+
+> **TLDR;ELI5:** A map to the shared notebook every agent uses. It points to the right page to read and shows how to add notes without messing it up.
 
 The vault at `C:\Users\nicol\Documents\Second Brain` is the system of record for everything agents know about Nick and his work. This skill holds no facts of its own, so it cannot go stale: it tells you where to read.
 
@@ -32,9 +34,9 @@ Read yesterday's and today's `Agentic OS\Memories\YYYY-MM-DD.md`. Act on "For ot
 Follow `Agentic OS\AI Memory Protocol.md`: session entry template, append only, no secrets, never at the vault root (use `00 Inbox`), and say what you did not check. Prefer the `vault_guard.py` CLI seam over raw PowerShell `Add-Content` (which can inject ASCII control bytes from double-quoted here-strings):
 
 ```powershell
-python C:\Users\nicol\.claude\hooks\vault_guard.py write --agent "<Agent>" --topic "<topic>" --done "<done>" --not-checked "<unchecked>" --for-agents "<handoff>"
-python C:\Users\nicol\.claude\hooks\vault_guard.py index "<rel_folder_or_note>" --summary "<1-line summary>"
-python C:\Users\nicol\.claude\hooks\vault_guard.py brief
+python C:\Users\nicol\.gemini\config\scripts\vault_guard.py write --agent "<Agent>" --topic "<topic>" --done "<done>" --not-checked "<unchecked>" --for-agents "<handoff>"
+python C:\Users\nicol\.gemini\config\scripts\vault_guard.py index "<rel_folder_or_note>" --summary "<1-line summary>"
+python C:\Users\nicol\.gemini\config\scripts\vault_guard.py brief
 ```
 
 ## To check the vault

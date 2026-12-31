@@ -1,8 +1,10 @@
 ---
 name: remotion-captions
-description: Transcribing, displaying and animating captions
+description: "Add timed and SRT captions in Remotion"
 version: 4.0.546
 ---
+
+> **TLDR;ELI5:** Turns what people say in a video into words that pop up on screen at the right moment.
 
 All captions must be processed in JSON. The captions must use the [`Caption`](https://www.remotion.dev/docs/captions/caption.md) type which is the following:
 

@@ -1,9 +1,11 @@
 ---
 name: "senior-backend"
-description: Designs and implements backend systems including REST APIs, microservices, database architectures, authentication flows, and security hardening. Use when the user asks to "design REST APIs", "optimize database queries", "implement authentication", "build microservices", "review backend code", "set up GraphQL", "handle database migrations", or "load test APIs". Covers Node.js/Express/Fastify development, PostgreSQL optimization, API security, and backend architecture patterns.
+description: "Build REST, GraphQL, and PostgreSQL APIs"
 ---
 
 # Senior Backend Engineer
+
+> **TLDR;ELI5:** Like a seasoned server engineer on call. It builds the hidden machinery behind an app and checks it holds up when lots of people show up at once.
 
 Backend development patterns, API design, database optimization, and security practices.
 

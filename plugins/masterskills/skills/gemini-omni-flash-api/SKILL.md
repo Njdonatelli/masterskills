@@ -1,9 +1,11 @@
 ---
 name: gemini-omni-flash-api
-description: Use this skill for generative video editing, text-to-video, image-referenced video generation, first-frame-to-video, first-and-last-frame transitions, and video extensions using Gemini Omni 1.1 Flash (gemini-omni-1.1-flash) via the official google-genai SDK. Includes workflows for pre-processing/optimizing high-resolution or long source videos with ffmpeg, stripping audio for full sound regeneration, and handling turn-by-turn video editing and parallel execution.
+description: "Make or edit 40s videos in Gemini Omni 1.1"
 ---
 
 # Gemini Omni Flash Skill
+
+> **TLDR;ELI5:** Describe a scene or hand over a picture or clip, and it films a short video for you or changes one you already have.
 
 This skill uses the Gemini Omni 1.1 Flash model (`gemini-omni-1.1-flash`) to perform text to video generation, image to video generation (first frame and last frame transitions), video extensions (up to 40s), and video editing.
 

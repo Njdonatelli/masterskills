@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Compact the current conversation into a handoff document for another agent to pick up. References existing artifacts (PRDs, plans, ADRs, issues, commits, diffs) by path or URL instead of duplicating them. Use when user wants to hand off the conversation to a fresh agent or starts a new session that picks up prior work.
+description: "Pack session context into a handoff note"
 argument-hint: "What will the next session be used for?"
 license: MIT
 metadata:
@@ -12,6 +12,8 @@ metadata:
 ---
 
 # Handoff
+
+> **TLDR;ELI5:** Like a shift-change note for the next worker: what's done, what's stuck, and where the files are.
 
 > Derived from [Matt Pocock's handoff](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) (MIT). Matt's no-duplication discipline preserved verbatim. Additions: tools + references + cs-* wrapper (see [references/companion_tooling.md](references/companion_tooling.md)).
 

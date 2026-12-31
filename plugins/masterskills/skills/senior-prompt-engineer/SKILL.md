@@ -1,9 +1,11 @@
 ---
 name: "senior-prompt-engineer"
-description: Use when the user asks to optimize prompts, design prompt templates, evaluate LLM outputs with an eval set, measure RAG retrieval quality, validate agent/tool configurations, analyze token usage, or design structured-output contracts. Covers eval-driven prompt iteration, RAG metrics (relevance, faithfulness, coverage), agent workflow validation, and token/cost budgeting — all model-agnostic, with three stdlib Python tools.
+description: "Test and tune AI prompts, RAG, and cost"
 ---
 
 # Senior Prompt Engineer
+
+> **TLDR;ELI5:** Like a taste test for the instructions you give an AI. You score answers before and after each change, so you know the new wording really helps.
 
 Eval-driven prompt engineering, RAG quality measurement, and agent workflow validation. Everything here is **model-agnostic by design**: techniques are framed by what they do, not by which model generation they were observed on, and the tools never hardcode model IDs or pricing — you supply your provider's current rates when you want dollar figures.
 

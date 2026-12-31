@@ -1,9 +1,11 @@
 ---
 name: "senior-fullstack"
-description: Fullstack development toolkit with project scaffolding for Next.js, FastAPI, MERN, and Django stacks, code quality analysis with security and complexity scoring, and stack selection guidance. Use when the user asks to "scaffold a new project", "create a Next.js app", "set up FastAPI with React", "analyze code quality", "audit my codebase", "what stack should I use", "generate project boilerplate", or mentions fullstack development, project setup, or tech stack comparison.
+description: "Scaffold Next.js, FastAPI, or Django apps"
 ---
 
 # Senior Fullstack
+
+> **TLDR;ELI5:** Like a starter kit plus a building inspector. It lays out a whole new app for you, then checks the code for weak spots.
 
 Fullstack development skill with project scaffolding and code quality analysis tools.
 

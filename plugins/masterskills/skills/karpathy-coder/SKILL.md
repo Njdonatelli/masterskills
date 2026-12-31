@@ -1,6 +1,6 @@
 ---
 name: karpathy-coder
-description: Use when writing, reviewing, or committing code to enforce Karpathy's 4 coding principles — surface assumptions before coding, keep it simple, make surgical changes, define verifiable goals. Triggers on "review my diff", "check complexity", "am I overcomplicating this", "karpathy check", "before I commit", or any code quality concern where the LLM might be overcoding.
+description: "Review diffs with Karpathy's 4 coding rules"
 context: fork
 version: 2.9.0
 author: claude-code-skills
@@ -10,6 +10,8 @@ compatible_tools: [claude-code, codex-cli, cursor, antigravity, opencode, gemini
 ---
 
 # Karpathy Coder — Active Coding Discipline
+
+> **TLDR;ELI5:** A strict editor for code that asks: did you guess, did you overbuild, did you touch extra stuff, and how will you know it works?
 
 Derived from [Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876) on LLM coding pitfalls. This is **not just guidelines** — it ships Python tools that detect violations, a review agent, a slash command, and a pre-commit hook.
 

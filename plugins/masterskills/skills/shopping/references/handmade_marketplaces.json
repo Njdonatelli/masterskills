@@ -1,67 +1,69 @@
 {
-  "verified_date": "2026-12-05",
+  "verified_date": "2026-12-22",
   "tax_rate_default": 0.0825,
-  "active_cli_sources": {
-    "artisans-coop": {
-      "name": "Artisans Cooperative",
-      "url": "https://shop.artisans.coop/",
-      "ships_from": "US (worker-owned cooperative)",
-      "vetting": "Strict — verified handmade only, member-owned, zero dropshipping",
-      "engine": "cscart_html"
-    },
-    "novica": {
-      "name": "NOVICA",
-      "url": "https://www.novica.com/",
-      "ships_from": "Global fair-trade artisans (US fulfillment hubs + international)",
-      "vetting": "Strict — regional artisan hubs verify every maker and craft story",
-      "engine": "novica_jsonld"
-    },
+  "vetted_marketplaces": {
     "ten-thousand-villages": {
       "name": "Ten Thousand Villages",
-      "url": "https://www.tenthousandvillages.com/",
+      "search_template": "https://www.tenthousandvillages.com/search?q={query}",
       "ships_from": "US warehouse (fair-trade maker cooperatives)",
-      "vetting": "Strict — Fair Trade Federation verified artisan goods",
-      "engine": "shopify_suggest"
+      "vetting": "Strict: Fair Trade Federation verified artisan goods",
+      "access": "search_web, firecrawl-local, or browser subagent"
     },
     "fair-trade-winds": {
       "name": "Fair Trade Winds",
-      "url": "https://www.fairtradewinds.net/",
+      "search_template": "https://www.fairtradewinds.net/search?q={query}",
       "ships_from": "US (family-run fair-trade boutique)",
-      "vetting": "Strict — Fair Trade Federation verified handmade",
-      "engine": "shopify_suggest"
+      "vetting": "Strict: Fair Trade Federation verified handmade",
+      "access": "search_web, firecrawl-local, or browser subagent"
     },
     "goodee": {
       "name": "GOODEE",
-      "url": "https://www.goodeeworld.com/",
+      "search_template": "https://www.goodeeworld.com/search?q={query}",
       "ships_from": "US / North America (B-Corp curated marketplace)",
-      "vetting": "Strict — curated artisan design and craft makers",
-      "engine": "shopify_suggest"
-    }
-  },
-  "browser_routed_sources": {
+      "vetting": "Strict: curated artisan design and craft makers",
+      "access": "search_web, firecrawl-local, or browser subagent"
+    },
+    "novica": {
+      "name": "NOVICA",
+      "search_template": "https://www.novica.com/{query}/s/",
+      "ships_from": "Global fair-trade artisans (US fulfillment hubs + international)",
+      "vetting": "Strict: regional artisan hubs verify every maker and craft story",
+      "access": "search_web, firecrawl-local, or browser subagent"
+    },
+    "artisans-coop": {
+      "name": "Artisans Cooperative",
+      "search_template": "https://shop.artisans.coop/?match=all&q={query}&dispatch=products.search",
+      "ships_from": "US (worker-owned cooperative)",
+      "vetting": "Strict: verified handmade only, member-owned, zero dropshipping",
+      "access": "built-in browser subagent or direct link (Anubis bot gate blocks bare HTTP)"
+    },
     "uncommon-goods": {
       "name": "Uncommon Goods",
       "search_template": "https://www.uncommongoods.com/search?q={query}",
-      "why_browser": "Client-rendered SPA search results; inspect via chrome-devtools-mcp or firecrawl-local",
-      "vetting": "Strict — buyer-curated independent artists, zero dropshipping"
+      "ships_from": "US",
+      "vetting": "Strict: buyer-curated independent artists, zero dropshipping",
+      "access": "built-in browser subagent (SPA-rendered)"
     },
     "makerplace": {
       "name": "Michaels MakerPlace",
       "search_template": "https://www.michaels.com/makerplace/search?q={query}",
-      "why_browser": "Akamai 403 on bare HTTP; inspect via chrome-devtools-mcp",
-      "vetting": "Moderate-High — US handmade makers vetted by Michaels"
+      "ships_from": "US",
+      "vetting": "Moderate-High: US handmade makers vetted by Michaels",
+      "access": "built-in browser subagent (Akamai blocks bare HTTP)"
     },
     "folksy": {
       "name": "Folksy",
       "search_template": "https://folksy.com/search?q={query}",
-      "why_browser": "JS-filtered search and GBP pricing; verify US shipping via chrome-devtools-mcp",
-      "vetting": "Strict — UK designer-makers only"
+      "ships_from": "UK (GBP pricing; verify US shipping)",
+      "vetting": "Strict: UK designer-makers only",
+      "access": "built-in browser subagent"
     },
     "etsy": {
       "name": "Etsy (Optional Baseline)",
       "search_template": "https://www.etsy.com/search?q={query}&explicit=1&ship_to=US",
-      "why_browser": "Bot-gated and heavy dropshipper noise; inspect via chrome-devtools-mcp with anti-dropship audit",
-      "vetting": "Low — requires manual reverse-image and shop-age screening"
+      "ships_from": "Varies",
+      "vetting": "Low: requires strict anti-dropship and shop-age screening",
+      "access": "built-in browser subagent"
     }
   },
   "retired_or_dead_as_of_2026": [

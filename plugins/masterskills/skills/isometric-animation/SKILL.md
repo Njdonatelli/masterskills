@@ -1,10 +1,12 @@
 ---
 name: isometric-animation
-description: "Build 2.5D and 3D isometric animations, exploded diagrams, and stacked infographics with CSS 3D, SVG planes, or Three.js without a build step."
+description: "Build isometric animations in CSS/Three.js"
 version: 0.1.0
 ---
 
 # Isometric (2.5D) Animation
+
+> **TLDR;ELI5:** Makes flat drawings look like little blocks seen from a corner, then animates them stacking up or pulling apart.
 
 Isometric scenes give explainers, UI walkthroughs, and infographics a built, dimensional feel without true perspective: equal-foreshortened axes, stacked Z layers, extruded blocks, exploded diagrams. The look is geometric and deliberate — depth comes from consistent axes and per-face shading, motion from revealing structure one layer at a time.
 

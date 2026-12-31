@@ -1,7 +1,9 @@
 ---
 name: slideshow
-description: "Build live interactive HyperFrames presentations with fragment reveals, branching hotspots, and presenter speaker notes served by hyperframes present."
+description: "Build clickable HyperFrames slide decks"
 ---
+
+> **TLDR;ELI5:** Like a PowerPoint made from animated video scenes, where you click to move forward and can jump into bonus slides.
 
 **Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder ([rules](../hyperframes/references/plugin-installation.md)).
 

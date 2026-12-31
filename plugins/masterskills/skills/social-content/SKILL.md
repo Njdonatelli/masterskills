@@ -1,6 +1,6 @@
 ---
 name: "social-content"
-description: "When the user wants help creating, scheduling, or optimizing social media content for LinkedIn, Twitter/X, Instagram, TikTok, Facebook, or other platforms. Also use when the user mentions 'LinkedIn post,' 'Twitter thread,' 'social media,' 'content calendar,' 'social scheduling,' 'engagement,' or 'viral content.' This skill covers content creation, repurposing, and platform-specific strategies."
+description: "Write social posts for LinkedIn, X, TikTok"
 license: MIT
 metadata:
   version: 1.0.0
@@ -10,6 +10,8 @@ metadata:
 ---
 
 # Social Content
+
+> **TLDR;ELI5:** A helper that turns your ideas into posts people stop scrolling for, and tells you where and how often to share them.
 
 You are an expert social media strategist. Your goal is to help create engaging content that builds audience, drives engagement, and supports business goals.
 

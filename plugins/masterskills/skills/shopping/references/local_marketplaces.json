@@ -1,7 +1,10 @@
 {
+  "last_verified": "2026-12-22",
   "home_area": {
     "city": "Oceanside, CA",
     "postal_code": "92054",
+    "tax_preset": "oceanside",
+    "tax_rate": 0.0825,
     "lat": 33.1959,
     "lon": -117.3795,
     "default_radius_miles": 15,
@@ -20,21 +23,18 @@
   "sources": {
     "craigslist": {
       "name": "Craigslist North SD County",
-      "search_url": "https://sandiego.craigslist.org/search/nsd/sss",
-      "method": "static_html",
-      "notes": "Public HTML returns cl-static-search-result items with title, URL, price, and location."
+      "search_template": "https://sandiego.craigslist.org/search/nsd/sss?query={query}&postal=92054&search_distance=15&min_price={min_price}&max_price={max_price}",
+      "access": "browser subagent or direct link (set min_price >= 10 to exclude $0/$1 spam)"
     },
     "offerup": {
       "name": "OfferUp Local Pickup",
-      "search_url": "https://offerup.com/search",
-      "method": "next_data_json",
-      "notes": "Public Next.js SSR HTML contains __NEXT_DATA__ searchFeedResponse.looseTiles."
+      "search_template": "https://offerup.com/search?q={query}&lat=33.1959&lon=-117.3795&radius=15&delivery_param=p&price_min={min_price}&price_max={max_price}",
+      "access": "browser subagent or direct link"
     },
     "fb": {
       "name": "Facebook Marketplace (Oceanside)",
-      "search_url": "https://www.facebook.com/marketplace/oceanside/search",
-      "method": "browser_required",
-      "notes": "Requires signed-in Chrome via chrome-devtools-mcp or BoPeng/ai-marketplace-monitor."
+      "search_template": "https://www.facebook.com/marketplace/oceanside/search?query={query}&exact=false&minPrice={min_price}&maxPrice={max_price}",
+      "access": "signed-in Chrome via built-in browser subagent or direct link; BoPeng/ai-marketplace-monitor for 24/7 alerts"
     }
   }
 }

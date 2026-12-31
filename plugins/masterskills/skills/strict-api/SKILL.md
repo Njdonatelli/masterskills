@@ -1,9 +1,11 @@
 ---
 name: "strict-api"
-description: "Use when the user says 'no hallucinations', 'verify APIs', 'reality check', or 'don't invent functions'. Prevents the agent from calling methods, imports, or variables that do not provably exist in the user's installed version."
+description: "Verify installed APIs before writing code"
 ---
 
 # Strict API Verification
+
+> **TLDR;ELI5:** A fact-checker for code. Before using a command, it confirms that command really exists in the version you have.
 
 Inventing a function that doesn't exist is the opposite of efficiency. You wrote a line that looks minimal. You shipped a bug that takes an hour to debug. The true minimal path is: use only what is provably there.
 

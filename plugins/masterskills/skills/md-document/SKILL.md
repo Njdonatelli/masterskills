@@ -1,6 +1,6 @@
 ---
 name: md-document
-description: Converts long-form markdown (specs, RFCs, reports, plans, explainers) into a single-file, lightly-interactive HTML document with sticky TOC, scrollspy, search filter, code-copy buttons, and design-system-driven brand tokens. Triggers when the markdown-html-orchestrator classifies an input as DOCUMENT, or when invoked directly via /cs:md-document. Reads the design-system config via config_loader.py and inlines the user's 12 derived CSS custom properties; refuses to render if onboarding hasn't run. Single-file output — Google Fonts + Prism.js CDN are the only externals; no framework runtime, no build step. Use after orchestrator routing or after design-system onboarding is confirmed.
+description: "Turn Markdown docs into searchable HTML"
 version: 2.10.1
 author: Alireza Rezvani
 license: MIT
@@ -9,6 +9,8 @@ compatible_tools: [claude-code, codex-cli, cursor, antigravity, opencode, gemini
 ---
 
 # md-document — Long-form Markdown to HTML
+
+> **TLDR;ELI5:** Takes a long plain notes file and turns it into a tidy web page you can search and jump around in, like a mini website.
 
 The general-purpose converter — handles the 90% case Shihipar describes (specs, plans, RFCs, reports, explainers). Three stdlib tools pipeline together:
 

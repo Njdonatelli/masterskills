@@ -1,10 +1,12 @@
 ---
 name: wrapped-video
-description: "Build Spotify Wrapped style personalized data recap videos in 9:16 with animated counters, top-X lists, and batch rendering from data tables."
+description: "Make 9:16 Wrapped-style recap videos"
 version: 0.1.0
 ---
 
 # Wrapped Video
+
+> **TLDR;ELI5:** One video template plus a list of people equals a personal highlight reel for each, like a birthday card that fills in its own name.
 
 Build a "Spotify Wrapped"-style recap: take a row of data about one person (or account, team, year) and turn it into a punchy, shareable vertical video. The core idea is **one template × a data table → many personalized videos**. Write the template once, then render a unique film for every row.
 

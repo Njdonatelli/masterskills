@@ -1,6 +1,6 @@
 ---
 name: md-slides
-description: Converts a markdown deck (slides separated by `---` HR boundaries or by `# ` H1 headings, with optional `<!-- notes: ... -->` presenter notes blocks) into a single-file HTML presentation with arrow-key / space / PgDn / PgUp / Home / End / P / Esc keyboard navigation, presenter mode (split view with current slide + speaker notes + clock + next-slide preview), URL-hash deep linking, and `@media print` page-per-slide for PDF export. Triggers when the markdown-html-orchestrator classifies an input as SLIDES, or when invoked directly via /cs:md-slides. Reuses md-document's markdown parser for slide-body rendering and reads design-system tokens via config_loader.py. Refuses if input has no clear slide boundaries, produces a 1-slide deck, or `--strict-notes` is on with < 50% notes coverage. Use after orchestrator routing.
+description: "Turn Markdown decks into HTML slideshows"
 version: 2.10.3
 author: Alireza Rezvani
 license: MIT
@@ -9,6 +9,8 @@ compatible_tools: [claude-code, codex-cli, cursor, antigravity, opencode, gemini
 ---
 
 # md-slides — Markdown deck → single-file HTML presentation
+
+> **TLDR;ELI5:** Write your talk as a plain text file and it becomes a slideshow you click through in any browser, with private notes just for you.
 
 The slide-deck converter. Reads a markdown deck (HR or H1 boundaries, optional presenter notes), emits a single-file HTML presentation that runs in any browser with keyboard navigation, presenter mode, and print-to-PDF.
 

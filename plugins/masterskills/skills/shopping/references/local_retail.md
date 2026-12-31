@@ -1,50 +1,45 @@
 # New Retail & Local Costco Mode
 
-Use this playbook when Nick wants to buy new products, compare retailers, or check local Costco savings and warehouse stock.
+Use this playbook when Nick wants to buy new products, compare retailers, or check local Costco pricing and bundles.
 
 ## 1. Independent Product-Quality Research
 
 Identify best-in-class products before hunting prices:
 
 - **Sources:** Use `search_web` and `firecrawl-local` (`http://localhost:3002`) across Wirecutter, RTINGS, Consumer Reports, and Reddit (`r/BuyItForLife`, category subs).
-- **Exact SKUs:** Record exact model numbers, capacities, and pack sizes so price comparisons match identical items (or explicitly flag model differences).
+- **Exact SKUs:** Record exact model numbers, capacities, and pack sizes so price comparisons match identical items (or explicitly flag model differences and 1P vs 3P sellers).
 
 ## 2. Multi-Retailer Live Price Discovery
 
-Check live prices across relevant retailers (Costco, Amazon, Target, Walmart, Best Buy, Home Depot, etc.):
+Check live prices across relevant retailers (Costco, Amazon, Target, Walmart, Best Buy, manufacturer direct, Home Depot, etc.):
 
-- **Primary sources only:** Use the seller's own product page and live checkout/cart up to (never submitting) payment. Third-party deal blogs are leads, not final prices.
-- **Browser / fetch order (verified 2026-11-27):**
-  - Use Antigravity's built-in **`browser` subagent** (connected to default Chrome; or `chrome-devtools-mcp` only in projects where it is explicitly enabled) directly for **Best Buy, Target, Walmart, and Amazon** (`firecrawl-local` gets Akamai/CAPTCHA-blocked or times out on all four).
-  - **Swarm rule:** Swarm workers do **not** have the interactive `browser` / `chrome-devtools-mcp` session exposed — never delegate Best Buy, Target, Walmart, or Amazon live fetches to a swarm worker; run those tabs from the coordinator/main session and delegate Google Store (`firecrawl-local`), `compare_offers.py`, and optional Costco CLI checks to workers.
-  - Use **`firecrawl-local`** (`http://localhost:3002`) for direct manufacturer stores (`store.google.com`) and un-gated sites.
-  - **Home Depot** Akamai-blocks both `firecrawl-local` and browser automation; flag as `UNVERIFIED` with its direct search URL or local store phone (never bypass anti-bot gates).
-  - **Tab cleanup:** Track every opened tab (`new_page`) and close all of them (`close_page`) before delivering the final verdict.
-- **Amazon price-history check (anti-inflation):** Before calling any Amazon price a real discount, check its price history via **Keepa**, **Amazon/Alexa price history**, or another tracker to rule out pre-discount price inflation (artificial savings). Compare the live price against the 90-day average and all-time low (ATL); flag inflated list prices explicitly or mark `UNVERIFIED price history` if a tracker is blocked/unavailable (never bypass anti-bot gates).
-- **Full cost & dates:** Capture base price, instant savings/coupons, promo end dates, shipping, tax, and membership/card perks.
+- **Primary sources only:** Use the seller's own product page and live checkout/cart up to (never submitting) payment. Third-party deal blogs are leads, never final figures.
+- **Live fetch order:**
+  - Use Antigravity's built-in **`browser` subagent** (connected to default Chrome) for **Costco.com, Amazon, Best Buy, Target, and Walmart** (headless scrapers hit Akamai/CAPTCHA walls on these sites).
+  - **Swarm rule:** Swarm workers do not have the interactive `browser` subagent exposed; run live retailer tabs from the coordinator session and delegate review research (`search_web` / `firecrawl-local`) and `compare_offers.py` math to workers.
+  - Use **`firecrawl-local`** (`http://localhost:3002`, v2) for direct manufacturer stores (`store.google.com`) and un-gated review sites.
+  - **Home Depot** Akamai-blocks automated fetches; flag as `UNVERIFIED` with its direct search URL or local store phone (never bypass anti-bot gates).
+  - **Tab cleanup:** Close every tab opened during verification before delivering the final verdict.
+- **Amazon price-history check (anti-inflation):** Before calling any Amazon price a real discount, verify price history via **Keepa**, **CamelCamelCamel**, or **Amazon/Alexa price history** against the 90-day average and all-time low (ATL). Flag inflated list prices explicitly or mark `UNVERIFIED price history` if blocked.
+- **Full cost & dates:** Capture base price, instant savings/coupons, promo end dates, shipping, tax, and card/membership perks.
 
-## 3. Optional Local Costco & Ad Catalog Check
+## 3. Costco Check (Aligned with `costco-shopping-deals.md`)
 
-Costco is **not** required. Check `costco.com` or local San Diego North County warehouse ads (**San Marcos `#1080`**, **San Marcos Business Center `#1581`**, **Vista `#124`**) when Nick asks or the item is a clear Costco fit (see [local_costco_warehouses.json](local_costco_warehouses.json) and [costco_ad_sources.md](costco_ad_sources.md)):
+Always check **`costco.com`** for new retail, electronics, household, bulk, or gift purchases. Skip Costco only when the item is clearly non-Costco (used local, handmade artisan, specialty niche) and note why in one line.
 
-```powershell
-python C:\Users\nicol\.gemini\config\skills\shopping\scripts\costco_ads.py --store all --query "<keyword>" --format md
-```
+- **Online vs warehouse pricing:** `costco.com` prices often include shipping & handling markup over in-warehouse floor prices.
+- **In-warehouse `.97` clearance & floor stock:** Warehouse inventory is native-app only (mobile web does not expose it). For a quick live stock check, have Nick check the **Warehouse** tab in his Costco phone app (takes ~10 seconds) or call the local Administrative Office with the Costco item number (see [local_costco_warehouses.json](local_costco_warehouses.json)):
+  - **Costco San Marcos (`#1080`, 7.75% tax):** `(760) 871-6867`, 725 Center Drive, San Marcos, CA 92069
+  - **Costco Business Center San Marcos (`#1581`, 7.75% tax):** `(760) 410-5681`, 150 S. Bent Ave, San Marcos, CA 92078
+  - **Costco Vista (`#124`, 8.25% tax):** `(760) 631-7255`, 1755 Hacienda Dr, Vista, CA 92081
+- **Same-Day fallback:** `https://sameday.costco.com` confirms Instacart-backed local warehouse availability (flag that Same-Day carries markup over warehouse floor prices).
 
-- **Flags:** `--store san-marcos|san-marcos-business|vista|costco-online|all`, `--query KEYWORD`, `--refresh`, `--format md|json`, `--list-stores`.
-- **Browser fallback:** If `costco_ads.py` flags `[UNVERIFIED / BROWSER REQUIRED]` (e.g., Business Center `#1581` or image-only circular prices), open the printed URL in Chrome to verify the live price and promo end date.
-- **In-Warehouse Inventory (Costco Mobile App Emulator):** Chrome mobile emulation does **not** expose Costco's **Warehouse** tab (native-app only). Run the headless Android emulator script to check live physical floor stock and warehouse-only `.97` pricing at **San Marcos (`#1080`)** or **Vista (`#124`)** (no Costco login required):
+## 4. Deterministic Checkout Math
 
-```powershell
-python C:\Users\nicol\.gemini\config\skills\shopping\scripts\costco_warehouse_inventory.py --warehouse "San Marcos" --query "<keyword>" --format md
-```
-
-- **Flags:** `--warehouse "San Marcos"|"Vista"|"Carlsbad"`, `--query KEYWORD`, `--avd medium_phone`, `--format md|json`, `--stop-emulator`. Never touch Nick's physical phone over ADB unless he explicitly asks. Fallback if emulator is unavailable: `sameday.costco.com` (noting Same-Day markup) or warehouse phone (`costco_ad_sources.md` §4).
-
-## 4. Deterministic Landed-Cost Math
+Pass all verified offers into `compare_offers.py` with the exact local tax preset (`san-marcos` = `7.75%`, `oceanside`/`vista` = `8.25%`):
 
 ```powershell
-python C:\Users\nicol\.gemini\config\skills\shopping\scripts\compare_offers.py offers.json --tax-rate 0.0825 --card-reward-pct 2.0 --sort net --format md
+python C:\Users\nicol\.gemini\config\skills\shopping\scripts\compare_offers.py offers.json --tax-preset oceanside --card-reward-pct 2.0 --costco-exec --format md
 ```
 
-- **Flags:** `[input.json|-]`, `--tax-rate 0.0825`, `--costco-exec` (optional 2% Costco Executive reward), `--card-reward-pct 0.0`, `--sort net|landed|unit`, `--format md|json`.
+- **Flags:** `[input.json|-]`, `--tax-preset oceanside|vista|san-marcos|ca-base|exempt`, `--tax-rate FLOAT`, `--costco-exec` (2% pre-tax Executive reward), `--card-reward-pct FLOAT` (applied to charged total incl. tax & shipping), `--sort landed|net|unit` (default: `landed`), `--format md|json`.

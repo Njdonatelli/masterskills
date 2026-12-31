@@ -1,10 +1,12 @@
 ---
 name: whiteboard-animation
-description: "Build hand-drawn whiteboard explainer videos with SVG stroke draw-on, path-tracking marker hand, staggered reveals, erase transitions, and narration."
+description: "Create whiteboard doodle explainer videos"
 version: 0.1.0
 ---
 
 # Whiteboard Animation
+
+> **TLDR;ELI5:** Like watching someone sketch on a whiteboard while they explain, except the drawing is code and the hand never wobbles.
 
 The VideoScribe / Doodly look: a hand draws illustrations and handwriting onto a board, stroke by stroke, while narration explains. Build it from animated SVG paths that draw themselves plus a marker hand that tracks the drawing tip, then sequence elements so the board fills up in narration order.
 

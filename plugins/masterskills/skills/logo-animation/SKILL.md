@@ -1,10 +1,12 @@
 ---
 name: logo-animation
-description: "Animate logos for intros, stingers, app splashes, and loaders using SVG draw-on, icon-to-wordmark morphs, Lottie, and sound-logo sync."
+description: "Animate logos in SVG or Lottie with audio"
 version: 0.1.0
 ---
 
 # Logo Animation
+
+> **TLDR;ELI5:** Like a magician revealing a card: your logo draws itself or snaps together in a second or two, then sits still and clean.
 
 Bring a brand mark to life with one clear idea, on-brand geometry, and a crisp settle. Animate for web (SVG/Lottie), video intros/outros, or app splash screens, and always ship a static end-frame fallback.
 

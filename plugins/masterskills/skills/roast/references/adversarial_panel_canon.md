@@ -47,9 +47,10 @@ each surfaces failure modes the others are blind to:
   Champion/Critic pairing is a dialectic; the Customer is the reality test.
 - **Wisdom of crowds requires independence.** James Surowiecki, *The Wisdom of Crowds* (2004), shows
   aggregated judgments beat individual experts **only when the judges are independent and diverse**.
-  This is why Step 2 fires all five in parallel with the same brief but no shared context — they must
-  not anchor on each other. (The same independence principle drives "Phase 2 isolation" in this
-  repo's `c-level-advisor` board-meeting protocol.)
+  This is why Stage 2a fires the first four seats in parallel with the same brief and no shared
+  context — they must not anchor on each other. Stage 2b then grounds The Customer with The
+  Investigator's verified competitor names and real prices so buyer role-play compares against
+  real alternatives rather than guessing in a vacuum.
 
 ## The Analyst/Investigator split is deliberate
 
@@ -64,13 +65,16 @@ This separates two distinct questions that a single reviewer blurs:
 An idea that fails the Analyst is broken in principle. An idea that fails the Investigator is broken
 in practice. You want to know which.
 
-## The Customer is the heaviest seat for a reason
+## Grounding The Customer before weighting it heavily
 
 Marc Andreessen's "market wins" thesis and Sean Ellis's product/market-fit work both reduce to one
 question the founder is worst-placed to answer honestly: *will the buyer actually pay?* Role-playing
-the buyer in first person (a standard technique in jobs-to-be-done customer research; see Clayton
-Christensen et al., *Competing Against Luck*, 2016) surfaces the real objection — which is almost
-always "I'll just keep doing nothing," the most underrated competitor.
+the buyer in first person (jobs-to-be-done; Clayton Christensen et al., *Competing Against Luck*,
+2016) surfaces the real objection — often "I'll just keep doing nothing." However, ungrounded LLM
+personas misestimate willingness-to-pay without real market anchors. That is why v2 feeds The
+Investigator's verified competitor prices into The Customer in Stage 2b, caps synthetic Customer at
+`0.15` by default (behind empirical Investigator at `0.30`), and reserves the `0.30` Customer weight
+(`--customer-grounded`) for panels backed by real buyer interviews or observed transactions.
 
 ## Sources
 

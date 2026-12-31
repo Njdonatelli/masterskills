@@ -1,9 +1,11 @@
 ---
 name: gcalendar
-description: Read, create, and manage Google Calendar events. Use when the user shares a calendar.google.com URL, asks what is on their schedule, wants an event found, created, updated, deleted, or moved, wants to RSVP, wants free/busy or scheduling conflicts checked before proposing a time, wants focus time or an out-of-office block created, wants an event quick-added from a phrase or imported from an ICS file, or wants to know where someone is working from and which timezone they are in. Don't use for Gmail, Chat, or Tasks.
+description: "Manage Google Calendar events and RSVPs"
 ---
 
 # Google Calendar
+
+> **TLDR;ELI5:** Your calendar helper for checking when you are free, booking or moving meetings, and answering invites in Google Calendar.
 
 Work with the calendars and events the user names or links to. Commands that act
 on a single event take an **event ID**; commands that act on a calendar take a

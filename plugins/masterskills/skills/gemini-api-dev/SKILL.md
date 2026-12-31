@@ -1,9 +1,11 @@
 ---
 name: gemini-api-dev
-description: Use this skill when writing code that calls the Gemini API for text generation, multi-turn chat, multimodal understanding, image generation, video generation, speech generation (TTS), voice design, voice replication, streaming responses, background research tasks, function calling, structured output, or migrating from the old generateContent API. Covers SDK usage and best practices for Gemini models and agents in Python and TypeScript.
+description: "Build Python or TS apps with Gemini API"
 ---
 
 # Gemini API Development Skill
+
+> **TLDR;ELI5:** A cheat sheet of Google's AI building blocks that marks which pieces are current and which are retired, so new code skips the old parts.
 
 ## Critical Rules (Always Apply)
 
@@ -319,8 +321,6 @@ for await (const event of stream) {
 ```
 
 For streaming with tools, thinking, agents, and image generation see the full [Streaming guide](https://ai.google.dev/gemini-api/docs/streaming.md.txt).
-
-
 
 ## Documentation Pages
 

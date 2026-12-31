@@ -1,11 +1,13 @@
 {
-  "last_verified": "2026-11-27",
+  "last_verified": "2026-12-22",
   "region": "North County San Diego, CA",
   "warehouses": [
     {
       "id": "1080",
       "name": "Costco San Marcos",
       "type": "standard_warehouse",
+      "tax_preset": "san-marcos",
+      "tax_rate": 0.0775,
       "address": "725 Center Drive",
       "city": "San Marcos",
       "state": "CA",
@@ -14,18 +16,20 @@
       "warehouse_url": "https://www.costco.com/w/-/ca/san-marcos/1080",
       "hours": {
         "mon_fri": "10:00 AM - 8:30 PM (Executive early entry 9:00 AM)",
-        "saturday": "9:30 AM - 7:00 PM (seasonal/membership variations; sometimes 6:00 PM)",
+        "saturday": "9:30 AM - 7:00 PM (seasonal variations; sometimes 6:00 PM)",
         "sunday": "10:00 AM - 6:00 PM"
       },
-      "ad_sources": [
+      "urls": [
         "https://www.costco.com/warehouse-savings.html",
-        "https://backflipp.wishabi.com/flipp/flyers?locale=en-us&postal_code=92069"
+        "https://sameday.costco.com"
       ]
     },
     {
       "id": "1581",
       "name": "Costco Business Center San Marcos",
       "type": "business_center",
+      "tax_preset": "san-marcos",
+      "tax_rate": 0.0775,
       "address": "150 S. Bent Ave",
       "city": "San Marcos",
       "state": "CA",
@@ -37,7 +41,7 @@
         "gas_saturday": "6:00 AM - 8:30 PM",
         "gas_sunday": "6:00 AM - 7:30 PM"
       },
-      "ad_sources": [
+      "urls": [
         "https://www.costcobusinessdelivery.com/savings-event.html",
         "https://www.costcobusinessdelivery.com/"
       ]
@@ -46,6 +50,8 @@
       "id": "124",
       "name": "Costco Vista",
       "type": "standard_warehouse",
+      "tax_preset": "vista",
+      "tax_rate": 0.0825,
       "address": "1755 Hacienda Dr",
       "city": "Vista",
       "state": "CA",
@@ -57,9 +63,9 @@
         "saturday": "9:30 AM - 6:00 PM",
         "sunday": "10:00 AM - 6:00 PM"
       },
-      "ad_sources": [
+      "urls": [
         "https://www.costco.com/warehouse-savings.html",
-        "https://backflipp.wishabi.com/flipp/flyers?locale=en-us&postal_code=92081"
+        "https://sameday.costco.com"
       ]
     }
   ]

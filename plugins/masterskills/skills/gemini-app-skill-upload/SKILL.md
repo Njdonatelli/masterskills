@@ -1,16 +1,18 @@
 ---
 name: gemini-app-skill-upload
-description: Upload a local agent skill folder to the Gemini App (gemini.google.com/customize/skills). Use when asked to upload, port or sync a skill to Gemini.
+description: "Upload local skill folders to Gemini App"
 ---
 
 # Upload a skill to the Gemini App
+
+> **TLDR;ELI5:** Like moving house with a small car: load the most important box first, then make several short trips instead of one overloaded one.
 
 Gemini accepts only PDF, CSV, PY, TXT and MD files. Big bundles fail on save with error 1013 (a server timeout), so upload SKILL.md first, then add the other files in small batches.
 
 ## 1. Stage
 
 ```powershell
-python C:\Users\nicol\.gemini\config\skills\gemini-app-skill-upload\scripts\stage_for_gemini.py <skill-folder>
+python C:\Users\nicol\.claude\skills\gemini-app-skill-upload\scripts\stage_for_gemini.py <skill-folder>
 ```
 
 The script copies accepted files and wraps every other text file as `<name>.md` (in a code fence), writing to `C:\Users\nicol\.gemini\antigravity\scratch\gemini-upload\<skill>`. It prints files over 300 KB and the batches for "Add files", 10 or fewer each. Check that the SKILL.md frontmatter `name` is kebab-case, 64 characters or fewer, and that the description is 1,024 characters or fewer.

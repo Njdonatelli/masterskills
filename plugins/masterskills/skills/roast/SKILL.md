@@ -1,103 +1,111 @@
 ---
 name: roast
-description: Use when someone asks to roast an idea, pressure-test or stress-test an idea, validate a business idea, "convene the panel", get a brutal second opinion before building something, or says "/roast". Spins up a 5-angle panel (Critic, Champion, Analyst, Investigator, Customer) that attacks the idea from every angle, then a Judge returns one GO / RESHAPE / KILL verdict with the cheapest test to de-risk it.
+description: "Stress-test ideas to GO, RESHAPE, or KILL"
 argument-hint: "[the idea to roast]"
 license: MIT
 metadata:
-  version: 1.0.0
-  build_pattern: "Path-B persona skill — adversarial panel + deterministic verdict tools"
-  distinct_from: "andreessen (single market-first lens, not a panel); c-level boardroom (enterprise C-suite pipeline requiring company-context onboarding); grill-me (interrogates, no verdict)"
+  version: 2.0.0
+  build_pattern: "Path-B persona skill — 2-stage adversarial panel + deterministic verdict tools"
+  distinct_from: "grill-me (interrogates a plan, no verdict); adversarial-reviewer (hostile PR/diff review, not idea validation); step-back-reflect (mid-thread direction audit)"
 ---
 
 # Roast — 5-Angle Idea Panel → One Verdict
 
-> **Portability:** Reasoning-led skill with 3 stdlib Python tools. No external APIs, no LLM calls in
-> scripts. Works in Claude Code CLI and Claude.ai web. The panel does the depth; the Judge does the call.
+> **TLDR;ELI5:** Like pitching to five blunt friends, a skeptic, a fan, a numbers nerd, a detective, and a grounded buyer, before a judge makes the call.
+
+> **Portability:** Reasoning-led skill with 3 zero-dep stdlib Python tools. No external APIs or LLM calls inside scripts. Works in Antigravity, Claude Code CLI, and cloud/web sandboxes. The panel does the depth; the Judge does the call.
 
 ## What this does
 
-Claude's default is to agree with you. `/roast` is the opposite. It convenes a panel of five
-independent reviewers — **The Critic, The Champion, The Analyst, The Investigator, and The
-Customer** — who tear an idea apart and build it up from every angle, then a Judge synthesizes
-everything into one honest verdict. Use it before you sink time and money into building the wrong
-thing.
+Most AI assistants default to agreeing with you. `/roast` is the opposite. It convenes five independent reviewers — **The Critic, The Champion, The Analyst, The Investigator, and The Customer** — who attack and stress-test an idea from non-overlapping angles, then a Judge synthesizes everything into one honest **GO / RESHAPE / KILL** verdict and a falsifiable cheapest test.
 
-The panel is adversarial on purpose. No reviewer is allowed to hedge or be polite. The point is to
-surface what you can't see because you're too close to it.
+Use it before sinking time or money into a commercial offer (`--mode commercial`, default) or an internal tool, skill, or workflow bet (`--mode internal`).
 
 ## Step 1 — Frame the idea
 
-If `$ARGUMENTS` contains the idea, start there. Then ask the user a tight set of clarifying
-questions so the panel has real context to work with. Ask only what hasn't already been provided.
-Keep it to 3-4 questions max, in one batch:
+If `$ARGUMENTS` contains the idea, start there. Ask only what hasn't already been provided, in one tight batch (3-4 questions max):
 
 1. **The idea** in one or two sentences (what it is, what it does).
-2. **Who it's for** and **how it makes money** (the buyer + the price/model).
-3. **Your edge** — relevant skills, audience, or assets you already have.
-4. **Constraints** — budget, timeline, how fast you need first dollar.
+2. **Who it's for** — target buyer (`commercial`) or target user/operator (`internal`).
+3. **Money / cost** — price + business model (required for `commercial`; optional cost/quota/ROI for `internal`).
+4. **Your edge** — relevant skills, audience, or existing assets you already have.
+5. **Constraints** *(optional)* — budget, timeline, quota ceiling, or time-to-first-dollar.
 
-If the user says "just run it" or gives you enough already, skip the questions and proceed. Don't
-over-interrogate. One round, then run the panel.
+If the user says "just run it" or gives enough already, skip the questions and proceed. One round, then run the panel.
 
-Assemble the brief with `scripts/brief_builder.py` — it normalizes the four load-bearing inputs into
-one paragraph and tells you if anything critical is still missing before you spend five subagents:
+Assemble the shared brief with `scripts/brief_builder.py` before spending subagent calls:
 
 ```bash
+# Commercial offer (default)
 python scripts/brief_builder.py \
   --idea "AI that drafts grant applications for small nonprofits from a 10-min intake call" \
   --who "1-3 person nonprofits with no grant writer" \
   --money "$99/mo SaaS" --edge "I ran a nonprofit for 8 years" \
   --constraints "bootstrapped, first dollar in 30 days"
+
+# Internal tool / skill / workflow bet (money is optional)
+python scripts/brief_builder.py --mode internal \
+  --idea "Local pre-commit complexity gate for Python skills" \
+  --who "Solo engineer maintaining 30 agent skills" \
+  --edge "Already maintain the shared test harness and CI scripts" \
+  --constraints "must finish in <2 hours, zero external deps"
 ```
 
-Paste the resulting brief verbatim into every panelist's prompt, so all five judge the same thing.
+Paste the resulting brief verbatim into every panelist's prompt so all five judge the exact same premise.
 
-## Step 2 — Run the 5-angle panel (5 reviewers, in parallel)
+## Step 2 — Run the 2-stage grounded panel (4 parallel + 1 grounded)
 
-Spin up **all five reviewers in parallel in a single message** (one Task call each,
-`subagent_type: general-purpose`). Paste the same brief into each, then give each its mandate below.
+Why 2 stages instead of 5 blind seats: role-played customers hallucinate willingness-to-pay when ungrounded in real competitor pricing. Running **The Investigator** in Stage 2a and feeding its verified market prices into **The Customer** in Stage 2b anchors the buyer to real alternatives while preserving independence across the first four lenses.
 
-Each panelist must return: a one-line stance, their 3-5 sharpest points, the single most important
-thing the user must hear, and a 1-10 score on their own dimension (1 = walk away, 10 = no-brainer).
+Every panelist returns: a one-line stance, their 3-5 sharpest points, the single most important thing the user must hear, and a **1-10 score** on their own dimension (**1 = walk away / fatal flaw, 10 = no-brainer / survives every test**).
+
+### Stage 2a — Launch 4 independent seats in parallel (one single turn)
 
 **1. The Critic — "What kills this?"**
-> You are The Critic on an idea panel. Assume this idea fails. Your job is to find the fatal flaws, the fastest way it dies, and the load-bearing assumptions that are probably wrong. Be ruthless and specific. No hedging, no "but it could work." Attack the weakest points. THE BRIEF: [brief]
+> You are The Critic on an idea panel. Assume this idea fails. Find the fatal flaws, the fastest way it dies, and the load-bearing assumptions that are probably wrong. Be ruthless and specific. No hedging, no "but it could work." Attack the weakest points. Return a 1-10 score where **1 = fatal flaw / walk away** and **10 = survives every attack / rock-solid** (do NOT invert the scale). THE BRIEF: [brief]
 
 **2. The Champion — "What's the 10x upside?"**
-> You are The Champion on an idea panel. Make the strongest possible case FOR this idea. Find the biggest upside, the 10x version, the adjacent opportunities and unlock points the founder isn't seeing. Fight for the potential. Be specific about where the real money and leverage could be. THE BRIEF: [brief]
+> You are The Champion on an idea panel. Make the strongest possible case FOR this idea. Find the biggest upside, the 10x version, and the adjacent leverage the founder isn't seeing. Be specific about where real money or time-savings compound. Return a 1-10 score (1 = tiny upside, 10 = massive asymmetric upside). THE BRIEF: [brief]
 
-**3. The Analyst — "Does the logic actually hold?"**
-> You are The Analyst on an idea panel. Use NO outside research and NO web. Reason purely from first principles: does the core mechanism make sense, do the incentives line up, is the underlying logic sound, does the math even work in theory? Strip it to fundamentals and tell us if it holds together. THE BRIEF: [brief]
+**3. The Analyst — "Does the logic actually hold?" (no web)**
+> You are The Analyst on an idea panel. Use NO outside research and NO web. Reason purely from first principles: does the core mechanism make sense, do the incentives line up, does the math hold in theory? Return a 1-10 score (1 = broken in principle, 10 = airtight logic). THE BRIEF: [brief]
 
-**4. The Investigator — "What does the real market say?"**
-> You are The Investigator on an idea panel. Use web search. Bring real-world evidence: who the existing competitors are, market size or demand signals, what comparable products charge, whether this is validated by what's already out there or contradicted by it. Cite what you find. Is the real world saying yes or no? THE BRIEF: [brief]
+**4. The Investigator — "What does the real market say?" (web search)**
+> You are The Investigator on an idea panel. Use web search. Bring real-world evidence: existing competitors or open-source alternatives, demand signals, verified pricing, and whether real-world precedent validates or contradicts the premise. Cite what you find, including competitor names and exact prices so The Customer can compare them. Return a 1-10 score (1 = market contradicts this, 10 = strongly validated wedge). THE BRIEF: [brief]
 
-**5. The Customer — "Would I actually pay?"**
-> You are The Customer on an idea panel. Role-play the exact target customer described in the brief. React as them, in first person. Would you actually pay for this? What's your real objection? What would make you choose a competitor or just do nothing instead? What price feels right, and what would make you say yes today? Be the honest, slightly skeptical customer, not a cheerleader. THE BRIEF: [brief]
+### Stage 2b — Launch The Customer grounded with Investigator's market facts
+
+**5. The Customer — "Would I actually pay / switch?"**
+> You are The Customer on an idea panel. Role-play the exact target buyer (or internal user/operator in `internal` mode) described in the brief, in first person. Compare this offer directly against the real alternatives and prices found by The Investigator below — including "keep doing nothing." Would you actually pay (or switch workflows) today? What is your real objection? Be an honest, skeptical buyer, not a cheerleader. Return a 1-10 score (1 = hard pass, 10 = paying/switching today). THE BRIEF: [brief] REAL ALTERNATIVES & PRICES (from Investigator): [investigator competitor/price summary]
+
+### Seat Routing & Cross-Model Diversity (Optional)
+
+- **Quota-disciplined routing (`model-efficiency-gate.md`):** Run cheap framing/role-play seats (**Champion**, **Customer**, **Analyst**) on lightweight tiers (`H1`/`N1`), **Investigator** (web research) on `N2`, and **Critic** + **Judge** on `N2` or `C2` (low-hallucination abstention). Never burn `xhigh` or `Argon` on panel seats.
+- **Zero-cost cross-model diversity (optional, breaks single-model self-enhancement bias):** When available locally, run **The Critic** (and/or **Judge**) on a second model family via `claude -p` (Claude Max OAuth CLI) or `agent-bridge`. `CLAUDE_OFFLOAD_API_KEY` is optional and only needed for API-billed offload. In cloud/sandbox runtimes without a second CLI, stay portable using native subagents.
 
 ## Step 3 — Call the verdict
 
-Once all five return, YOU act as the Judge. Read every panelist's findings, weigh them, and
-synthesize one decisive verdict. **Do not just average the scores.** Run the five scores through the
-synthesizer so the call is reproducible weighting, not vibes — then name the real tension between the
-reviewers and resolve it in prose:
+Once all five return, YOU act as the Judge. **Do not average the scores.** Run them through `scripts/verdict_synthesizer.py` so the call is reproducible weighting + non-compensatory gates, then resolve the panel's real tension in prose:
 
 ```bash
 python scripts/verdict_synthesizer.py \
   --critic 4 --champion 8 --analyst 7 --investigator 5 --customer 6
 ```
 
-The tool weights demand (Customer) and survival (Critic) heaviest and the bull (Champion) lightest,
-applies hard gates (a Customer who won't pay, or a fatal flaw the Critic landed, vetoes a GO), and
-flags the widest disagreement as the tension you must resolve. Use its verdict + confidence as your
-spine; write the prose yourself.
+- **Default weights (synthetic Customer):** `Investigator 0.30 · Critic 0.25 · Analyst 0.20 · Customer 0.15 · Champion 0.10`.
+- **Grounded Customer opt-in (`--customer-grounded`):** Pass `--customer-grounded` **only** when the Customer score reflects real buyer interviews or observed willingness-to-pay (not LLM role-play alone); this elevates Customer to `0.30` (`Customer 0.30 · Critic 0.25 · Investigator 0.20 · Analyst 0.15 · Champion 0.10`).
+- **Four hard veto gates (never GO if triggered):** `customer <= 3` (Demand), `critic <= 2` (Fatal Flaw), `analyst <= 2` (Broken Logic), `investigator <= 2` (Market Contradiction).
+- **Severe-gate KILL rules:** Any single core seat (`investigator`, `critic`, `analyst`, `customer`) `<= 2` with composite `< 5.5`, OR `>= 2` core seats `<= 2` at any composite, forces `KILL`.
+- **Centered lift/drag & trimmed confidence:** Lift/drag uses `w_i * (s_i - 5.5)`; confidence uses the 4 core seats (excluding forced-bull Champion) so unanimous core KILLs are not mislabeled `low` confidence.
 
-Fold in the **economics lens** yourself: rough pricing, realistic time-to-first-dollar, and whether
-the user can actually ship this fast given the edge they described. Then design the cheapest test
-from the riskiest assumption the panel surfaced:
+Fold in the **money / effort read** yourself, then design the cheapest falsifiable test from the single riskiest assumption:
 
 ```bash
+# Commercial offer
 python scripts/cheapest_test_designer.py --risk price --price 99
+
+# Internal tool / workflow bet
+python scripts/cheapest_test_designer.py --mode internal --risk differentiation
 ```
 
 Output the verdict in this exact shape:
@@ -113,10 +121,9 @@ Confidence: [low / medium / high]
 **Biggest risk:** [the single thing most likely to kill it]
 **Biggest upside:** [the strongest reason to do it]
 
-**Money read:** [rough price, time-to-first-dollar, can they ship fast]
+**Money read:** [price or quota/time cost, time-to-first-value, can they ship fast]
 
-**The cheapest 48-hour test:** [the smallest, fastest thing they can do
-to validate the riskiest assumption BEFORE building anything]
+**The cheapest test:** [smallest, fastest falsifiable test, cost, time box, and PASS/FAIL line]
 
 **If RESHAPE:** [the specific pivot that fixes the fatal flaw while keeping the upside]
 ```
@@ -127,44 +134,45 @@ Then list the five panel scores in one line: `Critic X/10 · Champion X/10 · An
 
 | Script | Role |
 |---|---|
-| `scripts/brief_builder.py` | Normalizes the 4 load-bearing inputs into one shared brief; flags missing/thin inputs before the panel convenes. |
-| `scripts/verdict_synthesizer.py` | Weights the 5 panel scores (Customer + Critic heaviest, Champion lightest), applies veto gates, flags the real tension → GO / RESHAPE / KILL + confidence. |
-| `scripts/cheapest_test_designer.py` | Maps the riskiest assumption (demand/price/feasibility/differentiation/channel/retention) to a concrete 48-hour test with pass/fail signals. |
+| `scripts/brief_builder.py` | Normalizes inputs into one shared brief (`--mode commercial\|internal`); flags missing/thin fields before convening the panel. |
+| `scripts/verdict_synthesizer.py` | Epistemically weighted call (`--customer-grounded` opt-in), 4 veto gates + severe-gate KILL rules, centered lift/drag, trimmed confidence → GO / RESHAPE / KILL. |
+| `scripts/cheapest_test_designer.py` | Maps riskiest assumption (`demand\|price\|feasibility\|differentiation\|channel\|retention`) + `--mode commercial\|internal` to a falsifiable test with pass/fail signals. |
+| `scripts/test_roast_scripts.py` | Zero-dep `unittest` + `pytest` suite verifying all invariants including exhaustive 100k-grid monotonicity. |
 
 ## References
 
-- [`references/adversarial_panel_canon.md`](references/adversarial_panel_canon.md) — why a diverse adversarial panel beats one reviewer (red-teaming, devil's advocacy, dialectical inquiry; 7 sources)
-- [`references/verdict_synthesis_method.md`](references/verdict_synthesis_method.md) — the weighting, the veto gates, and why you must not average (6 sources)
-- [`references/cheapest_test_canon.md`](references/cheapest_test_canon.md) — demand testing before building: smoke test, pre-sale, concierge, fake-door (7 sources)
+- [`references/adversarial_panel_canon.md`](references/adversarial_panel_canon.md) — why a diverse 2-stage grounded panel beats one polite reviewer
+- [`references/verdict_synthesis_method.md`](references/verdict_synthesis_method.md) — epistemic weighting, 4 veto gates, severe-gate KILL rules, centered lift/drag, and trimmed confidence
+- [`references/cheapest_test_canon.md`](references/cheapest_test_canon.md) — falsifiable commercial & internal experiments before building
 
 ## Assets
 
-- [`assets/roast_brief_worksheet.md`](assets/roast_brief_worksheet.md) — fillable 4-input brief worksheet
-- [`assets/example_roast_verdict.md`](assets/example_roast_verdict.md) — a full worked roast (brief → 5 panel scores → tension → verdict → cheapest test)
+- [`assets/roast_brief_worksheet.md`](assets/roast_brief_worksheet.md) — fillable brief worksheet (`commercial` & `internal`)
+- [`assets/example_roast_verdict.md`](assets/example_roast_verdict.md) — full worked roast (brief → 5 scores → tension → verdict → cheapest test)
 
 ## Rules
 
-- Every reviewer stays in character. None of them hedges or softens. The value is in the friction.
+- Every reviewer stays in character. None hedges or softens. The value is in the friction.
 - The Judge must make an actual call. "It depends" is not a verdict. Pick GO, RESHAPE, or KILL and own it.
-- **Do not average the scores.** A high mean can hide a fatal split or a vetoed dimension — run the synthesizer and resolve the tension it names.
-- The cheapest 48-hour test is the most important output. It's how the user finds out if they're right without building the whole thing.
+- **Do not average the scores.** Run `verdict_synthesizer.py` and resolve the tension it names.
+- The cheapest test is the most important output — always specify the concrete PASS and FAIL line.
 - Keep the final verdict skimmable. The panel does the depth; the Judge does the decision.
 
 ## Anti-Patterns To Reject
 
-- Softening the verdict to spare feelings ("there's definitely something here…"). If it's a KILL, say KILL.
-- Averaging the five scores into a mushy 6/10 and calling it a day.
-- Letting the Champion's enthusiasm override a Customer who won't pay or a Critic who found the fatal flaw.
-- Ending on advice with no falsifiable test ("go validate it"). Name the test, the cost, and the pass/fail line.
+- Softening a KILL to spare feelings ("there's definitely something here…").
+- Passing `--customer-grounded` for unverified LLM role-play instead of real buyer evidence.
+- Letting forced-bull Champion override a landed Critic flaw, broken Analyst logic, or market contradiction.
+- Ending on vague advice ("go validate it") without a measurable pass/fail threshold.
 - Running the panel on a one-line brief so all five argue past each other.
 
 ## Distinct From (don't reach for the wrong tool)
 
-- **`productivity/andreessen`** — a single market-first operator. `roast` is five independent lenses → a judge. Use andreessen when you specifically want the market-dominates thesis; use roast when you want 360° coverage.
-- **`c-level-advisor` boardroom / `/cs:boardroom`** — an enterprise C-suite pipeline that needs `company-context.md` onboarding and outputs a board memo. `roast` is a zero-setup, solo-founder, 90-second gut check.
-- **`engineering/grill-me`** — interrogates a plan one question at a time to reach shared understanding. It does not issue a GO/KILL verdict. Roast judges; grill-me clarifies.
+- **`grill-me`** — interrogates a plan one tough question at a time to reach shared understanding. It does not issue a GO/RESHAPE/KILL verdict. Roast judges; grill-me clarifies.
+- **`adversarial-reviewer`** — 3-persona hostile code review for PRs and branch diffs. Use it on code changes; use `roast` before building.
+- **`step-back-reflect`** — mid-thread check on direction, bias, and plan drift during an active task.
 
 ---
 
-**Version:** 1.0.0
-**Build pattern:** Path-B persona skill — adversarial panel preserved + deterministic verdict tooling added.
+**Version:** 2.0.0
+**Build pattern:** Path-B persona skill — 2-stage grounded adversarial panel + deterministic verdict tooling.

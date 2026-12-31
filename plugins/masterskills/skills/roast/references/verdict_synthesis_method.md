@@ -23,25 +23,37 @@ offset by "the upside is huge." Two principles override the mean:
 
 ## The weighting (compensatory layer)
 
-Within the non-disqualifying range, the dimensions are not equal:
+Within the non-disqualifying range, the dimensions are weighted by epistemic reliability:
 
 ```
-customer 0.30 | critic 0.25 | investigator 0.20 | analyst 0.15 | champion 0.10
+Default (synthetic Customer):
+    investigator 0.30 | critic 0.25 | analyst 0.20 | customer 0.15 | champion 0.10
+
+Grounded Customer (--customer-grounded, backed by real buyer interviews / observed WTP):
+    customer 0.30 | critic 0.25 | investigator 0.20 | analyst 0.15 | champion 0.10
 ```
 
-- **Customer heaviest (0.30).** Willingness to pay is the single hardest, most predictive signal
-  (Andreessen, "The Only Thing That Matters," 2007; Ellis's PMF survey work). It is also the one
-  founders fool themselves about most.
+- **Investigator heaviest by default (0.30).** Real market evidence (live competitors, pricing, demand
+  signals) beats ungrounded synthetic buyer role-play.
 - **Critic second (0.25).** Surviving a hostile pre-mortem is strong evidence of robustness (Klein,
   HBR 2007).
+- **Analyst third (0.20).** First-principles unit economics and mechanism logic catch structural
+  flaws before market research.
+- **Customer (0.15 default / 0.30 with `--customer-grounded`).** Willingness to pay is the hardest
+  real-world test (Andreessen, 2007; Ellis's PMF survey work), but ungrounded LLM buyer simulations
+  drift without real market anchors. Pass `--customer-grounded` only when backed by real buyer
+  evidence.
 - **Champion lightest (0.10).** The advocate is the *least* trustworthy single signal precisely
   because its job is to argue one side — discounting it guards against the bull talking you in. This
   asymmetry mirrors the dialectical-inquiry finding that the affirmative case must be discounted
   against its counter (Cosier & Schwenk, 1990).
 
+Lift and drag are computed from centered deltas `w_i * (s_i - 5.5)` so unequal weights never blame
+a high-scoring Champion as drag or credit a below-neutral seat as lift.
+
 ## The veto gates (non-compensatory layer)
 
-Three gates can cap the verdict below GO no matter how high the composite, encoding the
+Four gates can cap the verdict below GO no matter how high the composite, encoding the
 non-compensatory dimensions:
 
 | Gate | Trigger | Rationale |
@@ -49,9 +61,12 @@ non-compensatory dimensions:
 | Demand | Customer ≤ 3 | No buyer = no business. Eric Ries, *The Lean Startup* (2011): build only what someone has shown they want. |
 | Fatal flaw | Critic ≤ 2 | A landed pre-mortem objection is structural, not cosmetic. |
 | Broken logic | Analyst ≤ 2 | If the mechanism can't work in theory, the market can't save it. |
+| Market contradiction | Investigator ≤ 2 | Real-world evidence directly refutes the premise. |
 
-Gates only ever **downgrade** a verdict; they never lift one. A vetoed GO becomes a RESHAPE, and a
-vetoed idea with an already-weak composite becomes a KILL.
+Gates only ever **downgrade** a verdict; they never lift one. A vetoed GO becomes a RESHAPE. Severe
+core-seat failures (`investigator`, `critic`, `analyst`, `customer` ≤ 2) force a **KILL** whenever
+either (a) one core seat ≤ 2 combines with a sub-neutral composite (< 5.5), or (b) two or more core
+seats are ≤ 2 at any composite.
 
 ## Tension detection (the part the tool hands back to the Judge)
 
@@ -63,12 +78,17 @@ Strategic Planning Assumptions*, 1981).
 
 ## Confidence from agreement, not from the score
 
-Confidence is derived from panel **agreement**, not from how high the composite is:
+Confidence is derived from **core-panel agreement** across the four decision/evidence seats
+(Investigator, Critic, Analyst, Customer), excluding the forced-bull Champion so an advocate seat
+cannot blur unanimous 4-seat KILLs into low confidence:
 
-- tight panel (range ≤ 2) → high confidence
-- split panel (range 3-5) → medium
-- wide split (range > 5) → low
-- a gate-downgraded GO is never high confidence
+- tight core panel (core range ≤ 2) → high confidence
+- split core panel (2 < core range ≤ 5) → medium
+- wide split (core range > 5) → low
+
+Note: Tension detection still spans all five seats so Champion-vs-Critic splits surface to the Judge.
+Any gate-downgraded GO algebraically guarantees core range > 2, so a vetoed GO can only be medium
+or low confidence.
 
 This reflects the wisdom-of-crowds result that an aggregate is trustworthy in proportion to the
 independence and convergence of its judges (Surowiecki, *The Wisdom of Crowds*, 2004). A 7/10 that

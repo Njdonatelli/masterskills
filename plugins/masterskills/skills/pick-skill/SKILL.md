@@ -1,9 +1,11 @@
 ---
 name: pick-skill
-description: "Pick the best installed skill when multiple overlap, descriptions are missing, or the user asks which skill to use (\"/pick-skill\")."
+description: "Rank and pick the best skill for a task"
 ---
 
 # Pick Skill
+
+> **TLDR;ELI5:** Like asking a librarian which book fits your question: it reads every skill's label and hands you the best match.
 
 ## Overview
 

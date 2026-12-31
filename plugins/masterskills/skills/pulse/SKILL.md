@@ -1,6 +1,6 @@
 ---
 name: pulse
-description: "Multi-source recency research skill that takes the pulse of any topic across Reddit, Hacker News, the open web, and optionally X/Twitter within a configurable recent window (default 30 days). Forcing intake clarifies topic specificity, angle (trend/sentiment/problems/opportunities/comparison), time window, and platform scope before searching. Returns a synthesized briefing with citations, engagement metrics, and cross-platform pattern analysis. Use when the user requests multi-source recency intelligence on a topic (e.g., 'pulse on [topic]', 'what's happening with [topic]', 'what are people saying about [topic]', 'current conversation about [topic]', 'take the pulse of [topic]', 'trending: [topic]', 'find me info on [topic]'), and for competitor research, trend discovery, tool comparisons, and audience sentiment analysis."
+description: "Summarize live buzz across Reddit, HN, X"
 license: MIT
 metadata:
   source_spec: "megaprompts/01-pulse-megaprompt.md"
@@ -11,7 +11,9 @@ metadata:
 
 # Pulse — Multi-Source Recency Research
 
-> **Portability:** Works in both Claude Code CLI and Claude.ai. The optional X/Twitter phase requires browser automation and is skipped automatically if unavailable.
+> **TLDR;ELI5:** Like a friend who read every forum this month telling you what everyone is talking about, with links to back it up.
+
+> **Portability:** Works in both CLI coding agents and chat apps. The optional X/Twitter phase requires browser automation and is skipped automatically if unavailable.
 
 A recency-oriented research skill that synthesizes what people are saying about a topic across Reddit, Hacker News, the open web, and (optionally) X/Twitter — within a configurable time window. Output is a single coherent briefing with citations, engagement signals, and cross-platform pattern analysis. The skill captures the **current conversation**, not the canonical reference.
 
@@ -140,7 +142,7 @@ Run last. Reasons:
 **Interface (in priority order):**
 1. **Grok** if available in the harness
 2. **X API** if authenticated
-3. **Browser automation** if the harness supports it (Claude Code CLI with `playwright` or similar)
+3. **Browser automation** if the harness supports it (a coding agent CLI with `playwright` or similar)
 4. **Skip with note** if none of the above available
 
 **Documented behavior:**

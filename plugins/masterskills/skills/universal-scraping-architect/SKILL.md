@@ -1,9 +1,11 @@
 ---
 name: "universal-scraping-architect"
-description: "Use for web scraping, crawling, document extraction, API parsing, or building validation-heavy data pipelines using Firecrawl or local Python scripts."
+description: "Extract web/PDF data with Firecrawl/Python"
 ---
 
 # Universal Scraping Architect
+
+> **TLDR;ELI5:** A smart vacuum for data. It picks the right tool for each source, then double-checks what it picked up before handing it over.
 
 Design complete, robust data-extraction pipelines with intelligent routing, validation, and token-budget tracking — not brittle one-off scripts.
 

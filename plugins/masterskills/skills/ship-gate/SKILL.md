@@ -1,12 +1,6 @@
 ---
 name: ship-gate
-description: >
-  Pre-production audit that scans a codebase for security, database,
-  deployment, code quality, AI/LLM, dependency, frontend, and observability
-  issues. Intercepts deploy commands and blocks until critical items pass.
-  Stack-agnostic. Use for "run ship gate", "am I ready to ship",
-  "pre-launch audit", "can I deploy", "push to production", "go live
-  checklist", "preflight check". Not for CI/CD setup or infra provisioning.
+description: "Gate deploys with pre-launch safety checks"
 license: MIT
 metadata:
   author: Rajaraman Arumugam
@@ -14,6 +8,8 @@ metadata:
 ---
 
 # Ship Gate
+
+> **TLDR;ELI5:** Like the preflight checklist pilots run before takeoff. Nothing goes live until the must-fix items get a green light.
 
 Pre-production audit that scans a codebase and reports pass/fail/manual
 across 8 categories before anything ships.

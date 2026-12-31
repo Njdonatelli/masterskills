@@ -1,7 +1,9 @@
 ---
 name: reverse-any-video
-description: "Rebuild any video file as an editable HyperFrames project and verify it frame by frame against the original footage."
+description: "Reverse video into a HyperFrames project"
 ---
+
+> **TLDR;ELI5:** Like tracing a finished painting on see-through paper, so you end up with your own copy where you can repaint any part.
 
 **Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder ([rules](../hyperframes/references/plugin-installation.md)).
 

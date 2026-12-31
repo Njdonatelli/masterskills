@@ -1,10 +1,12 @@
 ---
 name: remotion-video
-description: "Build programmatic React videos in Remotion using useCurrentFrame, interpolate, spring, audio sync, and headless batch rendering to MP4 or GIF."
+description: "Render data-driven Remotion MP4 or GIF"
 version: 0.1.0
 ---
 
 # Remotion (Programmatic Video)
+
+> **TLDR;ELI5:** Each video frame is drawn by code like a flipbook page, so one template can turn a spreadsheet into hundreds of custom clips.
 
 Build real MP4/GIF/WebM videos in React. Every frame is a pure function of `useCurrentFrame()`, so output is deterministic, scrubbable, diffable, and renderable in CI. The code-first alternative to After Effects for templated and data-driven motion graphics.
 

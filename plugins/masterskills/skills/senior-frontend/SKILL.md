@@ -1,9 +1,11 @@
 ---
 name: "senior-frontend"
-description: Frontend development skill for React, Next.js, TypeScript, and Tailwind CSS applications. Use when building React components, optimizing Next.js performance, analyzing bundle sizes, scaffolding frontend projects, implementing accessibility, or reviewing frontend code quality.
+description: "Build fast React, Next.js, and Tailwind UIs"
 ---
 
 # Senior Frontend
+
+> **TLDR;ELI5:** A helper for the part of a website people see and click. It sets up new pages and parts and keeps them quick and usable for everyone.
 
 Frontend development patterns, performance optimization, and automation tools for React/Next.js applications.
 

@@ -1,6 +1,6 @@
 ---
 name: weekly-review
-description: Use when someone wants to run a weekly review, close open loops, audit stalled projects and commitments, get their system back to trusted, restart a lapsed review habit, or says "/cs:weekly-review". Walks David Allen's three-phase loop — GET CLEAR, GET CURRENT, GET CREATIVE — with deterministic scripts that inventory open loops, gate the checklist with named gaps, and score commitment health 0-100.
+description: "Run a GTD weekly review and health score"
 argument-hint: "[optional: directory or notes to review]"
 license: MIT
 metadata:
@@ -11,9 +11,11 @@ metadata:
 
 # Weekly Review — GTD Loop → Trusted System
 
+> **TLDR;ELI5:** Like emptying your backpack every Friday so nothing gets lost at the bottom. Scripts find forgotten to-dos so you don't rely on memory.
+
 > **Portability:** Reasoning-led skill with 3 stdlib Python scripts. No external APIs, no LLM calls
 > in scripts. Works in Claude Code CLI and Claude.ai web. The scripts do the inventory and the
-> gating; Claude and the user do the thinking.
+> gating; the agent and the user do the thinking.
 
 ## What this does
 

@@ -1,7 +1,9 @@
 ---
 name: writing-for-agents
-description: Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.
+description: "Write clear skills and AGENTS.md guides"
 ---
+
+> **TLDR;ELI5:** Like writing notes for a new babysitter: say what matters up front, tuck the details in a folder, and they do it the same way each night.
 
 Reference for writing any document an agent consumes — a skill, an `AGENTS.md` / `CLAUDE.md`, a doc reached by a pointer. The packaging differs; the writing does not: the same levers make each one predictable — the agent taking the same _process_ every run, not producing the same output.
 

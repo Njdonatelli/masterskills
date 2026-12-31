@@ -1,10 +1,12 @@
 ---
 name: improve-codebase-architecture
-description: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
+description: "Scan code for deeper module refactors"
 disable-model-invocation: true
 ---
 
 # Improve Codebase Architecture
+
+> **TLDR;ELI5:** Like a home inspector for code: it walks the house, draws the weak spots, then helps you fix the one you choose.
 
 Surface architectural friction and propose **deepening opportunities** — refactors that turn shallow modules into deep ones. The aim is testability and AI-navigability.
 

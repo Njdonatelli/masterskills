@@ -1,8 +1,10 @@
 ---
 name: remotion-docs
-description: Search Remotion documentation
+description: "Search official Remotion documentation"
 version: 4.0.546
 ---
+
+> **TLDR;ELI5:** Checks the Remotion manual before writing code, so it doesn't rely on old, half-remembered instructions.
 
 This skill teaches you how to discover and read current Remotion documentation.
 If this is not relevant, load Remotion Best Practices (`remotion-best-practices` skill) instead.

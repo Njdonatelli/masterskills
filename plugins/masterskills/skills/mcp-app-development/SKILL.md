@@ -1,11 +1,6 @@
 ---
 name: mcp-app-development
-description: >-
-  Build, package, and debug MCP Apps for Antigravity: MCP server tools whose
-  results render as interactive UI in the conversation, in the side pane, or
-  full-page from the sidebar. Use when adding a UI to an MCP tool, building or
-  theming the app itself, packaging it as a plugin, or debugging an app that
-  doesn't render or behave as expected.
+description: "Build and debug Antigravity MCP App UIs"
 metadata:
   icon: handyman
 ---

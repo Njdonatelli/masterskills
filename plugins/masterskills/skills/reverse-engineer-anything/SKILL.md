@@ -1,12 +1,14 @@
 ---
 name: reverse-engineer-anything
-description: Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide a reconstruction. Skip REA for ordinary source-repository architecture analysis.
+description: "Reverse engineer apps and firmware with REA"
 metadata:
   version: "37"
   tool_count: 170
 ---
 
 # REA
+
+> **TLDR;ELI5:** Like opening a sealed toy to see the gears inside, when all you have is the finished product and no instructions.
 
 Use REA when a claim depends on a shipped binary or package, decompilation,
 passive application runtime evidence, or comparison with

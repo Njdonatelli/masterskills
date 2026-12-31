@@ -1,9 +1,11 @@
 ---
 name: rename-session
-description: "Rename the current session from a concise summary of the conversation. Use when asked to rename/retitle this chat or on /rename-session."
+description: "Give the current chat a short clear title"
 ---
 
 # Rename Session
+
+> **TLDR;ELI5:** Like relabeling a folder after you see what's inside: it reads the whole chat and writes a name that fits all of it.
 
 Summarizes the entire conversation (not just the opening prompt) and updates the current session title on disk for Antigravity or Claude Code.
 

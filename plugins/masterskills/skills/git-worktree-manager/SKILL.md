@@ -1,9 +1,11 @@
 ---
 name: "git-worktree-manager"
-description: "Run parallel feature work safely with Git worktrees. Standardizes branch isolation, port allocation, environment sync, and cleanup so each worktree behaves like an independent local app. Optimized for multi-agent workflows where each agent or terminal session owns one worktree. Use when running multiple feature branches simultaneously, isolating experimental work, or coordinating multi-agent development across the same repo."
+description: "Manage parallel branches via Git worktrees"
 ---
 
 # Git Worktree Manager
+
+> **TLDR;ELI5:** Like giving each task its own desk in the same office so papers never get mixed up, then clearing the desks when the work is done.
 
 **Tier:** POWERFUL  
 **Category:** Engineering  

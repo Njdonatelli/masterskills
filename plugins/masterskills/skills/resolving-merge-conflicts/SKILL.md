@@ -1,7 +1,9 @@
 ---
 name: resolving-merge-conflicts
-description: "Use when you need to resolve an in-progress git merge/rebase conflict."
+description: "Resolve stuck git merge or rebase conflicts"
 ---
+
+> **TLDR;ELI5:** When two people edit the same sentence, it reads both reasons and writes a version that honors both, then checks nothing broke.
 
 1. **See the current state** of the merge/rebase. Check git history, and the conflicting files.
 

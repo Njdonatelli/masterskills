@@ -1,6 +1,6 @@
 ---
 name: write-a-skill
-description: Create new agent skills with proper structure, progressive disclosure, and bundled resources. Use when user wants to create, write, build, or author a new skill.
+description: "Plan, draft, and review a new SKILL.md"
 license: MIT
 metadata:
   derived_from: "https://github.com/mattpocock/skills/tree/main/skills/productivity/write-a-skill"
@@ -11,6 +11,8 @@ metadata:
 ---
 
 # Writing Skills
+
+> **TLDR;ELI5:** A recipe card template for teaching an AI a new trick: ask what it's for, write it short, then check it with you.
 
 > Derived from [Matt Pocock's write-a-skill](https://github.com/mattpocock/skills/tree/main/skills/productivity/write-a-skill) (MIT). Matt's voice and 3-phase workflow preserved verbatim. Additions: validation tools + references + cs-* wrapper (see *Tooling + Companions* below).
 

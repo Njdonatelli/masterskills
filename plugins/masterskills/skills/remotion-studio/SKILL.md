@@ -1,8 +1,10 @@
 ---
 name: remotion-studio
-description: Preview a Remotion video
+description: "Open Remotion Studio for live previews"
 version: 4.0.546
 ---
+
+> **TLDR;ELI5:** Like a TV screen next to the workbench, so you can watch the video change as it gets made.
 
 When creating or editing a video, you SHOULD open Studio once the project can run, so the user can preview changes and steer.
 

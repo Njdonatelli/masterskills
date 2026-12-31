@@ -1,6 +1,6 @@
 ---
 name: notebooklm
-description: "Browser automation skill for controlling Google's NotebookLM. Use when the user wants anything done in NotebookLM (e.g., 'open NotebookLM', 'check my [name] notebook', 'ask my notebook about X', 'add [source] to NotebookLM', 'generate a Video Overview from my notebook', 'use NotebookLM Studio'). Handles reading and querying notebooks, adding sources (URLs, text, files, YouTube links, synthesized content), generating Studio outputs (Audio/Video Overviews, Mind Maps, Reports incl. Briefing Doc/Study Guide/FAQ, Flashcards, Quiz, slide decks, infographics — discover the exact set from the live Studio panel; the UI evolves fast), and creating new notebooks. Requires browser automation environment — fails gracefully when unavailable."
+description: "Query sources and make media in NotebookLM"
 license: MIT
 metadata:
   source_spec: "megaprompts/03-notebooklm-megaprompt.md"
@@ -11,7 +11,9 @@ metadata:
 
 # NotebookLM — Browser Automation
 
-> **Requires:** A browser automation environment (Claude Code CLI with computer-use, Claude Chrome Extension, or equivalent). **Skill will gracefully fail in non-automation contexts with a clear "not supported" message.**
+> **TLDR;ELI5:** Like a helper sitting at your NotebookLM tab, clicking the buttons for you, then telling you what it found or made.
+
+> **Requires:** A browser automation environment (a coding agent CLI with computer-use, a browser-control extension, or equivalent). **Skill will gracefully fail in non-automation contexts with a clear "not supported" message.**
 
 > **Critical:** This skill is the only browser-automation skill in the v2 collection. It does NOT follow the research-pack Agent Integrity Rules convention. Different constraints apply (UI dynamics, async generation, login walls).
 
@@ -20,7 +22,7 @@ metadata:
 Before any other action, verify browser automation is available:
 
 1. Check whether browser-control tools are loaded in the harness (screenshot, click, find-element, navigate)
-2. If unavailable → **halt with clear message:** "This skill requires browser automation. Currently in {context}. Cannot proceed. Use Claude Code CLI with computer-use, Claude Chrome Extension, or equivalent."
+2. If unavailable → **halt with clear message:** "This skill requires browser automation. Currently in {context}. Cannot proceed. Use a coding agent CLI with computer-use, a browser-control extension, or equivalent."
 3. If available → take initial screenshot, navigate to https://notebooklm.google.com
 4. **Detect login wall via screenshot.** If login screen detected: halt with "Please log in to NotebookLM in the browser, then re-invoke this skill." **Never attempt to handle login automatically.**
 

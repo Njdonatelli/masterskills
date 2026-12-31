@@ -1,8 +1,10 @@
 ---
 name: remotion-render
-description: Export a Remotion video, still image, or editable OpenTimelineIO timeline
+description: "Export Remotion videos, stills, timelines"
 version: 4.0.546
 ---
+
+> **TLDR;ELI5:** Like hitting Export in a video editor: it turns the code into a real file you can share.
 
 ## General rendering strategy
 

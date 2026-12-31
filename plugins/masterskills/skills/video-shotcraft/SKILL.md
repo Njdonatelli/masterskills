@@ -1,9 +1,11 @@
 ---
 name: video-shotcraft
-description: Create product promo videos with Remotion, real page captures, shot cards, and Ink Press. Use this skill for full videos, single shots, or to find, add, replace, and align SFX in existing videos.
+description: "Build Remotion promo videos and sync SFX"
 ---
 
 # video-shotcraft: Film-Style Product Video Production
+
+> **TLDR;ELI5:** A film crew in a box: pick ready-made camera moves, drop in screenshots of your app, and get a polished ad with music and sound.
 
 This library contains 124 shot cards with demo source code and sample videos. It also includes one promo template, reusable components, Freesound SFX tools, and five BGM tracks. A six-stage workflow guides the full production. The current focus is web and desktop product promo videos. However, the shot cards provide general motion building blocks. You can use individual shot cards for any video.
 

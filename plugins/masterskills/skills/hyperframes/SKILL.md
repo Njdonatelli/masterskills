@@ -1,7 +1,9 @@
 ---
 name: hyperframes
-description: "Create, edit, animate, and render HTML/CSS/JS videos to deterministic MP4 with HyperFrames. Read first for render contracts and workflows."
+description: "Build MP4 videos from HTML via HyperFrames"
 ---
+
+> **TLDR;ELI5:** You build a web page that moves, and it gets filmed one frame at a time into a video, the same way every time.
 
 **Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder ([rules](references/plugin-installation.md)).
 

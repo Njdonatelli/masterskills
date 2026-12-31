@@ -1,10 +1,12 @@
 ---
 name: shot-composition
-description: "Plan video framing, grids, safe areas, focal hierarchy, entrances, exits, parallax, and 2D/3D camera moves for 16:9, 9:16, or 1:1."
+description: "Plan video framing, grids, and camera moves"
 version: 0.1.0
 ---
 
 # Shot Composition
+
+> **TLDR;ELI5:** Like arranging furniture before guests arrive, so the eye lands where you want and every move on screen feels planned.
 
 Stage the frame and move the camera: grid systems, safe areas, focal hierarchy, negative space, parallax layering, and how layout guides the eye over time. Produces composition notes, layer structure (bg/mid/fg), and concrete camera-move plans with numbers.
 

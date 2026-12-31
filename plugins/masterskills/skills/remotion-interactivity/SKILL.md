@@ -1,8 +1,10 @@
 ---
 name: remotion-interactivity
-description: Structures Remotion markup so layers, timing and styles are editable in Remotion Studio. Use when writing a new composition or restructuring existing markup.
+description: "Make Remotion layers editable in Studio"
 version: 4.0.546
 ---
+
+> **TLDR;ELI5:** Builds the video so you can later click any piece in the editor and drag, trim, or recolor it yourself.
 
 Make markup editable in Studio by default. Keep a part programmatic only if it is
 generated from external data or computed per frame, and tell the user it won't be

@@ -1,18 +1,14 @@
 ---
 name: gmail
-description: >-
-    Read, search, send, and manage Gmail messages, drafts, labels, and emoji
-    reactions using a Go CLI. Use when reading emails, searching inbox, sending
-    messages, reacting to messages with emoji, managing drafts, forwarding,
-    checking vacation responder, managing labels, downloading attachments, or
-    decoding `mail.google.com` Web UI URLs. Don't use for Google Chat messages
-    or Calendar invites.
+description: "Search, read, draft, and send Gmail"
 metadata:
   icon: ✉️
   logo: https://www.gstatic.com/images/branding/productlogos/gmail_2020q4/v11/192px.svg
 ---
 
 # gmail
+
+> **TLDR;ELI5:** Connects to your Gmail inbox so the agent can find emails, grab attachments, organize labels, or draft and send replies.
 
 Read and send Gmail emails from the command line via the Gmail REST API.
 

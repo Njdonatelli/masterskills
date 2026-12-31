@@ -1,9 +1,11 @@
 ---
 name: router
-description: Route a task to the cheapest Claude model and effort that can do it well (Haiku / Sonnet / Opus / Fable; low / medium / high / max), then dispatch it to a subagent on that model. Use when the user says "/router", "route this", "which model should do this", "use the cheapest model", or asks to dispatch work by model tier. Also use to escalate a task after a dispatched result fails its coherence check.
+description: "Route tasks to the cheapest capable model"
 ---
 
 # Router: model and effort selection
+
+> **TLDR;ELI5:** Like a dispatcher who gives easy jobs to the junior and hard ones to the senior, then double-checks the work before calling it done.
 
 Pick the cheapest model that can do the task well. Return the choice before any work starts. Then dispatch the work to a subagent on that model.
 

@@ -1,10 +1,12 @@
 ---
 name: remotion-maps
-description: Remotion Map animation knowledge
+description: "Animate maps and globes in Remotion"
 version: 4.0.546
 ---
 
 # Remotion Maps
+
+> **TLDR;ELI5:** Makes moving maps for videos, like a line drawing your trip across the country or a camera flying over mountains.
 
 Choose exactly one technique from the intended shot, then load only that technique's `TECHNIQUE.md`.
 Every technique directory is self-contained and may be removed without breaking the others.

@@ -1,9 +1,11 @@
 ---
 name: "playwright-pro"
-description: "Production-grade Playwright testing toolkit. Use when the user mentions Playwright tests, end-to-end testing, browser automation, fixing flaky tests, test migration, CI/CD testing, or test suites. Generate tests, fix flaky failures, migrate from Cypress/Selenium, sync with TestRail, run on BrowserStack. 55 templates, 3 agents, smart reporting."
+description: "Write, fix, and migrate Playwright tests"
 ---
 
 # Playwright Pro
+
+> **TLDR;ELI5:** A robot that clicks through your website like a real visitor to check nothing broke, and helps fix it when a check fails.
 
 Production-grade Playwright testing toolkit for AI coding agents.
 

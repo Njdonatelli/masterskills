@@ -1,9 +1,11 @@
 ---
 name: sql-architecture-video
-description: Use when making a narrated explainroo video that shows a database or SQL project's architecture to engineers, analysts or recruiters, such as a LinkedIn or job-portfolio deep dive.
+description: "Make an explainroo SQL architecture video"
 ---
 
 # SQL Architecture Video
+
+> **TLDR;ELI5:** A short narrated tour of a database, like a home walkthrough video that shows the plumbing and wiring with real code and real numbers.
 
 ## Overview
 

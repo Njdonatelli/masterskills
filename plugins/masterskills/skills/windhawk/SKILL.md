@@ -1,9 +1,11 @@
 ---
 name: windhawk
-description: "Manage Windhawk Windows customization mods via windhawk-cli: list, install, update, toggle, configure, or back up mods and app settings."
+description: "Install, toggle, and back up Windhawk mods"
 ---
 
 # Windhawk via windhawk-cli
+
+> **TLDR;ELI5:** A remote for the add-ons that change how Windows looks and acts. It asks for admin permission only when it changes something.
 
 Windhawk 2.0 ships `windhawk-cli.exe` in `C:\Program Files\Windhawk` (on the user PATH as `windhawk-cli`).
 If `windhawk-cli` does not resolve in the current shell, use the full path `"C:\Program Files\Windhawk\windhawk-cli.exe"`.

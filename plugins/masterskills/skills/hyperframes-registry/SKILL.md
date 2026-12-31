@@ -1,7 +1,9 @@
 ---
 name: hyperframes-registry
-description: "Search and install ~450 ready-made HyperFrames blocks for transitions, titles, captions, charts, maps, 3D, and camera moves before hand-coding."
+description: "Search and install HyperFrames blocks"
 ---
+
+> **TLDR;ELI5:** A parts bin for videos. Grab a finished transition or chart and tweak it, instead of building one from scratch.
 
 **Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder ([rules](../hyperframes/references/plugin-installation.md)).
 

@@ -1,9 +1,11 @@
 ---
 name: prototype
-description: Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.
+description: "Build throwaway code to test one idea"
 ---
 
 # Prototype
+
+> **TLDR;ELI5:** Like a cardboard model of a house. Build it fast to see if the idea works, then toss it and build the real thing.
 
 A prototype is **throwaway code that answers a question**. The question decides the shape.
 

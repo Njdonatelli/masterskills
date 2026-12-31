@@ -1,7 +1,9 @@
 ---
 name: style-sampling
-description: "Produce a new episode on your topic in a proven template style such as Collage, Finance, Animated Science, 3D Brand, or 3D True Crime Explainer."
+description: "Make HyperFrames video in a series style"
 ---
+
+> **TLDR;ELI5:** Pick a show format you love, give it your topic and your voice, and get a fresh episode that looks like it belongs in that series.
 
 **Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder ([rules](../hyperframes/references/plugin-installation.md)).
 
