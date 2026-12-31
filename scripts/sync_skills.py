@@ -29,15 +29,35 @@ BUILTIN_SKILLS_ROOT = Path.home() / ".gemini" / "antigravity" / "builtin"
 
 IGNORE_DIR_NAMES = frozenset({".git", "__pycache__", ".pytest_cache", ".mypy_cache"})
 IGNORE_FILE_SUFFIXES = frozenset({".pyc", ".pyo"})
-COPY_IGNORE = shutil.ignore_patterns(
-    ".git", "__pycache__", ".pytest_cache", ".mypy_cache", "*.pyc", "*.pyo"
-)
 
 
 def _is_ignored(name: str, is_dir: bool) -> bool:
     if is_dir:
         return name in IGNORE_DIR_NAMES
     return name in IGNORE_DIR_NAMES or Path(name).suffix.lower() in IGNORE_FILE_SUFFIXES
+
+
+def _copy_ignore(directory: str, entry_names: list[str]) -> set[str]:
+    """Single source of truth for copytree ignore semantics (matches _is_ignored)."""
+    ignored: set[str] = set()
+    for name in entry_names:
+        full = os.path.join(directory, name)
+        if _is_dangling_symlink(full):
+            ignored.add(name)
+            continue
+        is_dir = os.path.isdir(full)
+        if _is_ignored(name, is_dir):
+            ignored.add(name)
+    return ignored
+
+
+def _is_dangling_symlink(path: Path | str) -> bool:
+    p = Path(path)
+    if p.is_symlink():
+        return not p.exists()
+    if hasattr(p, "is_junction") and p.is_junction():
+        return not p.exists()
+    return False
 
 
 def _is_under(path: Path, root: Path) -> bool:
@@ -53,21 +73,29 @@ def _is_under(path: Path, root: Path) -> bool:
 def _handle_remove_readonly(func: Callable[..., object], path: str, _exc: object) -> None:
     """Clear read-only bits (e.g., Windows .git packfiles) and retry removal."""
     try:
-        os.chmod(path, stat.S_IWRITE | stat.S_IREAD)
+        mode = stat.S_IRWXU if os.path.isdir(path) else (stat.S_IWRITE | stat.S_IREAD)
+        os.chmod(path, mode)
     except OSError:
         pass
     parent = os.path.dirname(path)
     if parent:
         try:
-            os.chmod(parent, stat.S_IWRITE | stat.S_IREAD)
+            os.chmod(parent, stat.S_IRWXU)
         except OSError:
             pass
     func(path)
 
 
 def rmtree_force(path: Path) -> None:
-    """Remove a directory tree (or symlink/junction) even when read-only files exist."""
+    """Remove a directory tree, regular file, or symlink/junction even if read-only."""
     if path.is_symlink() or (hasattr(path, "is_junction") and path.is_junction()):
+        path.unlink()
+        return
+    if path.is_file():
+        try:
+            os.chmod(path, stat.S_IWRITE | stat.S_IREAD)
+        except OSError:
+            pass
         path.unlink()
         return
     if sys.version_info >= (3, 12):
@@ -93,6 +121,9 @@ def _entries(directory: Path, *, ignore_junk: bool) -> dict[str, os.DirEntry[str
     result: dict[str, os.DirEntry[str]] = {}
     with os.scandir(directory) as it:
         for entry in it:
+            if ignore_junk and _is_dangling_symlink(entry.path):
+                print(f"warn: skipping dangling link: {entry.path}", file=sys.stderr)
+                continue
             is_dir = entry.is_dir(follow_symlinks=True)
             if ignore_junk and _is_ignored(entry.name, is_dir):
                 continue
@@ -103,9 +134,10 @@ def _entries(directory: Path, *, ignore_junk: bool) -> dict[str, os.DirEntry[str
 def differs(a: Path, b: Path, *, ignore_right: bool = False) -> bool:
     """Compare skill trees a (source) and b (dest).
 
-    Source always ignores VCS/cache artifacts (.git, __pycache__, *.pyc).
-    When ignore_right is False (pull/status targeting repo), those artifacts in
-    dest count as diffs so pull --apply strips stale repo junk automatically.
+    Source always ignores VCS/cache artifacts (.git, __pycache__, *.pyc) and
+    dangling symlinks. When ignore_right is False (pull/status targeting repo),
+    those artifacts in dest count as diffs so pull --apply strips stale repo
+    junk automatically.
     """
     left = _entries(a, ignore_junk=True)
     right = _entries(b, ignore_junk=ignore_right)
@@ -113,6 +145,8 @@ def differs(a: Path, b: Path, *, ignore_right: bool = False) -> bool:
         return True
     for name, l_entry in left.items():
         r_entry = right[name]
+        if _is_dangling_symlink(r_entry.path):
+            return True
         l_dir = l_entry.is_dir(follow_symlinks=True)
         r_dir = r_entry.is_dir(follow_symlinks=True)
         if l_dir != r_dir:
@@ -121,7 +155,10 @@ def differs(a: Path, b: Path, *, ignore_right: bool = False) -> bool:
             if differs(Path(l_entry.path), Path(r_entry.path), ignore_right=ignore_right):
                 return True
         else:
-            if not filecmp.cmp(l_entry.path, r_entry.path, shallow=False):
+            try:
+                if not filecmp.cmp(l_entry.path, r_entry.path, shallow=False):
+                    return True
+            except OSError:
                 return True
     return False
 
@@ -181,7 +218,7 @@ def main(argv: list[str] | None = None) -> int:
         target = dest / name
         if target.exists() or target.is_symlink() or (hasattr(target, "is_junction") and target.is_junction()):
             rmtree_force(target)
-        shutil.copytree(source / name, target, ignore=COPY_IGNORE)
+        shutil.copytree(source / name, target, ignore=_copy_ignore, ignore_dangling_symlinks=True)
     if args.prune:
         for name in removed:
             rmtree_force(dest / name)

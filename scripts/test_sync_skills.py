@@ -161,6 +161,61 @@ class TestSyncSkills(unittest.TestCase):
         ):
             self.assertEqual(sync_skills.main(["status"]), 1)
 
+    def test_copy_ignore_matches_is_ignored_for_uppercase_pyc_and_pyc_dir(self) -> None:
+        src = _write_skill(self.local, "ignore-edge", "v1\n")
+        (src / "scripts").mkdir()
+        (src / "scripts" / "MOD.PYC").write_bytes(b"pyc")
+        (src / "scripts" / "dir.pyc").mkdir()
+        (src / "scripts" / "dir.pyc" / "keep.txt").write_text("keep\n", encoding="utf-8")
+
+        self.assertEqual(self._run_main(["pull", "--apply"]), 0)
+        dst = self.repo / "ignore-edge"
+        self.assertFalse((dst / "scripts" / "MOD.PYC").exists())
+        self.assertTrue((dst / "scripts" / "dir.pyc" / "keep.txt").is_file())
+        self.assertFalse(sync_skills.differs(src, dst, ignore_right=False))
+
+    def test_rmtree_force_handles_readonly_regular_file_and_dir_exec_bit(self) -> None:
+        target = self.repo / "stray-file"
+        target.write_text("readonly\n", encoding="utf-8")
+        os.chmod(target, stat.S_IREAD)
+        sync_skills.rmtree_force(target)
+        self.assertFalse(target.exists())
+
+        # Verify _handle_remove_readonly sets S_IRWXU on parent directory (POSIX safety)
+        child_dir = self.tmp / "parent_dir"
+        child_dir.mkdir()
+        child_file = child_dir / "ro.txt"
+        child_file.write_text("x", encoding="utf-8")
+        chmod_calls: list[tuple[str, int]] = []
+        removed: list[str] = []
+
+        def fake_chmod(p: str, mode: int) -> None:
+            chmod_calls.append((p, mode))
+
+        sync_skills._handle_remove_readonly(removed.append, str(child_file), PermissionError())
+        with mock.patch("os.chmod", side_effect=fake_chmod):
+            sync_skills._handle_remove_readonly(removed.append, str(child_file), PermissionError())
+        parent_modes = [m for p, m in chmod_calls if Path(p) == child_dir]
+        self.assertEqual(parent_modes, [stat.S_IRWXU])
+
+    def test_dangling_junction_in_source_or_dest_does_not_crash(self) -> None:
+        src = _write_skill(self.local, "dangling-skill", "v1\n")
+        dst = _write_skill(self.repo, "dangling-skill", "v1\n")
+        gone_target = self.tmp / "gone_target"
+        gone_target.mkdir()
+        _make_junction(src / "broken_link", gone_target)
+        _make_junction(dst / "broken_dst_link", gone_target)
+        gone_target.rmdir()
+
+        # status must not crash on dangling junction in either tree
+        self.assertEqual(self._run_main(["status"]), 0)
+        self.assertTrue(sync_skills.differs(src, dst, ignore_right=False))
+        # pull --apply strips dangling link from dest and converges cleanly
+        self.assertEqual(self._run_main(["pull", "--apply"]), 0)
+        self.assertFalse((dst / "broken_dst_link").exists())
+        self.assertFalse((dst / "broken_link").exists())
+        self.assertFalse(sync_skills.differs(src, dst, ignore_right=False))
+
 
 if __name__ == "__main__":
     unittest.main()
